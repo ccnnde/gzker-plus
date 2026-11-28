@@ -3,6 +3,7 @@
 /* stylelint-disable no-descending-specificity */
 /* stylelint-disable selector-no-vendor-prefix */
 /* stylelint-disable property-no-vendor-prefix */
+@use 'mixin';
 
 // ============================================================================
 // 变量
@@ -135,8 +136,7 @@ html.gzkp-dark {
 .markdown-body,
 .cherry-markdown.theme__github {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif,
-    'Apple Color Emoji', 'Segoe UI Emoji';
+  font-family: mixin.$markdown-font-family;
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-fg-default);
@@ -443,7 +443,7 @@ html.gzkp-dark {
   kbd {
     display: inline-block;
     padding: 3px 5px;
-    font: 11px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    font: 11px mixin.$markdown-code-font-family;
     line-height: 10px;
     color: var(--color-fg-default);
     vertical-align: middle;
@@ -578,14 +578,14 @@ html.gzkp-dark {
   tt,
   code,
   samp {
-    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    font-family: mixin.$markdown-code-font-family;
     font-size: 12px;
   }
 
   pre {
     margin-top: 0;
     margin-bottom: 0;
-    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    font-family: mixin.$markdown-code-font-family;
     font-size: 12px;
     word-wrap: normal;
   }

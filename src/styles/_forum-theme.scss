@@ -1,0 +1,108 @@
+// 默认浅色沿用原生主题变量；扩展自定义主题由 data-gzkp-theme 独立控制。
+html.gzkp-theme-controlled:not([data-gzkp-theme]) {
+  &[data-custom-css='geist'] {
+    --gzkp-forum-canvas: var(--vg-canvas);
+    --gzkp-forum-panel: var(--vg-panel);
+    --gzkp-forum-fill: var(--vg-fill);
+    --gzkp-forum-hover: var(--vg-hover);
+    --gzkp-forum-border: var(--vg-border);
+    --gzkp-forum-strong: var(--vg-strong);
+    --gzkp-forum-text: var(--vg-text);
+    --gzkp-forum-muted: var(--vg-muted);
+    --gzkp-forum-accent: var(--vg-accent);
+    --gzkp-forum-action: var(--vg-solid);
+    --gzkp-forum-action-hover: var(--vg-solid-hover);
+    --gzkp-forum-on-action: var(--vg-on-solid);
+
+    // 按钮沿用灰阶操作色，正文链接仍保留原生强调色。
+    .el-button {
+      --el-color-primary: var(--vg-solid);
+      --el-color-primary-dark-2: var(--vg-solid-hover);
+
+      @each $level in 3, 5, 7, 8, 9 {
+        --el-color-primary-light-#{$level}: color-mix(in srgb, var(--vg-solid) #{100 - $level * 10}%, var(--vg-panel));
+      }
+    }
+  }
+
+  &[data-custom-css='claude'] {
+    --gzkp-forum-canvas: var(--vc-canvas);
+    --gzkp-forum-panel: var(--vc-sheet);
+    --gzkp-forum-fill: var(--vc-fill);
+    --gzkp-forum-hover: var(--vc-hover);
+    --gzkp-forum-border: var(--vc-line);
+    --gzkp-forum-strong: var(--vc-control);
+    --gzkp-forum-text: var(--vc-ink);
+    --gzkp-forum-muted: var(--vc-muted);
+    --gzkp-forum-accent: var(--vc-clay);
+    --gzkp-forum-action: var(--vc-action);
+    --gzkp-forum-action-hover: var(--vc-action-hover);
+    --gzkp-forum-on-action: var(--vc-on-action);
+  }
+
+  &:is([data-custom-css='geist'], [data-custom-css='claude']) {
+    --el-bg-color: var(--gzkp-forum-panel);
+    --el-bg-color-page: var(--gzkp-forum-canvas);
+    --el-bg-color-overlay: var(--gzkp-forum-panel);
+    --el-fill-color-blank: var(--gzkp-forum-panel);
+    --el-fill-color: var(--gzkp-forum-fill);
+    --el-fill-color-light: var(--gzkp-forum-fill);
+    --el-fill-color-lighter: color-mix(in srgb, var(--gzkp-forum-fill) 50%, var(--gzkp-forum-panel));
+    --el-fill-color-extra-light: var(--gzkp-forum-panel);
+    --el-fill-color-dark: var(--gzkp-forum-hover);
+    --el-fill-color-darker: color-mix(in srgb, var(--gzkp-forum-hover) 90%, var(--gzkp-forum-text));
+    --el-border-color: var(--gzkp-forum-border);
+    --el-border-color-light: var(--gzkp-forum-border);
+    --el-border-color-lighter: color-mix(in srgb, var(--gzkp-forum-border) 65%, var(--gzkp-forum-panel));
+    --el-border-color-extra-light: color-mix(in srgb, var(--gzkp-forum-border) 40%, var(--gzkp-forum-panel));
+    --el-border-color-dark: var(--gzkp-forum-strong);
+    --el-border-color-darker: var(--gzkp-forum-strong);
+    --el-border-color-hover: var(--gzkp-forum-strong);
+    --el-text-color-primary: var(--gzkp-forum-text);
+    --el-text-color-regular: color-mix(in srgb, var(--gzkp-forum-text) 85%, var(--gzkp-forum-muted));
+    --el-text-color-secondary: var(--gzkp-forum-muted);
+    --el-text-color-placeholder: color-mix(in srgb, var(--gzkp-forum-muted) 75%, var(--gzkp-forum-panel));
+    --el-text-color-disabled: color-mix(in srgb, var(--gzkp-forum-muted) 45%, var(--gzkp-forum-panel));
+    --el-color-primary: var(--gzkp-forum-accent);
+    --el-color-primary-dark-2: color-mix(in srgb, var(--gzkp-forum-accent) 80%, var(--gzkp-forum-text));
+    --gzkp-selection-bg-color: color-mix(in srgb, var(--gzkp-forum-accent) 20%, var(--gzkp-forum-panel));
+    --gzkp-navbar-text-hover: var(--gzkp-forum-accent);
+
+    @each $level in 3, 5, 7, 8, 9 {
+      --el-color-primary-light-#{$level}: color-mix(
+        in srgb,
+        var(--gzkp-forum-accent) #{100 - $level * 10}%,
+        var(--gzkp-forum-panel)
+      );
+    }
+
+    .el-button--primary:not(.is-plain, .is-link) {
+      --el-button-text-color: var(--gzkp-forum-on-action);
+      --el-button-bg-color: var(--gzkp-forum-action);
+      --el-button-border-color: var(--gzkp-forum-action);
+      --el-button-hover-text-color: var(--gzkp-forum-on-action);
+      --el-button-hover-bg-color: var(--gzkp-forum-action-hover);
+      --el-button-hover-border-color: var(--gzkp-forum-action-hover);
+      --el-button-active-text-color: var(--gzkp-forum-on-action);
+      --el-button-active-bg-color: var(--gzkp-forum-action-hover);
+      --el-button-active-border-color: var(--gzkp-forum-action-hover);
+      --el-button-disabled-text-color: var(--gzkp-forum-on-action);
+      --el-button-disabled-bg-color: color-mix(in srgb, var(--gzkp-forum-action) 40%, var(--gzkp-forum-panel));
+      --el-button-disabled-border-color: var(--el-button-disabled-bg-color);
+    }
+
+    .markdown-body,
+    .cherry-markdown.theme__github {
+      --color-fg-default: var(--gzkp-forum-text);
+      --color-fg-muted: var(--gzkp-forum-muted);
+      --color-fg-subtle: var(--el-text-color-placeholder);
+      --color-canvas-default: var(--gzkp-forum-panel);
+      --color-canvas-subtle: var(--gzkp-forum-fill);
+      --color-border-default: var(--gzkp-forum-border);
+      --color-border-muted: var(--el-border-color-lighter);
+      --color-neutral-muted: var(--gzkp-forum-fill);
+      --color-accent-fg: var(--gzkp-forum-accent);
+      --color-accent-emphasis: var(--gzkp-forum-accent);
+    }
+  }
+}

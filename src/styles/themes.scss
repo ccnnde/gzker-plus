@@ -1,4 +1,7 @@
 /* stylelint-disable no-descending-specificity */
+// 默认浅色仅适配原生主题配色，自定义配色在下方定义。
+@use 'forum-theme';
+
 html {
   --gzkp-dialog-shadow: 0 6px 20px rgb(0 0 0 / 12%);
   --gzkp-selection-bg-color: #b5cfee;

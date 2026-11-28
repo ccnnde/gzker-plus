@@ -1,5 +1,11 @@
 @use 'sass:list';
 
+// 增强界面沿用原有字体，避免论坛主题改变字体继承。
+$script-font-family: 'Helvetica Neue', 'Luxi Sans', 'DejaVu Sans', tahoma, 'Hiragino Sans GB', stheiti;
+$markdown-font-family: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif,
+  'Apple Color Emoji', 'Segoe UI Emoji';
+$markdown-code-font-family: ui-monospace, sfmono-regular, 'SF Mono', menlo, consolas, 'Liberation Mono', monospace;
+
 @mixin editor-action-icon {
   font-size: 25px;
   color: var(--el-text-color-secondary);

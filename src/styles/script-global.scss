@@ -3,6 +3,191 @@
 @use 'tooltip';
 @import 'mixin';
 
+// 原生主题的全局表单规则不应进入 Element Plus；输入框的边框和焦点由外层 wrapper 管理。
+html.gzkp-theme-controlled body {
+  // 固定增强界面在经典主题下原有的继承字体，不改变论坛原生界面。
+  [id^='gzkp-app-'],
+  .el-dialog,
+  .el-popper,
+  .el-drawer,
+  .el-message,
+  .el-message-box,
+  .el-notification {
+    font-family: $script-font-family;
+  }
+
+  /* stylelint-disable selector-class-pattern -- CodeMirror 使用第三方类名 */
+  input.el-input__inner,
+  input.el-select__input,
+  input.el-range-input,
+  .cherry .CodeMirror textarea {
+    &,
+    &:focus {
+      padding: 0;
+      color: var(--el-input-text-color, var(--el-text-color-regular));
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      outline: none !important;
+      outline-offset: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+
+  .cherry .CodeMirror {
+    font-family: inherit !important;
+
+    textarea {
+      font-family: inherit !important;
+    }
+
+    // CodeMirror 的每一行也是 pre，不能套用论坛代码块的背景。
+    pre {
+      font-family: inherit !important;
+      background: transparent !important;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+  /* stylelint-enable selector-class-pattern */
+
+  input.el-input__inner,
+  input.el-select__input,
+  input.el-range-input,
+  textarea.el-textarea__inner,
+  button.el-button {
+    font-family: inherit !important;
+  }
+
+  textarea.el-textarea__inner {
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+    background: var(--el-input-bg-color, var(--el-fill-color-blank));
+    border: 0;
+    border-radius: var(--el-input-border-radius, var(--el-border-radius-base));
+    box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color)) inset;
+
+    &:not(:disabled):hover {
+      box-shadow: 0 0 0 1px var(--el-input-hover-border-color) inset;
+    }
+
+    &:focus {
+      border: 0;
+      outline: none !important;
+      outline-offset: 0 !important;
+      box-shadow: 0 0 0 1px var(--el-input-focus-border-color) inset !important;
+    }
+  }
+
+  // 弹层容器的程序化焦点不绘制外圈，内部按钮、菜单和表单仍保留键盘焦点。
+  .el-dialog,
+  .el-popover.el-popper,
+  .el-dropdown__popper,
+  .el-select__popper,
+  .el-cascader__dropdown,
+  .el-picker__popper,
+  .el-message-box {
+    &:focus,
+    &:focus-visible {
+      outline: none !important;
+      outline-offset: 0 !important;
+    }
+  }
+
+  .markdown-body,
+  .cherry-markdown.theme__github {
+    font-family: $markdown-font-family;
+
+    // 原生主题的 body a 会覆盖 Markdown 链接色；悬停仅增加下划线。
+    a {
+      text-decoration: none;
+
+      &,
+      &:hover,
+      &:focus {
+        color: var(--color-accent-fg);
+      }
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
+    }
+
+    pre,
+    code,
+    kbd {
+      font-family: $markdown-code-font-family !important;
+    }
+
+    pre,
+    kbd {
+      background: var(--color-canvas-subtle) !important;
+    }
+
+    pre {
+      color: var(--color-fg-default);
+      border: 0;
+      border-radius: 6px;
+
+      > code {
+        background: transparent !important;
+        border: 0;
+        border-radius: 0;
+      }
+    }
+
+    :not(pre) > code {
+      color: var(--el-text-color-regular);
+      background: var(--color-neutral-muted) !important;
+      border-radius: 6px;
+    }
+
+    blockquote {
+      padding: 0 1em;
+      font-size: inherit;
+      line-height: inherit;
+      color: var(--color-fg-muted);
+      background: transparent;
+      border-left: 0.25em solid var(--color-border-default);
+      border-radius: 0;
+    }
+  }
+
+  .emoji-mart {
+    &,
+    .emoji-mart-category-label h3 {
+      color: var(--el-text-color-primary);
+      background: var(--el-bg-color-overlay);
+    }
+
+    .emoji-mart-anchor {
+      color: var(--el-text-color-secondary);
+
+      &:hover {
+        color: var(--el-text-color-primary);
+      }
+    }
+
+    .emoji-mart-category .emoji-mart-emoji {
+      &:hover::before,
+      &.emoji-mart-emoji-selected::before {
+        background: var(--el-fill-color-light);
+      }
+    }
+
+    .emoji-mart-preview-name {
+      color: var(--el-text-color-primary);
+    }
+
+    .emoji-mart-preview-shortname,
+    .emoji-mart-preview-emoticon,
+    .emoji-mart-title-label {
+      color: var(--el-text-color-secondary);
+    }
+  }
+}
+
 html.gzkp-theme-controlled[data-theme='light']:not([data-gzkp-theme]) body {
   form.setting a.btn-danger[href$='/delete'],
   .container-box a.btn-primary {
@@ -255,17 +440,6 @@ html {
   }
 
   /*
-   * 移除论坛 :focus-visible 添加的 2px 实线蓝色轮廓（#5b9bd5）及 2px 偏移。
-   * 保留 Element Plus 外层容器的焦点样式，用 !important 覆盖论坛规则。
-   */
-  .el-input__inner:focus-visible,
-  .el-select__input:focus-visible,
-  .el-textarea__inner:focus-visible {
-    outline: none !important;
-    outline-offset: 0 !important;
-  }
-
-  /*
    * 论坛焦点规则的 box-shadow: none !important 会清掉 Element Plus 浮层的阴影。
    * 例如点击搜索筛选浮层的空白区域或快捷时间项后，浮层获得焦点，阴影随即消失。
    * 在该焦点状态下恢复各组件的默认阴影。
@@ -310,41 +484,6 @@ html[data-gzkp-theme] {
   .gzkp-dark-popper,
   .gzkp-search-dialog {
     --el-mask-color: var(--el-bg-color-overlay);
-  }
-
-  .emoji-mart {
-    background: transparent;
-
-    .emoji-mart-anchor {
-      color: var(--el-text-color-secondary);
-
-      &:hover {
-        color: var(--el-text-color-primary);
-      }
-    }
-
-    .emoji-mart-category-label h3 {
-      color: var(--el-text-color-primary);
-      background-color: transparent;
-    }
-
-    .emoji-mart-category {
-      .emoji-mart-emoji {
-        &:hover::before,
-        &.emoji-mart-emoji-selected::before {
-          background-color: rgb(255 255 255 / 20%);
-        }
-      }
-    }
-
-    .emoji-mart-preview-name {
-      color: var(--el-text-color-primary);
-    }
-
-    .emoji-mart-preview-shortname,
-    .emoji-mart-title-label {
-      color: var(--el-text-color-secondary);
-    }
   }
 }
 
