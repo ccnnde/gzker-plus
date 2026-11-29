@@ -3,6 +3,7 @@ import { nextTick, ref } from 'vue';
 import { useEventListener } from '@vueuse/core';
 
 import {
+  formatPollDeadline,
   MAX_POLL_DURATION_MS,
   MAX_POLL_OPTION_LENGTH,
   MAX_POLL_OPTIONS,
@@ -153,6 +154,22 @@ const disabledMinutes = (hour: number): number[] => {
   });
 };
 
+const updateDeadline = (value: string) => {
+  const timestamp = new Date(value).getTime();
+
+  if (!Number.isFinite(timestamp)) {
+    poll.value.deadline = value;
+    return;
+  }
+
+  const now = Date.now();
+  const minute = 60 * 1000;
+  const earliest = Math.ceil((now + MIN_POLL_DURATION_MS) / minute) * minute;
+  const latest = Math.floor((now + MAX_POLL_DURATION_MS) / minute) * minute;
+  const deadline = Math.min(Math.max(timestamp, earliest), latest);
+  poll.value.deadline = formatPollDeadline(deadline);
+};
+
 const addOption = async () => {
   if (poll.value.options.length >= MAX_POLL_OPTIONS) {
     return;
@@ -272,7 +289,7 @@ const removeOption = (index: number) => {
         >
           <ElDatePicker
             ref="deadlinePicker"
-            v-model="poll.deadline"
+            :model-value="poll.deadline"
             type="datetime"
             format="YYYY-MM-DD HH:mm"
             time-format="HH:mm"
@@ -287,6 +304,7 @@ const removeOption = (index: number) => {
             :disabled-hours="disabledHours"
             :disabled-minutes="disabledMinutes"
             :validate-event="false"
+            @update:model-value="updateDeadline"
             @change="emit('validateField', 'deadline')"
             @visible-change="datePickerVisible = $event"
           />
