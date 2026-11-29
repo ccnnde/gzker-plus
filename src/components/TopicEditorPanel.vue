@@ -500,6 +500,7 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-inline: var(--topic-editor-panel-inset, 0);
   margin-bottom: var(--gzkp-topic-padding);
   font-size: var(--el-font-size-large);
   line-height: var(--el-font-line-height-primary);

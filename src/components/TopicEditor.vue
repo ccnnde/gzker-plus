@@ -415,8 +415,10 @@ defineExpose({
 }
 
 .topic-editor-container {
+  --topic-editor-panel-inset: var(--gzkp-topic-padding);
+
   height: 100%;
-  padding: var(--gzkp-topic-padding);
+  padding-block: var(--gzkp-topic-padding);
 }
 </style>
 
