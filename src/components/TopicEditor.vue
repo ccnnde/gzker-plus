@@ -22,7 +22,7 @@ import { DialogType } from '@/constants';
 import TopicEditorPanel from './TopicEditorPanel.vue';
 
 import type { CascaderNode, CascaderProps, DialogBeforeCloseFn } from 'element-plus';
-import type { EditHistoryItem, TopicForm, TreeNode, UserTopicDetail } from '@/types';
+import type { EditHistoryItem, TopicEditData, TopicForm, TreeNode } from '@/types';
 
 interface Props {
   inlineTarget?: HTMLElement | null;
@@ -45,6 +45,7 @@ const topicForm = reactive<TopicForm>({
   content: '',
 });
 const isAddContent = ref(true);
+const editData = ref<TopicEditData>();
 const editorVisible = ref(false);
 const { closeOnClickModal } = useClickModal(DialogType.TopicEditor);
 const editorPanel = ref<InstanceType<typeof TopicEditorPanel> | null>(null);
@@ -109,6 +110,7 @@ const openCreateEditor = async (node: string, shouldRefreshAfterCreate: boolean)
   }
 
   isAddContent.value = true;
+  editData.value = undefined;
   refreshAfterCreate = shouldRefreshAfterCreate;
   editHistoryId = '';
   topicForm.node = node;
@@ -126,7 +128,7 @@ const openCreateEditor = async (node: string, shouldRefreshAfterCreate: boolean)
   }
 };
 
-const openEditEditor = (topicId: string, topicDetail: UserTopicDetail) => {
+const openEditEditor = (topicId: string, topicDetail: TopicEditData) => {
   if (editorVisible.value) {
     closeEditor();
   }
@@ -135,8 +137,10 @@ const openEditEditor = (topicId: string, topicDetail: UserTopicDetail) => {
   editedTopicId = topicId;
   editHistoryId = '';
   resetDialogFullscreen();
-  topicForm.title = topicDetail.title as string;
-  topicForm.content = convertWeiboImgToEmoji(topicDetail.content as string);
+  editData.value = cloneDeep(topicDetail);
+  topicForm.title = topicDetail.title;
+  topicForm.content = convertWeiboImgToEmoji(topicDetail.content);
+  topicForm.poll = cloneDeep(topicDetail.poll);
   editorVisible.value = true;
   emit('editModeChange', true);
 
@@ -175,7 +179,23 @@ const sendTopic = async () => {
         },
       });
     } else {
-      await modifyTopic(editedTopicId, topicForm.title, content);
+      let poll = topicForm.poll;
+
+      if (editData.value?.pollLocked) {
+        poll = undefined;
+      } else if (poll) {
+        poll = {
+          ...poll,
+          enabled: editData.value?.pollRequired || poll.enabled,
+          revision: editData.value?.poll?.revision,
+        };
+      }
+
+      await modifyTopic(editedTopicId, {
+        ...topicForm,
+        content,
+        poll,
+      });
       emit('sended');
       ElMessage.success(t('enhancedTopic.editTopicSuccessful'));
     }
@@ -204,6 +224,7 @@ const closeEditor = () => {
   topicForm.title = '';
   topicForm.content = '';
   topicForm.poll = undefined;
+  editData.value = undefined;
   resetDialogFullscreen();
 };
 
@@ -260,11 +281,24 @@ const updateEditHistory = debounce((historyId: string, data: Partial<TopicForm>)
 
 const importEditHistory = async (data: EditHistoryItem) => {
   const { id, title, content } = data;
+  const isSameTopic = data.topicId === editedTopicId;
+  const canRestorePoll = editData.value?.allowPoll || (editData.value?.pollRequired && isSameTopic);
+
   updateEditHistory.flush();
   editHistoryId = '';
 
   if (isAddContent.value) {
     topicForm.poll = cloneDeep(data.poll);
+
+    if (topicForm.poll) {
+      delete topicForm.poll.revision;
+    }
+  } else if (data.poll && !editData.value?.pollLocked && canRestorePoll) {
+    topicForm.poll = {
+      ...cloneDeep(data.poll),
+      enabled: editData.value?.pollRequired || data.poll.enabled,
+      revision: editData.value?.poll?.revision,
+    };
   }
 
   if (title !== undefined) {
@@ -278,7 +312,12 @@ const importEditHistory = async (data: EditHistoryItem) => {
 
   await nextTick();
   editorPanel.value?.clearValidation();
-  editHistoryId = id;
+
+  if (!isAddContent.value && !isSameTopic) {
+    generateEditHistoryId();
+  } else {
+    editHistoryId = id;
+  }
 };
 
 defineExpose({
@@ -296,6 +335,10 @@ defineExpose({
         ref="editorPanel"
         v-model:title="topicForm.title"
         v-model:content="topicForm.content"
+        v-model:poll="topicForm.poll"
+        :allow-poll="editData?.allowPoll"
+        :poll-required="editData?.pollRequired"
+        :poll-locked="editData?.pollLocked"
         :editor-title="editorTitle"
         :editor-history-type="editorHistoryType"
         :loading="isLoading"

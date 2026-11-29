@@ -1,6 +1,6 @@
 import { t } from '@/i18n';
 
-import type { TopicPollDraft } from '@/types';
+import type { TopicPollDraft, TopicPollEditData } from '@/types';
 
 const DAY_SECONDS = 86400;
 
@@ -11,10 +11,14 @@ export const MAX_POLL_QUESTION_LENGTH = 160;
 export const MIN_POLL_DURATION_MS = 60 * 1000;
 export const MAX_POLL_DURATION_MS = 30 * DAY_SECONDS * 1000;
 
-export const createPollDraft = (): TopicPollDraft => {
-  const deadline = new Date(Date.now() + 3 * DAY_SECONDS * 1000);
-  const localTime = deadline.getTime() - deadline.getTimezoneOffset() * 60000;
+export const formatPollDeadline = (timestamp: number): string => {
+  const date = new Date(timestamp);
+  const localTime = timestamp - date.getTimezoneOffset() * 60000;
 
+  return new Date(localTime).toISOString().slice(0, 16);
+};
+
+export const createPollDraft = (): TopicPollDraft => {
   return {
     enabled: true,
     question: '',
@@ -23,8 +27,54 @@ export const createPollDraft = (): TopicPollDraft => {
     public: false,
     revote: true,
     results: 'always',
-    deadline: new Date(localTime).toISOString().slice(0, 16),
+    deadline: formatPollDeadline(Date.now() + 3 * DAY_SECONDS * 1000),
   };
+};
+
+export const parsePollDraft = (value: string, revisionRequired: boolean): TopicPollDraft => {
+  try {
+    const poll = JSON.parse(value) as TopicPollEditData;
+
+    const validQuestion = typeof poll.question === 'string';
+    const validOptions =
+      Array.isArray(poll.options) &&
+      poll.options.every((option) => {
+        return typeof option === 'string';
+      });
+
+    if (!validQuestion || !validOptions) {
+      throw new Error();
+    }
+
+    const validMaxChoices = Number.isInteger(poll.max_choices);
+    const validSwitches = typeof poll.public === 'boolean' && typeof poll.revote === 'boolean';
+    const validResults = ['always', 'after_vote', 'after_close'].includes(poll.results);
+    const validDeadline = Number.isFinite(poll.closes_at);
+
+    if (!validMaxChoices || !validSwitches || !validResults || !validDeadline) {
+      throw new Error();
+    }
+
+    const validRevision = Number.isInteger(poll.revision) && (poll.revision ?? 0) >= 1;
+
+    if (revisionRequired && !validRevision) {
+      throw new Error();
+    }
+
+    return {
+      enabled: true,
+      question: poll.question,
+      options: poll.options,
+      maxChoices: poll.max_choices,
+      public: poll.public,
+      revote: poll.revote,
+      results: poll.results,
+      deadline: formatPollDeadline(poll.closes_at * 1000),
+      revision: poll.revision,
+    };
+  } catch {
+    throw new Error(t('enhancedTopic.pollEditor.loadFailed'));
+  }
 };
 
 export const getPollErrors = (draft: TopicPollDraft, now: number = Date.now()): Record<string, string> => {
@@ -94,5 +144,6 @@ export const serializePoll = (draft: TopicPollDraft): string => {
     revote: draft.revote,
     results: draft.results,
     closes_at: Math.floor(new Date(draft.deadline).getTime() / 1000),
+    ...(draft.revision ? { revision: draft.revision } : {}),
   });
 };

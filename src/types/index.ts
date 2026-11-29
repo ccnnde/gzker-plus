@@ -596,6 +596,27 @@ export interface TopicPollDraft {
   revote: boolean;
   results: 'always' | 'after_vote' | 'after_close';
   deadline: string;
+  revision?: number;
+}
+
+export interface TopicPollEditData {
+  question: string;
+  options: string[];
+  max_choices: number;
+  public: boolean;
+  revote: boolean;
+  results: TopicPollDraft['results'];
+  closes_at: number;
+  revision?: number;
+}
+
+export interface TopicEditData {
+  title: string;
+  content: string;
+  poll?: TopicPollDraft;
+  allowPoll: boolean;
+  pollRequired: boolean;
+  pollLocked: boolean;
 }
 
 export interface TopicForm {

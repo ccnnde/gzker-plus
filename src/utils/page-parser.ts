@@ -2,6 +2,7 @@ import { escapeRegExp } from 'lodash-es';
 
 import { t } from '@/i18n';
 import { parseMetadataLink } from '@/utils';
+import { createPollDraft, parsePollDraft } from '@/utils/topic-poll-editor';
 import { GZK_URL, NoticeKind, ReplyType, SearchResultType } from '@/constants';
 import {
   SELECTOR_CREDIT_LEVEL,
@@ -17,10 +18,10 @@ import type {
   SearchNodeOption,
   SearchTopicItem,
   SearchTopicResult,
+  TopicEditData,
   TreeNode,
   UserInfo,
   UserMessage,
-  UserTopicDetail,
 } from '@/types';
 
 const getElementText = (parent: ParentNode | null, selector: string): string | undefined => {
@@ -264,14 +265,41 @@ export const parseEditedReply = (htmlStr: string): string => {
   return replyDocument.querySelector('textarea')?.value || '';
 };
 
-export const parseEditedTopic = (htmlStr: string): UserTopicDetail => {
+export const parseEditedTopic = (htmlStr: string): TopicEditData => {
   const topicDocument = new DOMParser().parseFromString(htmlStr, 'text/html');
   const titleElement = topicDocument.querySelector<HTMLInputElement>('input[name="title"]');
+  const pollEditor = topicDocument.querySelector<HTMLElement>('[data-poll-editor]');
+  const toggle = pollEditor?.querySelector<HTMLInputElement>('[data-enable]');
+  const pollFields = pollEditor?.querySelector<HTMLFieldSetElement>('[data-fields]');
+  let pollRequired = pollEditor?.dataset.edit === '1';
 
-  return {
-    title: titleElement?.getAttribute('value') || undefined,
-    content: topicDocument.querySelector('textarea')?.value || undefined,
+  if (toggle) {
+    pollRequired = toggle.checked && toggle.disabled;
+  }
+
+  const pollLocked = !!pollEditor && (!toggle || !!pollFields?.disabled);
+  const data: TopicEditData = {
+    title: titleElement?.value ?? '',
+    content: topicDocument.querySelector<HTMLTextAreaElement>('textarea[name="content"]')?.value ?? '',
+    allowPoll: !!toggle && !toggle.disabled,
+    pollRequired,
+    pollLocked,
   };
+
+  if (!pollEditor) {
+    return data;
+  }
+
+  data.poll = createPollDraft();
+  data.poll.enabled = pollRequired || !!toggle?.checked;
+
+  if (!data.poll.enabled) {
+    return data;
+  }
+
+  data.poll = parsePollDraft(pollEditor.dataset.value || '{}', pollRequired);
+
+  return data;
 };
 
 export const parseUserMessageList = (htmlStr: string): UserMessage[] => {
@@ -448,18 +476,24 @@ export const parseTopicDeleteForm = (htmlStr: string, path: string): { action: s
   throw new Error(t('enhancedTopic.deleteTopicFormUnavailable'));
 };
 
-export const checkAlertInfo = (htmlStr: string, createPath?: string): void => {
+export const checkAlertInfo = (
+  htmlStr: string,
+  formPath?: string,
+  failureMessage: string = t('enhancedTopic.createTopicFailed'),
+): void => {
   const formDocument = new DOMParser().parseFromString(htmlStr, 'text/html');
 
-  if (createPath) {
-    const createForm = Array.from(formDocument.forms).find((form) => {
-      return form.getAttribute('action') === createPath;
+  if (formPath) {
+    const topicForm = Array.from(formDocument.forms).find((form) => {
+      const action = form.getAttribute('action');
+
+      return action === formPath || (!action && !!form.querySelector('input[name="title"]'));
     });
 
     const error = formDocument.querySelector('.alert.alert-danger');
 
-    if (createForm && error) {
-      throw new Error(error.textContent?.trim() || t('enhancedTopic.createTopicFailed'));
+    if (topicForm && error) {
+      throw new Error(error.textContent?.trim() || failureMessage);
     }
   }
 

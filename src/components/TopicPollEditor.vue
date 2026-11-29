@@ -14,6 +14,14 @@ import {
 import type { DatePickerInstance, ElFormItem, ElInput, ElSelect } from 'element-plus';
 import type { TopicPollDraft } from '@/types';
 
+interface Props {
+  canRemove?: boolean;
+}
+
+withDefaults(defineProps<Props>(), {
+  canRemove: true,
+});
+
 const emit = defineEmits<{
   remove: [];
   removeOption: [index: number];
@@ -180,7 +188,7 @@ const removeOption = (index: number) => {
         <span>{{ $t('enhancedTopic.poll.label') }}</span>
         <span class="topic-poll-editor-hint">{{ $t('enhancedTopic.pollEditor.topicHint') }}</span>
       </div>
-      <ElButton type="danger" link @click="emit('remove')">
+      <ElButton v-if="canRemove" type="danger" link @click="emit('remove')">
         {{ $t('enhancedTopic.pollEditor.remove') }}
       </ElButton>
     </div>

@@ -17,13 +17,15 @@ import type { EditHistoryItem, TopicForm, TopicPollDraft } from '@/types';
 
 interface Props {
   allowPoll?: boolean;
+  pollRequired?: boolean;
+  pollLocked?: boolean;
   editorTitle: string;
   editorHistoryType: EditHistoryType;
   loading: boolean;
   showHeader?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   showHeader: false,
 });
 
@@ -38,7 +40,20 @@ const content = defineModel<string>('content', { required: true });
 const poll = defineModel<TopicPollDraft>('poll');
 const pollEditor = ref<InstanceType<typeof TopicPollEditor>>();
 const pollButton = ref<HTMLButtonElement>();
+
+const hasPoll = computed(() => {
+  return props.pollRequired || !!poll.value?.enabled;
+});
+
+const pollExpanded = computed(() => {
+  return !!poll.value?.enabled && !props.pollLocked;
+});
+
 const togglePoll = async () => {
+  if (!props.allowPoll || props.pollRequired || props.pollLocked) {
+    return;
+  }
+
   if (poll.value?.enabled) {
     removePoll();
     return;
@@ -55,6 +70,10 @@ const togglePoll = async () => {
 };
 
 const removePoll = () => {
+  if (props.pollRequired || props.pollLocked) {
+    return;
+  }
+
   if (poll.value) {
     poll.value.enabled = false;
   }
@@ -88,14 +107,14 @@ const topicForm = computed<TopicForm>(() => {
 const pollRule = (field: string): FormItemRule => {
   return {
     validator: (_rule, _value, callback) => {
-      const message = poll.value?.enabled ? getPollErrors(poll.value)[field] : undefined;
+      const message = poll.value?.enabled && !props.pollLocked ? getPollErrors(poll.value)[field] : undefined;
       callback(message ? new Error(message) : undefined);
     },
   };
 };
 
 const validatePollFields = async (fields: string[]) => {
-  if (!fields.length || !poll.value?.enabled) {
+  if (!fields.length || !poll.value?.enabled || props.pollLocked) {
     return;
   }
 
@@ -128,7 +147,7 @@ const validatePollFields = async (fields: string[]) => {
 const validatePollField = (field: string) => {
   const draft = poll.value;
 
-  if (!draft?.enabled) {
+  if (!draft?.enabled || props.pollLocked) {
     return;
   }
 
@@ -215,7 +234,7 @@ watch(
 const topicRules = computed<FormRules<TopicForm>>(() => {
   const pollRules: FormRules<TopicForm> = {};
 
-  if (poll.value?.enabled) {
+  if (poll.value?.enabled && !props.pollLocked) {
     for (const field of ['question', 'options', 'maxChoices', 'deadline', 'results']) {
       Object.assign(pollRules, {
         [`poll.${field}`]: [pollRule(field)],
@@ -231,7 +250,7 @@ const topicRules = computed<FormRules<TopicForm>>(() => {
     ...pollRules,
     title: [
       {
-        required: !poll.value?.enabled,
+        required: !hasPoll.value,
         message: t('enhancedTopic.topicTitleCannotBeEmpty'),
       },
       {
@@ -242,7 +261,7 @@ const topicRules = computed<FormRules<TopicForm>>(() => {
     ],
     content: [
       {
-        required: !poll.value?.enabled,
+        required: !hasPoll.value,
         message: t('enhancedTopic.topicContentCannotBeEmpty'),
       },
     ],
@@ -303,7 +322,7 @@ const focusFirstError = async () => {
 };
 
 const validate = async () => {
-  if (poll.value?.enabled) {
+  if (poll.value?.enabled && !props.pollLocked) {
     for (const field of ['question', 'options', 'maxChoices', 'deadline', 'results']) {
       checkedPollFields.add(field);
     }
@@ -368,11 +387,11 @@ defineExpose({
     <ElScrollbar
       ref="scrollbar"
       class="topic-editor-panel-scrollbar"
-      :view-style="{ height: poll?.enabled ? 'auto' : '100%' }"
+      :view-style="{ height: pollExpanded ? 'auto' : '100%' }"
     >
       <ElForm
         ref="topicFormRef"
-        :class="['topic-editor-panel-form', { 'topic-editor-panel-poll-open': poll?.enabled }]"
+        :class="['topic-editor-panel-form', { 'topic-editor-panel-poll-open': pollExpanded }]"
         :model="topicForm"
         :rules="topicRules"
         :validate-on-rule-change="false"
@@ -385,14 +404,14 @@ defineExpose({
             ref="titleInput"
             v-model="title"
             class="topic-editor-panel-title"
-            :placeholder="poll?.enabled ? $t('enhancedTopic.pollEditor.optionalTitle') : $t('enhancedTopic.topicTitle')"
+            :placeholder="hasPoll ? $t('enhancedTopic.pollEditor.optionalTitle') : $t('enhancedTopic.topicTitle')"
           />
         </ElFormItem>
         <ElFormItem class="topic-editor-panel-content" prop="content">
           <ContentEditor
             ref="contentEditor"
             v-model="content"
-            :placeholder="poll?.enabled ? $t('enhancedTopic.pollEditor.optionalBody') : $t('enhancedTopic.topicBody')"
+            :placeholder="hasPoll ? $t('enhancedTopic.pollEditor.optionalBody') : $t('enhancedTopic.topicBody')"
             :mentionable="false"
             :editor-history-type="editorHistoryType"
             @blur="validateContentField"
@@ -404,10 +423,19 @@ defineExpose({
             @toggle-fullscreen="emit('toggleFullscreen')"
           />
         </ElFormItem>
+        <ElAlert
+          v-if="pollLocked"
+          class="topic-editor-panel-poll-locked"
+          type="warning"
+          :title="$t('enhancedTopic.pollEditor.locked')"
+          :closable="false"
+          show-icon
+        />
         <TopicPollEditor
-          v-if="allowPoll && poll?.enabled"
+          v-else-if="poll?.enabled"
           ref="pollEditor"
           v-model="poll"
+          :can-remove="allowPoll && !pollRequired"
           @remove="removePoll"
           @remove-option="removePollOption"
           @validate-field="validatePollField"
@@ -420,11 +448,11 @@ defineExpose({
       @picked="insertWeiboEmoji"
       @hide="contentEditor?.focusEditor"
     />
-    <div :class="['topic-editor-panel-footer', { 'topic-editor-panel-footer-with-poll': poll?.enabled }]">
+    <div :class="['topic-editor-panel-footer', { 'topic-editor-panel-footer-with-poll': hasPoll }]">
       <div class="topic-editor-panel-tools">
         <EmojiPicker ref="emojiPicker" @select="insertEmoji" />
         <button
-          v-if="allowPoll"
+          v-if="allowPoll && !pollRequired && !pollLocked"
           ref="pollButton"
           class="topic-editor-panel-poll-button"
           type="button"
@@ -543,5 +571,9 @@ defineExpose({
 
 .topic-editor-panel-footer-with-poll {
   padding-top: 12px;
+}
+
+.topic-editor-panel-poll-locked {
+  margin-bottom: 12px;
 }
 </style>

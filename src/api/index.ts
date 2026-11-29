@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { getXsrfToken, request, requestJson, waitTime } from '@/utils';
 import {
   checkAlertInfo,
@@ -31,13 +32,13 @@ import type {
   SearchNodeOption,
   SearchParams,
   SearchTopicResult,
+  TopicEditData,
   TopicForm,
   TreeNode,
   UserInfo,
   UserMessage,
   UserReplyItem,
   UserTopic,
-  UserTopicDetail,
   VoteResponse,
 } from '@/types';
 
@@ -283,7 +284,7 @@ export const acceptTopicBounty = async ({ action, replyId }: BountyAcceptance): 
   });
 };
 
-export const getEditedTopic = async (topicId?: string): Promise<UserTopicDetail> => {
+export const getEditedTopic = async (topicId?: string): Promise<TopicEditData> => {
   const data = await request(`${TOPIC_EDIT_PATH}${topicId}`);
   return parseEditedTopic(data);
 };
@@ -307,17 +308,26 @@ export const createTopic = async ({ node, title, content, poll }: TopicForm): Pr
   checkAlertInfo(data, path);
 };
 
-export const modifyTopic = async (topicId: string, title: string, content: string): Promise<void> => {
-  const data = await request(`${TOPIC_EDIT_PATH}${topicId}`, {
-    method: 'POST',
-    body: new URLSearchParams({
-      title,
-      content,
-      _xsrf: getXsrfToken(),
-    }),
+export const modifyTopic = async (topicId: string, { title, content, poll }: TopicForm): Promise<void> => {
+  const body = new URLSearchParams({
+    title,
+    content,
+    gzk_mentions: '[]',
+    _xsrf: getXsrfToken(),
   });
 
-  checkAlertInfo(data);
+  if (poll) {
+    body.set('gzk_poll_required', poll.enabled ? '1' : '0');
+    body.set('gzk_poll', poll.enabled ? serializePoll(poll) : '');
+  }
+
+  const data = await request(`${TOPIC_EDIT_PATH}${topicId}`, {
+    method: 'POST',
+    credentials: 'include',
+    body,
+  });
+
+  checkAlertInfo(data, `${TOPIC_EDIT_PATH}${topicId}`, t('enhancedTopic.editTopicFailed'));
 };
 
 export const deleteTopic = async (topicId: string): Promise<void> => {
