@@ -62,16 +62,29 @@ export const useTopicHostNavigation = ({
   let isOpeningCreateTopic = false;
 
   const handleTopicClick = (event: Event) => {
-    event.preventDefault();
+    let link: HTMLAnchorElement | null = null;
 
-    const { href } = event.target as HTMLAnchorElement;
+    if (event.currentTarget instanceof HTMLAnchorElement) {
+      link = event.currentTarget;
+    } else if (event.target instanceof Element) {
+      link = event.target.closest<HTMLAnchorElement>(SELECTOR_TOPIC_LINK);
+    }
+
+    const href = link?.href;
+    const topicId = href?.match(topicLinkRegExp)?.[1];
+
+    if (!href || !topicId) {
+      return;
+    }
+
+    event.preventDefault();
 
     if (isTopicPage.value || openTopicInBlank.value) {
       window.open(href);
       return;
     }
 
-    onTopicSelected(href.match(topicLinkRegExp)?.[1]);
+    onTopicSelected(topicId);
   };
 
   const openCreateTopic = async (href: string) => {
