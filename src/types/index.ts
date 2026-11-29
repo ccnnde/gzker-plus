@@ -751,3 +751,15 @@ export interface SearchTopicResult {
   nextPage?: number;
   list: SearchTopicItem[];
 }
+
+export interface AppCardLink {
+  slug: string;
+  run: boolean;
+}
+
+export interface AppCardData {
+  slug: string;
+  name: string;
+  description: string;
+  icon: string;
+}

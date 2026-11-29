@@ -15,6 +15,7 @@ import {
 } from '@/api/gzk-img';
 import { IMG_MAX_NUM, IMG_MAX_SIZE } from '@/api/sm-img';
 import { checkMacOS, fileToBase64 } from '@/utils';
+import { mountAppCards } from '@/utils/app-card';
 import { mountBilibiliPlayers } from '@/utils/bilibili-player';
 import { autoImageHook, CherryHookName, emojiHook } from '@/utils/cherry-hook';
 import type { EditHistoryType } from '@/utils/edit-history';
@@ -119,9 +120,11 @@ onMounted(() => {
   }
 
   mountBilibiliPlayers(preview);
+  mountAppCards(preview);
 
   previewObserver = new MutationObserver(() => {
     mountBilibiliPlayers(preview);
+    mountAppCards(preview);
   });
 
   previewObserver.observe(preview, {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue';
 
-import { vBiliPlayers, vImgLoad } from '@/directives';
+import { vAppCards, vBiliPlayers, vImgLoad } from '@/directives';
 import { convertEmojiToNative } from '@/utils/emoji';
 import { linkifyContent } from '@/utils/reply-content';
 import { UPDATE_SCROLLBAR_INJECTION_KEY } from '@/constants/inject-key';
@@ -91,6 +91,7 @@ const updateScrollbar = inject(UPDATE_SCROLLBAR_INJECTION_KEY);
     <section
       v-img-load="updateScrollbar"
       v-bili-players="updateScrollbar"
+      v-app-cards="updateScrollbar"
       class="main-content markdown-body"
       v-html="linkifyContent(convertEmojiToNative(content) || '')"
     ></section>

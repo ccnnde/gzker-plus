@@ -327,6 +327,7 @@
     "onlyOriginalPoster": "只看楼主",
     "originalPoster": "楼主",
     "parseTopicFailed": "解析主题数据失败，请刷新页面重试",
+    "playTogether": "一起玩",
     "poll": {
       "anonymous": "匿名投票，仅显示汇总结果",
       "changeVote": "修改投票",

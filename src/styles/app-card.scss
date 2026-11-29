@@ -1,0 +1,137 @@
+// 提高到 html + 正文容器的优先级，隔离论坛原生主题和 Markdown 的链接、图片规则。
+html body .markdown-body,
+html body .cherry-previewer {
+  a.gzkp-app-card {
+    box-sizing: border-box;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 700px;
+    padding: 16px;
+    margin: 12px 0;
+    font-family: var(--el-font-family);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--el-text-color-primary);
+    text-decoration: none;
+    text-indent: 0;
+    background: var(--el-bg-color);
+    border: 1px solid var(--el-border-color);
+    border-radius: 14px;
+    box-shadow: none;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+
+    &,
+    &:hover,
+    &:focus,
+    &:active {
+      text-decoration: none;
+    }
+
+    &:visited,
+    &:focus {
+      color: var(--el-text-color-primary);
+    }
+
+    &:hover {
+      color: var(--el-text-color-primary);
+      text-decoration: none;
+      background: color-mix(in srgb, var(--el-bg-color) 97%, var(--el-text-color-primary));
+      border-color: color-mix(in srgb, var(--el-border-color) 75%, var(--el-text-color-secondary));
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--el-text-color-primary) 6%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--el-color-primary);
+      outline-offset: 3px;
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    img.gzkp-app-card-icon {
+      box-sizing: border-box;
+      display: block;
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      max-height: none;
+      padding: 0;
+      margin: 0;
+      background: var(--el-fill-color-light);
+      border: 0;
+      border-radius: 12px;
+      box-shadow: none;
+      object-fit: cover;
+    }
+
+    .gzkp-app-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gzkp-app-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+    }
+
+    .gzkp-app-card-title {
+      min-width: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--el-text-color-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .gzkp-app-card-badge {
+      flex: 0 0 auto;
+      padding: 1px 8px;
+      font-size: 11px;
+      line-height: 20px;
+      color: var(--el-color-primary);
+      background: var(--el-color-primary-light-9);
+      border-radius: 12px;
+    }
+
+    .gzkp-app-card-description {
+      display: -webkit-box;
+      margin-top: 3px;
+      overflow: hidden;
+      color: var(--el-text-color-secondary);
+      overflow-wrap: anywhere;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .gzkp-app-card-arrow {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      color: var(--el-text-color-secondary);
+      transition: color 160ms ease, transform 160ms ease;
+    }
+
+    &:hover .gzkp-app-card-arrow {
+      color: var(--el-text-color-primary);
+      transform: translateX(2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      .gzkp-app-card-arrow {
+        transition: none;
+      }
+
+      &:hover .gzkp-app-card-arrow {
+        transform: none;
+      }
+    }
+  }
+}

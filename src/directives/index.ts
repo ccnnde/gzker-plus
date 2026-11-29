@@ -1,4 +1,6 @@
+import { mountAppCards } from '@/utils/app-card';
 import { mountBilibiliPlayers } from '@/utils/bilibili-player';
+import { SELECTOR_APP_CARD } from '@/constants/selector';
 
 import type { ObjectDirective } from 'vue';
 
@@ -20,7 +22,10 @@ const setupImgListeners = (el: HTMLElementWithRemoveListeners, callback: (() => 
   };
 
   imgElements.forEach((element) => {
-    element.addEventListener('click', clickHandler);
+    if (!element.closest(SELECTOR_APP_CARD)) {
+      element.addEventListener('click', clickHandler);
+    }
+
     element.addEventListener('load', loadHandler);
   });
 
@@ -53,5 +58,14 @@ export const vBiliPlayers: ObjectDirective<HTMLElement, (() => void) | undefined
   },
   updated(el, { value }) {
     mountBilibiliPlayers(el, value);
+  },
+};
+
+export const vAppCards: ObjectDirective<HTMLElement, (() => void) | undefined> = {
+  mounted(el, { value }) {
+    mountAppCards(el, value);
+  },
+  updated(el, { value }) {
+    mountAppCards(el, value);
   },
 };

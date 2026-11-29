@@ -1,6 +1,7 @@
 /* stylelint-disable no-descending-specificity */
 @use 'script-header';
 @use 'tooltip';
+@use 'app-card';
 @import 'mixin';
 
 // 原生主题的全局表单规则不应进入 Element Plus；输入框的边框和焦点由外层 wrapper 管理。
@@ -98,8 +99,8 @@ html.gzkp-theme-controlled body {
   .cherry-markdown.theme__github {
     font-family: $markdown-font-family;
 
-    // 原生主题的 body a 会覆盖 Markdown 链接色；悬停仅增加下划线。
-    a {
+    // 原生主题的 body a 会覆盖 Markdown 链接色；卡片使用自己的交互样式。
+    a:not(:where(.gzkp-app-card, .gzk-app-card)) {
       text-decoration: none;
 
       &,

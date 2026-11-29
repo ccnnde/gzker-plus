@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue';
 
-import { vBiliPlayers, vImgLoad } from '@/directives';
+import { vAppCards, vBiliPlayers, vImgLoad } from '@/directives';
 import { linkifyContent } from '@/utils/reply-content';
 import { UPDATE_SCROLLBAR_INJECTION_KEY } from '@/constants/inject-key';
 
@@ -33,6 +33,7 @@ const handleAnimationEnd = (event: AnimationEvent) => {
     <div
       v-img-load="updateScrollbar"
       v-bili-players="updateScrollbar"
+      v-app-cards="updateScrollbar"
       class="main-content markdown-body mention-reply-item-content"
       v-html="renderedContent"
     ></div>

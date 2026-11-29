@@ -2,6 +2,7 @@ import { directive as viewer } from 'v-viewer';
 import { browser } from 'wxt/browser';
 
 import { ExtensionMessageType } from '@/constants';
+import { SELECTOR_APP_CARD } from '@/constants/selector';
 
 import type { DialogBeforeCloseFn } from 'element-plus';
 import type Viewer from 'viewerjs';
@@ -98,6 +99,10 @@ export const viewerOptions: Viewer.Options = {
     return `${imageViewer.index + 1} / ${imageViewer.length}`;
   },
   filter(image: HTMLImageElement) {
+    if (image.closest(SELECTOR_APP_CARD)) {
+      return false;
+    }
+
     const { src } = image;
     const isImgGzkStaticRes = src.match(/guozaoke.com\/(\/)?static\/(avatar|emoji)/);
     const isImgSinaExpression = src.includes('face.t.sinajs.cn/t4/appstyle/expression');

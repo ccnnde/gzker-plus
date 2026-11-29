@@ -4,6 +4,11 @@
 export const SELECTOR_TOPIC_LINK = 'a[href^="/t/"]:not([href*="?p="])';
 
 /**
+ * 增强界面和论坛原生的一起玩应用卡片
+ */
+export const SELECTOR_APP_CARD = '.gzkp-app-card, .gzk-app-card';
+
+/**
  * 主题详情中的悬赏区块
  */
 export const SELECTOR_TOPIC_BOUNTY = ':scope > section#gzk-bounty';

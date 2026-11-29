@@ -327,6 +327,7 @@
     "onlyOriginalPoster": "Only OP",
     "originalPoster": "OP",
     "parseTopicFailed": "Failed to parse topic data, please refresh the page and try again",
+    "playTogether": "Play Together",
     "poll": {
       "anonymous": "Anonymous poll. Only totals are visible",
       "changeVote": "Change vote",
