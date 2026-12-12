@@ -186,8 +186,8 @@ const isMsgUnread = (index: number): boolean => {
               'message-unread': isMsgUnread(index),
             }"
           >
-            <a :href="item.userLink" target="_blank">
-              <img class="message-avatar" :src="item.avatarUrl" />
+            <a v-if="item.avatarUrl" :href="item.userLink" target="_blank">
+              <img class="message-avatar" :src="item.avatarUrl" alt="" />
             </a>
             <div class="message-main">
               <div class="message-title">

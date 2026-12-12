@@ -8,6 +8,7 @@ import {
   SELECTOR_CREDIT_LEVEL,
   SELECTOR_PROFILE_DIRECT_MESSAGE_LINK,
   SELECTOR_TOPIC_LINK,
+  SELECTOR_USER_AVATAR,
   SELECTOR_USER_DISPLAY_NAME,
   SELECTOR_USER_LEGACY_ID,
   SELECTOR_USER_LINK,
@@ -309,7 +310,9 @@ export const parseUserMessageList = (htmlStr: string): UserMessage[] => {
 
   return Array.from(messageElements).map((messageElement): UserMessage => {
     const titleElement = messageElement.querySelector('.main .title');
-    const avatarElement = messageElement.querySelector<HTMLImageElement>(':scope > a > img.avatar');
+    const avatarElement = messageElement.querySelector<HTMLImageElement>(
+      `:scope > .gzk-notice-avatar-wrap ${SELECTOR_USER_AVATAR}, :scope > ${SELECTOR_USER_AVATAR}`,
+    );
     const userElement = titleElement?.querySelector<HTMLAnchorElement>(SELECTOR_USER_LINK);
     const displayNameElement = titleElement?.querySelector<HTMLAnchorElement>(SELECTOR_USER_DISPLAY_NAME);
     const userLink = userElement?.getAttribute('href') || undefined;
