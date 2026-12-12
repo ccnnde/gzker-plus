@@ -204,10 +204,11 @@ export const parseUserInfo = (htmlStr: string): UserInfo => {
     throw new Error(t('floatUserInfo.parseFailed'));
   }
 
-  const details = profile.querySelector(':scope > .ui-content');
-  const uid = getProfileField(details, 'ID');
-  const memberNo = getElementText(profile, '.user-number > .number')?.match(/过早客第\s*(\d+)\s*号成员/)?.[1];
-  const checkInTime = getElementText(profile, '.user-number > .since')?.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+  const uid = getProfileField(profile, 'ID');
+  const membership = profile.querySelector('.user-number');
+  const memberNo = membership?.textContent?.match(/第\s*(\d+)\s*号成员/)?.[1];
+  const joinedAt = membership?.querySelector('time')?.getAttribute('datetime') ?? membership?.textContent;
+  const checkInTime = joinedAt?.match(/\d{4}-\d{2}-\d{2}/)?.[0];
 
   if (!uid || !memberNo) {
     throw new Error(t('floatUserInfo.parseFailed'));
@@ -238,8 +239,8 @@ export const parseUserInfo = (htmlStr: string): UserInfo => {
     generation: getElementText(identity, '.gzk-profile-generation'),
     signature: getElementText(profile, '.gzk-card-signature'),
     bio: getElementText(introduction ?? null, ':scope > .ui-content'),
-    email: getProfileField(details, 'Email'),
-    blog: parseMetadataLink(getProfileFieldElement(details, 'Blog')?.querySelector('a[href]')),
+    email: getProfileField(profile, 'Email'),
+    blog: parseMetadataLink(getProfileFieldElement(profile, 'Blog')?.querySelector('a[href]')),
     directMessageLink: parseMetadataLink(profile.querySelector(SELECTOR_PROFILE_DIRECT_MESSAGE_LINK)),
     creditLevel: parseMetadataLink(identity?.querySelector(SELECTOR_CREDIT_LEVEL)),
     avatarUrl: profile.querySelector('.gzk-profile-avatar > img')?.getAttribute('src') || undefined,
