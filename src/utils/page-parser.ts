@@ -340,15 +340,21 @@ export const parseSearchTopicResult = (htmlStr: string): SearchTopicResult => {
     throw new Error('解析搜索结果失败');
   }
 
-  const statusText = getElementText(searchElement, ':scope > .search-status') || '';
+  const statusText = getElementText(searchElement, '.search-status') || '';
+  const elapsedMilliseconds = statusText.match(/(\d+)\s*(?:ms|毫秒)/)?.[1];
   const query = searchElement.querySelector<HTMLInputElement>('input[name="q"]')?.value || '';
-  const paginationLinks = Array.from(searchElement.querySelectorAll<HTMLAnchorElement>(':scope > .search-pages a'));
-  const elapsedMilliseconds = statusText.match(/(\d+)\s*毫秒/)?.[1];
-  const previousPageLink = paginationLinks.find((link) => link.textContent?.trim() === '上一页');
-  const nextPageLink = paginationLinks.find((link) => link.textContent?.trim() === '下一页');
-  const resultElements = searchElement.querySelectorAll<HTMLElement>(':scope > .search-results > .result');
+
+  const paginationLinks = Array.from(searchElement.querySelectorAll<HTMLAnchorElement>('.search-pages a'));
+  const previousPageLink = paginationLinks.find((link) => {
+    return link.textContent?.includes('上一页');
+  });
+  const nextPageLink = paginationLinks.find((link) => {
+    return link.textContent?.includes('下一页');
+  });
+
+  const resultElements = searchElement.querySelectorAll<HTMLElement>('.search-results > .result');
   const list = Array.from(resultElements).map((resultElement): SearchTopicItem => {
-    const titleElement = resultElement.querySelector<HTMLAnchorElement>(':scope > h2 > a');
+    const titleElement = resultElement.querySelector<HTMLAnchorElement>('h3 > a, h2 > a');
     const link = titleElement?.getAttribute('href') || undefined;
     const nodeElement = resultElement.querySelector<HTMLAnchorElement>('.meta a[href^="/node/"]');
     const authorElement = resultElement.querySelector<HTMLAnchorElement>('.meta a[href^="/u/"]');
