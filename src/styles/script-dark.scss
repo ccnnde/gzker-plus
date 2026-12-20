@@ -1,7 +1,44 @@
 /* stylelint-disable selector-class-pattern */
 /* stylelint-disable no-descending-specificity */
-html[data-gzkp-theme] {
+html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
+  --gzkp-control-text: var(--el-text-color-primary);
+  --gzk-link: var(--el-color-primary);
+  --gzk-ui-panel: var(--el-bg-color-overlay);
+  --gzk-ui-surface: var(--el-bg-color);
+  --gzk-ui-soft: var(--el-fill-color-light);
+  --gzk-ui-hover: var(--el-fill-color);
+  --gzk-ui-border: var(--el-border-color-light);
+  --gzk-ui-border-strong: var(--el-border-color);
+  --gzk-ui-head: var(--el-fill-color-light);
+  --gzk-ui-text: var(--el-text-color-primary);
+  --gzk-ui-text-2: var(--el-text-color-regular);
+  --gzk-ui-muted: var(--el-text-color-secondary);
+  --gzk-ui-brand: var(--el-color-primary);
+  --gzk-ui-brand-hover: var(--el-color-primary-light-3);
+  --gzk-ui-brand-soft: var(--el-color-primary-light-9);
+  --gzk-sticky-canvas: var(--el-bg-color);
+  --gzk-ui-ok: color-mix(in srgb, var(--el-color-success) 30%, var(--gzkp-control-text));
+  --gzk-ui-ok-bg: color-mix(in srgb, var(--el-color-success) 12%, var(--el-bg-color));
+  --gzk-ui-danger: var(--el-color-danger);
+  --gzk-pro-surface: var(--el-bg-color-overlay);
+  --gzk-pro-bg: var(--el-bg-color);
+  --gzk-pro-soft: var(--el-fill-color-light);
+  --gzk-pro-border: var(--el-border-color);
+  --gzk-pro-line: var(--el-border-color-light);
+  --gzk-pro-ink: var(--el-text-color-primary);
+  --gzk-pro-text: var(--el-text-color-regular);
+  --gzk-pro-muted: var(--el-text-color-secondary);
+  --gzk-pro-brand: var(--el-color-primary);
+  --gzk-pro-brand-soft: var(--el-color-primary-light-9);
+  --gzk-pro-ok: var(--gzk-ui-ok);
+  --gzk-pro-ok-soft: var(--gzk-ui-ok-bg);
+
   background: var(--el-bg-color);
+
+  &[data-gzkp-theme='light-solarized'] {
+    // 金黄色选中背景需要比正文更深的 Solarized Base02。
+    --gzkp-control-text: #073642;
+  }
 
   body {
     --gzkp-navbar-text-hover: var(--el-color-primary);
@@ -306,27 +343,24 @@ html[data-gzkp-theme] {
     color: var(--el-color-primary) !important;
   }
 
+  // 论坛主按钮固定使用白字，浅亮主题色需要更深的底色。
+  .gzk-auth-btn--primary,
   .btn-primary,
   .yw-chat .btn-primary,
-  .dropdown.open > .dropdown-toggle.btn-primary {
-    color: var(--el-color-white) !important;
-    background-color: var(--el-color-primary);
-    border-color: var(--el-color-primary);
-
-    &:hover {
-      background-color: var(--el-color-primary-light-3);
-      border-color: var(--el-color-primary-light-3);
-    }
-  }
-
+  .dropdown.open > .dropdown-toggle.btn-primary,
   .btn-success {
-    color: var(--el-color-white);
-    background-color: var(--el-color-success);
-    border-color: var(--el-color-success);
+    --gzkp-button-accent: var(--el-color-primary);
 
-    &:hover {
-      background-color: var(--el-color-success-light-3);
-      border-color: var(--el-color-success-light-3);
+    color: var(--el-color-white) !important;
+    background: color-mix(in srgb, var(--gzkp-button-accent) 62%, #000) !important;
+    border-color: transparent;
+
+    &.btn-success {
+      --gzkp-button-accent: var(--el-color-success);
+    }
+
+    &:not(:disabled):is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--gzkp-button-accent) 52%, #000) !important;
     }
   }
 
@@ -377,6 +411,24 @@ html[data-gzkp-theme] {
     }
   }
 
+  .yw,
+  .yw-side-links,
+  .yw-dialog {
+    --yw-line: var(--el-border-color-light);
+    --yw-line-strong: var(--el-border-color);
+    --yw-muted: var(--el-text-color-secondary);
+    --yw-panel: var(--el-bg-color-overlay);
+    --yw-text: var(--gzkp-control-text);
+    --yw-link: var(--el-color-primary);
+    --yw-input: var(--el-bg-color);
+    --yw-subtle: var(--el-fill-color-light);
+    --yw-hover: var(--el-fill-color);
+    --yw-accent: var(--el-color-primary);
+    --yw-accent-hover: var(--el-color-primary-light-3);
+    --yw-accent-active: var(--el-color-primary-dark-2);
+    --yw-accent-soft: var(--el-color-primary-light-9);
+  }
+
   .container-box {
     background: var(--el-bg-color);
     border-color: var(--el-border-color-light);
@@ -404,21 +456,24 @@ html[data-gzkp-theme] {
       }
 
       &:enabled::file-selector-button:hover {
-        color: var(--el-color-primary);
+        color: var(--gzkp-control-text);
         background-color: var(--el-color-primary-light-9);
         border-color: var(--el-color-primary-light-5);
       }
     }
 
     &.yw {
-      --yw-line: var(--el-border-color-light);
-      --yw-muted: var(--el-text-color-secondary);
-      --yw-panel: var(--el-bg-color-overlay);
-      --yw-text: var(--el-text-color-primary);
-      --yw-link: var(--el-color-primary);
-      --yw-input: var(--el-bg-color);
-
       background-color: var(--el-bg-color);
+
+      .yw-upload-field {
+        input[type='file'] {
+          color: var(--yw-text);
+        }
+
+        &:focus-within {
+          border-color: var(--yw-accent);
+        }
+      }
 
       .yw-header {
         .muted {
@@ -456,12 +511,12 @@ html[data-gzkp-theme] {
       .yw-tags a {
         &:hover,
         &:focus-visible {
-          color: var(--yw-link);
+          color: var(--gzkp-control-text) !important;
           background-color: var(--el-color-primary-light-9);
         }
 
         &[aria-current] {
-          color: var(--el-text-color-primary);
+          color: var(--gzkp-control-text) !important;
           background-color: var(--el-color-primary-light-8);
         }
       }
@@ -499,6 +554,10 @@ html[data-gzkp-theme] {
         .yw-page-link,
         .yw-jump-shortcuts a {
           color: var(--pager-ink);
+
+          &:is(:hover, :focus-visible) {
+            border-color: var(--el-color-primary);
+          }
         }
 
         .yw-mobile-jump button {
@@ -568,9 +627,9 @@ html[data-gzkp-theme] {
       --sn-muted: var(--el-text-color-secondary);
       --sn-icon: var(--el-text-color-secondary);
       --sn-hover-bg: var(--el-fill-color-light);
-      --sn-hover-text: var(--el-color-primary);
+      --sn-hover-text: var(--gzkp-control-text);
       --sn-active-bg: var(--el-color-primary-light-9);
-      --sn-active-text: var(--el-color-primary);
+      --sn-active-text: var(--gzkp-control-text);
 
       .gzk-setting-nav__icon {
         &--points,
@@ -600,7 +659,7 @@ html[data-gzkp-theme] {
 
       .gzk-setting-nav__item {
         &:is(:hover, :focus-visible, .is-active, [aria-current='page']) .gzk-setting-nav__icon {
-          color: var(--el-color-primary);
+          color: var(--sn-active-text);
         }
       }
     }
@@ -629,6 +688,8 @@ html[data-gzkp-theme] {
     background-color: var(--el-fill-color-light);
   }
 
+  #nav-preferences,
+  #topic-opening,
   #custom-css,
   #reply-display {
     .gzk-reply-option {
@@ -699,13 +760,105 @@ html[data-gzkp-theme] {
     }
   }
 
+  .gzk-pager {
+    --gp-accent: var(--el-color-primary);
+    --gp-hover-bg: var(--el-fill-color);
+    --gp-muted: var(--el-text-color-secondary);
+    --gp-sep: var(--el-border-color);
+    --gp-text: var(--el-text-color-regular);
+
+    &__info {
+      background: var(--el-fill-color-light);
+    }
+  }
+
+  .gzk-lb {
+    &__podium-wrap,
+    &__toolbar,
+    &__row {
+      border-bottom-color: var(--el-border-color-light);
+    }
+
+    &__title,
+    &__podium-name,
+    &__name,
+    &__pts,
+    &__me-name,
+    &__me-score,
+    &__score-pill strong {
+      color: var(--el-text-color-primary);
+    }
+
+    &__sub,
+    &__unit,
+    &__toolbar,
+    &__me-hint,
+    &__rank-num,
+    &__pts-unit {
+      color: var(--el-text-color-secondary);
+    }
+
+    &__top-pill,
+    &__score-pill,
+    &__me-bar,
+    &__me-rank,
+    &__rule-box,
+    &__expand-btn,
+    &__search,
+    &__search input,
+    &__row:hover {
+      color: var(--el-text-color-regular);
+      background: var(--el-fill-color-light);
+      border-color: var(--el-border-color-light);
+    }
+  }
+
+  .yw-brand-char,
+  .yw-create-copy strong {
+    color: var(--el-text-color-primary);
+  }
+
+  .yw-side-link-text {
+    color: inherit;
+  }
+
+  .yw-side-link:is(:hover, :focus-visible),
+  .yw-card-footer .yw-more:is(:hover, :focus-visible),
+  .yw-card-live-badge.is-playing,
+  .yw-room-pill.is-playing {
+    color: var(--gzkp-control-text) !important;
+    background: var(--el-color-primary-light-9);
+  }
+
   #yw-lobby-chat .yw-chat,
   .yw-play-layout .yw-chat {
     --chat-bg: var(--el-bg-color);
     --chat-line: var(--el-border-color-light);
     --chat-muted: var(--el-text-color-secondary);
+    --chat-text: var(--gzkp-control-text);
+    --chat-line-strong: var(--el-border-color);
+    --chat-accent: var(--el-color-primary);
+    --chat-accent-hover: var(--el-color-primary-light-3);
+    --chat-accent-soft: var(--el-color-primary-light-9);
+    --chat-bubble: var(--el-fill-color-light);
+    --chat-input-bg: var(--el-bg-color);
+    --chat-subtle: var(--el-fill-color-light);
+    --chat-pill-bg: var(--el-fill-color);
+    --chat-pill-live-bg: var(--gzk-ui-ok-bg);
+    --chat-pill-live-ink: var(--gzk-ui-ok);
 
     color: var(--el-text-color-primary);
+
+    summary,
+    .yw-chat-hint,
+    .yw-chat-composer {
+      color: var(--el-text-color-secondary);
+      background: var(--el-fill-color-light);
+    }
+
+    .yw-chat-title {
+      color: var(--el-text-color-primary);
+    }
 
     .yw-chat-log a,
     .yw-chat-more {
@@ -745,11 +898,6 @@ html[data-gzkp-theme] {
   }
 
   &.gzkp-theme-controlled .yw-dialog {
-    --yw-line: var(--el-border-color-light);
-    --yw-muted: var(--el-text-color-secondary);
-    --yw-link: var(--el-color-primary);
-    --yw-input: var(--el-bg-color);
-
     color: var(--el-text-color-primary);
     background-color: var(--el-bg-color-overlay);
     border-color: var(--el-border-color);
@@ -916,6 +1064,82 @@ html[data-gzkp-theme] {
     }
   }
 
+  .gzk-home-toolbar-row {
+    background: var(--gzk-sticky-canvas) !important;
+  }
+
+  #gzk-desktop-post-trigger,
+  .node-topics .gzk-node-post-group > .btn {
+    color: var(--el-color-white) !important;
+    background: var(--el-color-primary) !important;
+
+    &:is(:hover, :focus-visible) {
+      background: var(--el-color-primary-light-3) !important;
+    }
+  }
+
+  .gzk-home-toolbar-row > .col-md-9 > .row,
+  .yw-lobby-board,
+  .gzk-navpref-planes {
+    background: var(--el-bg-color-overlay) !important;
+    border-color: var(--el-border-color-light);
+  }
+
+  .gzk-pro-hero {
+    background: linear-gradient(
+      110deg,
+      var(--gzk-pro-surface),
+      color-mix(in srgb, var(--gzk-pro-brand) 10%, var(--gzk-pro-surface))
+    );
+  }
+
+  .gzk-navpref-chip {
+    > input:enabled:not(:checked) + span {
+      color: var(--gzkp-control-text);
+      background: var(--el-bg-color);
+      border-color: var(--el-border-color);
+    }
+
+    &:hover > input:enabled:not(:checked) + span {
+      background: var(--el-color-primary-light-9);
+      border-color: var(--el-color-primary);
+    }
+
+    > input:checked + span {
+      color: var(--el-color-white);
+      background: var(--el-color-primary);
+      border-color: var(--el-color-primary);
+    }
+
+    &:hover > input:enabled:checked + span {
+      background: var(--el-color-primary-dark-2);
+      border-color: var(--el-color-primary-dark-2);
+    }
+
+    > input:disabled + span {
+      color: var(--el-text-color-placeholder);
+      background: var(--el-fill-color-light);
+      border-color: var(--el-border-color-light);
+      opacity: 1;
+    }
+
+    > input:focus-visible + span {
+      outline: 2px solid var(--el-color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .gzk-header-search .form-control,
+  .nodes a,
+  .gzk-lb__tabs,
+  .gzk-lb__rule-btn,
+  .yw-view-switch,
+  .yw-tags a {
+    color: var(--el-text-color-regular);
+    background: var(--el-fill-color-light);
+    border-color: var(--el-border-color);
+  }
+
   .sidebar-left .nav.nav-pills,
   .nav.nav-pills.gzk-home-tabs {
     > li {
@@ -1007,6 +1231,10 @@ html[data-gzkp-theme] {
       .gzk-profile-female {
         color: var(--el-color-danger) !important;
       }
+
+      .gzk-admin-badge {
+        color: var(--el-color-primary-dark-2) !important;
+      }
     }
 
     .ui-content .status {
@@ -1019,13 +1247,21 @@ html[data-gzkp-theme] {
     }
   }
 
+  &.gzkp-dark :is(.usercard, .user-page .profile) .ui-header .gzk-admin-badge {
+    color: var(--el-color-primary) !important;
+
+    path + path {
+      fill: var(--el-bg-color);
+    }
+  }
+
   .user-page .profile {
     .gzk-online {
       color: var(--el-text-color-primary);
       background: var(--el-color-success-light-9);
     }
 
-    .gzk-profile-actions {
+    .ui-header .gzk-profile-actions {
       .gzk-profile-action {
         color: var(--el-color-primary) !important;
         background: var(--el-color-primary-light-9);
@@ -1040,6 +1276,31 @@ html[data-gzkp-theme] {
         }
       }
 
+      .gzk-profile-follow {
+        color: var(--gzkp-control-text) !important;
+        background: var(--el-color-primary-light-9) !important;
+        border-color: var(--el-color-primary-light-5) !important;
+        box-shadow: none;
+
+        &:is(:hover, :focus-within) {
+          color: var(--gzkp-control-text) !important;
+          background: var(--el-color-primary-light-8) !important;
+          border-color: var(--el-color-primary) !important;
+        }
+
+        &.is-following {
+          color: var(--el-text-color-regular) !important;
+          background: var(--el-fill-color-light) !important;
+          border-color: var(--el-border-color) !important;
+
+          &:is(:hover, :focus-within) {
+            color: var(--el-text-color-primary) !important;
+            background: var(--el-fill-color) !important;
+            border-color: var(--el-border-color-hover) !important;
+          }
+        }
+      }
+
       a:focus-visible {
         outline-color: var(--el-color-primary);
       }
@@ -1048,6 +1309,34 @@ html[data-gzkp-theme] {
     .ui-header a.gzk-credit-level {
       color: var(--el-color-primary) !important;
       border-color: var(--el-color-primary-light-5) !important;
+    }
+  }
+
+  &.gzkp-dark .user-page .profile .gzk-profile-actions {
+    .gzk-profile-follow {
+      --gzkp-profile-action-accent: #34d399;
+    }
+
+    .gzk-dm-profile-link {
+      --gzkp-profile-action-accent: var(--el-color-primary);
+    }
+
+    :is(.gzk-profile-follow:not(.is-following), .gzk-dm-profile-link) {
+      color: color-mix(in srgb, var(--gzkp-profile-action-accent) 72%, var(--el-text-color-primary)) !important;
+      background: color-mix(in srgb, var(--gzkp-profile-action-accent) 15%, var(--el-bg-color)) !important;
+      border-color: color-mix(in srgb, var(--gzkp-profile-action-accent) 40%, var(--el-bg-color)) !important;
+      box-shadow: none;
+
+      &:is(:hover, :focus-within) {
+        color: color-mix(in srgb, var(--gzkp-profile-action-accent) 55%, var(--el-text-color-primary)) !important;
+        background: color-mix(in srgb, var(--gzkp-profile-action-accent) 23%, var(--el-bg-color)) !important;
+        border-color: color-mix(in srgb, var(--gzkp-profile-action-accent) 58%, var(--el-bg-color)) !important;
+      }
+
+      &:focus-visible,
+      > a:focus-visible {
+        outline-color: var(--gzkp-profile-action-accent);
+      }
     }
   }
 
@@ -1212,6 +1501,31 @@ html[data-gzkp-theme] {
     }
   }
 
+  .gzk-profile-activity {
+    .activity-meta {
+      color: color-mix(in srgb, var(--el-text-color-regular), var(--el-text-color-primary));
+    }
+
+    ol > li {
+      border-color: var(--el-border-color-light);
+    }
+  }
+
+  .node-topics > .ui-header .gzk-node-follow {
+    color: var(--gzkp-control-text) !important;
+    background: var(--el-color-primary-light-9) !important;
+    border-color: var(--el-color-primary-light-5) !important;
+
+    &:is(:hover, :focus-within) {
+      border-color: var(--el-color-primary) !important;
+    }
+  }
+
+  .gzk-play-pill.is-poll.is-open {
+    color: var(--gzk-ui-ok);
+    background: var(--gzk-ui-ok-bg);
+  }
+
   .user-page > .profile > .ui-header > div.username + span.label-success,
   .node-topics > .ui-header > span.label-success {
     padding: 0.2em 0;
@@ -1224,6 +1538,23 @@ html[data-gzkp-theme] {
   }
 
   .gzk-points {
+    --pt-accent: var(--el-color-primary);
+    --pt-accent-hover: var(--el-color-primary-light-3);
+    --pt-accent-soft: var(--el-color-primary-light-9);
+    --pt-border: var(--el-border-color-light);
+    --pt-border-strong: var(--el-border-color);
+    --pt-hover: var(--el-fill-color);
+    --pt-muted: var(--el-text-color-secondary);
+    --pt-neg: var(--el-text-color-regular);
+    --pt-ok-bg: var(--gzk-ui-ok-bg);
+    --pt-ok-text: var(--gzk-ui-ok);
+    --pt-ok-border: var(--el-color-success-light-7);
+    --pt-pos: var(--el-color-danger);
+    --pt-subtle: var(--el-fill-color-light);
+    --pt-surface: var(--el-bg-color-overlay);
+    --pt-text: var(--el-text-color-primary);
+    --pt-wallet-bg: var(--el-color-danger-light-9);
+    --pt-wallet-border: var(--el-color-danger-light-7);
     --gzk-point-red: var(--el-color-primary);
 
     .gzk-points-header,
@@ -1348,49 +1679,61 @@ html[data-gzkp-theme] {
   &:has(.dm-wrap) {
     &,
     .dm-wrap {
-      --bg: var(--el-bg-color-page);
-      --panel: var(--el-bg-color-overlay);
-      --text: var(--el-text-color-primary);
-      --muted: var(--el-text-color-secondary);
-      --line: var(--el-border-color);
-      --blue: var(--el-color-primary);
-      --soft: var(--el-fill-color-light);
-      --bubble: var(--el-color-primary-light-9);
+      --dm-bg: var(--el-bg-color-page);
+      --dm-surface: var(--el-bg-color);
+      --dm-surface-subtle: var(--el-fill-color-light);
+      --dm-surface-hover: var(--el-fill-color);
+      --dm-surface-active: var(--el-color-primary-light-9);
+      --dm-input-bg: var(--el-bg-color);
+      --dm-border: var(--el-border-color-light);
+      --dm-border-strong: var(--el-border-color);
+      --dm-text: var(--gzkp-control-text);
+      --dm-muted: color-mix(in srgb, var(--dm-text) 80%, var(--dm-surface));
+      --dm-accent: var(--el-color-primary);
+      --dm-accent-hover: var(--el-color-primary-light-3);
+      --dm-accent-ring: color-mix(in srgb, var(--dm-accent) 22%, transparent);
+      --dm-accent-soft: var(--el-color-primary-light-9);
+      --dm-on-accent: var(--el-color-white);
+      --dm-badge-bg: var(--dm-accent);
+      --dm-badge-text: var(--dm-on-accent);
+      --dm-bubble-mine: var(--dm-accent-soft);
+      --dm-bubble-mine-border: var(--el-color-primary-light-7);
+      --dm-bubble-mine-text: var(--dm-text);
+      --dm-bubble-peer: var(--dm-surface);
+      --dm-bubble-peer-border: var(--dm-border);
+      --dm-danger: var(--el-color-danger);
+      --dm-danger-soft: var(--el-color-danger-light-9);
+      --dm-ok-bg: var(--el-color-success-light-9);
+      --dm-ok-border: var(--el-color-success-light-7);
+      --dm-ok-text: color-mix(in srgb, var(--el-color-success) 20%, var(--dm-text));
+      --dm-warn-bg: var(--el-color-warning-light-9);
+      --dm-warn-border: var(--el-color-warning-light-7);
+      --dm-warn-text: color-mix(in srgb, var(--el-color-warning) 20%, var(--dm-text));
+      --dm-shadow: var(--el-box-shadow-lighter);
     }
 
     color-scheme: light;
 
     &.gzkp-dark {
       color-scheme: dark;
-
-      &,
-      .dm-wrap {
-        --panel: var(--el-bg-color);
-      }
     }
 
-    .dm-wrap .dm-list.panel {
-      overflow: hidden;
+    .dm-wrap .ui-header .title {
+      color: var(--el-text-color-primary);
     }
 
-    .dm-wrap textarea {
-      color: var(--el-text-color-regular);
-      background: var(--el-fill-color-lighter);
-      border-color: var(--el-border-color);
+    .dm-wrap textarea::placeholder {
+      color: var(--dm-muted);
+      opacity: 1;
+    }
 
-      &::placeholder {
-        color: var(--el-text-color-secondary);
-        opacity: 1;
-      }
+    .dm-wrap .dm-send-btn {
+      box-shadow: none;
     }
 
     @media (forced-colors: none) {
-      .dm-wrap #message-text:focus {
-        border-color: var(--el-color-primary);
-        outline: none;
-      }
-
       .dm-wrap #message-text::-webkit-resizer {
+        color: var(--dm-muted);
         background: linear-gradient(
             to bottom right,
             transparent 50%,
@@ -1403,24 +1746,13 @@ html[data-gzkp-theme] {
       }
     }
 
-    .primary {
-      color: var(--el-color-white);
-      background: var(--el-color-primary);
-      border-color: var(--el-color-primary);
-
-      &:hover {
-        background: var(--el-color-primary-light-3);
-        border-color: var(--el-color-primary-light-3);
-      }
-    }
-
     .dm-source {
       border-left-color: var(--el-color-primary);
     }
 
     .dm-badge {
-      color: var(--el-color-white);
-      background: var(--el-color-success);
+      color: var(--dm-badge-text);
+      background: var(--dm-badge-bg);
     }
 
     .dm-error {
@@ -1433,6 +1765,38 @@ html[data-gzkp-theme] {
   }
 
   .gzk-search {
+    --sr-accent: var(--el-color-primary);
+    --sr-accent-hover: var(--el-color-primary-light-3);
+    --sr-accent-ring: var(--gzkp-selection-bg-color);
+    --sr-accent-soft: var(--el-color-primary-light-9);
+    --sr-border: var(--el-border-color-light);
+    --sr-border-strong: var(--el-border-color);
+    --sr-excerpt: var(--el-text-color-regular);
+    --sr-hover: var(--el-fill-color);
+    --sr-input-bg: var(--el-bg-color);
+    --sr-mark-bg: var(--el-color-warning-light-9);
+    --sr-mark-text: var(--gzkp-control-text);
+    --sr-muted: var(--el-text-color-secondary);
+    --sr-node-bg: var(--el-fill-color);
+    --sr-node-text: var(--gzkp-control-text);
+    --sr-subtle: var(--el-fill-color-light);
+    --sr-surface: var(--el-bg-color);
+    --sr-text: var(--gzkp-control-text);
+    --sr-warn-bg: var(--sr-mark-bg);
+    --sr-warn-border: var(--el-color-warning-light-7);
+    --sr-warn-text: var(--sr-mark-text);
+
+    .hxt {
+      --hxt-accent: var(--gzk-ui-ok);
+      --hxt-accent-bg: var(--gzk-ui-ok-bg);
+      --hxt-bg: var(--sr-surface);
+      --hxt-card-bg: var(--sr-subtle);
+      --hxt-ink: var(--sr-text);
+      --hxt-line: var(--sr-border);
+      --hxt-link: var(--sr-accent);
+      --hxt-muted: var(--sr-muted);
+    }
+
     .filters,
     .result,
     .search-pages {
@@ -1460,8 +1824,8 @@ html[data-gzkp-theme] {
 
     mark,
     .notice {
-      color: var(--el-color-warning-dark-2);
-      background: var(--el-color-warning-light-9);
+      color: var(--sr-mark-text);
+      background: var(--sr-mark-bg);
     }
 
     .huanxituo-search {
@@ -1483,6 +1847,11 @@ html[data-gzkp-theme] {
   }
 
   .notifications {
+    .gzk-notice-tags {
+      --gn-text: var(--el-text-color-primary);
+      --gn-muted: var(--el-text-color-regular);
+    }
+
     .notification-item {
       border-color: var(--el-border-color-light);
 
@@ -1503,6 +1872,8 @@ html[data-gzkp-theme] {
   }
 
   .topics {
+    --read-hover: var(--el-fill-color-dark);
+
     .hotlink {
       padding-bottom: 13px;
       margin-bottom: 0;
@@ -1531,13 +1902,21 @@ html[data-gzkp-theme] {
         }
       }
 
-      .title :where(a) {
-        color: var(--el-text-color-regular);
+      .title a {
+        color: var(--el-text-color-regular) !important;
         text-shadow: none;
+
+        &[data-gzk-read='yes'] {
+          color: var(--el-text-color-secondary) !important;
+        }
+
+        &:is(:hover, :focus-visible) {
+          color: var(--el-color-primary) !important;
+        }
       }
 
       .meta {
-        color: var(--el-color-info-light-3);
+        color: var(--el-text-color-secondary);
 
         .node {
           background: var(--gzkp-node-bg-color);
@@ -1567,13 +1946,13 @@ html[data-gzkp-theme] {
           // 论坛的阅读状态优先于浏览器历史，使用 :any-link 覆盖论坛配色。
           &:visited:not([data-gzk-read]),
           &[data-gzk-read='yes']:any-link {
-            color: var(--el-text-color-primary);
-            background: var(--gzkp-reply-count-visited-bg-color);
+            color: var(--el-text-color-primary) !important;
+            background: var(--gzkp-reply-count-visited-bg-color) !important;
           }
 
           &[data-gzk-read='no']:any-link {
-            color: var(--el-color-white);
-            background: var(--gzkp-reply-count-new-bg-color, var(--el-color-primary-dark-2));
+            color: var(--el-color-white) !important;
+            background: var(--gzkp-reply-count-new-bg-color, var(--el-color-primary-dark-2)) !important;
           }
         }
       }
@@ -1821,12 +2200,17 @@ html[data-gzkp-theme] {
       border-color: var(--el-border-color-light);
 
       label {
+        color: var(--el-text-color-regular);
         text-shadow: none;
       }
 
       .nodes a {
-        color: var(--el-text-color-regular);
+        color: var(--gzkp-control-text) !important;
         text-shadow: none;
+
+        &:is(:hover, :focus-visible) {
+          background: var(--el-fill-color);
+        }
       }
     }
   }

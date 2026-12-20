@@ -8,20 +8,27 @@ import {
 } from '@/utils';
 import {
   DARK_MODE_CLASS,
-  FORUM_DEFAULT_STYLE,
+  FORUM_BASE_STYLE,
   FORUM_STYLE_ATTR,
   FORUM_THEME_ATTR,
   OptionsKey,
   THEME_ATTR,
 } from '@/constants';
+import { SELECTOR_FORUM_RETRO_STYLE } from '@/constants/selector';
 
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 
 const overrideForumStyle = (context: ContentScriptContext) => {
   const root = document.documentElement;
   let originalStyle: string | null | undefined;
+  let retroSheet: HTMLLinkElement | null = null;
 
   const restoreForumStyle = () => {
+    if (retroSheet) {
+      retroSheet.disabled = false;
+      retroSheet = null;
+    }
+
     if (originalStyle === undefined) {
       return;
     }
@@ -41,23 +48,35 @@ const overrideForumStyle = (context: ContentScriptContext) => {
       return;
     }
 
+    // 账号保存怀旧经典后，论坛还会额外加载一份带强制覆盖的样式表。
+    const sheet = document.querySelector<HTMLLinkElement>(SELECTOR_FORUM_RETRO_STYLE);
+
+    if (sheet && !sheet.disabled) {
+      sheet.disabled = true;
+      retroSheet = sheet;
+    }
+
     const currentStyle = root.getAttribute(FORUM_STYLE_ATTR);
 
-    // 保留原生选择，只在扩展自定义主题生效期间使用经典样式。
-    if (originalStyle === undefined || currentStyle !== FORUM_DEFAULT_STYLE) {
+    // 现代经典和缺省样式都会覆盖扩展配色，暂用怀旧经典作为基础。
+    if (originalStyle === undefined || currentStyle !== FORUM_BASE_STYLE) {
       originalStyle = currentStyle;
     }
 
-    if (currentStyle !== FORUM_DEFAULT_STYLE) {
-      root.setAttribute(FORUM_STYLE_ATTR, FORUM_DEFAULT_STYLE);
+    if (currentStyle !== FORUM_BASE_STYLE) {
+      root.setAttribute(FORUM_STYLE_ATTR, FORUM_BASE_STYLE);
     }
   };
 
   const observer = new MutationObserver(syncForumStyle);
+
   observer.observe(root, {
     attributes: true,
     attributeFilter: [THEME_ATTR, FORUM_STYLE_ATTR],
   });
+
+  // document_start 执行时，主题样式表可能尚未解析。
+  context.addEventListener(document, 'DOMContentLoaded', syncForumStyle);
 
   syncForumStyle();
 

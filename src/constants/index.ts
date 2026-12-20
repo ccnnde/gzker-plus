@@ -188,7 +188,7 @@ export const FORUM_THEME_ATTR = 'data-theme';
 
 export const FORUM_STYLE_ATTR = 'data-custom-css';
 
-export const FORUM_DEFAULT_STYLE = 'classic';
+export const FORUM_BASE_STYLE = 'retro';
 
 export const enum ReplyType {
   Topic = 'topic',

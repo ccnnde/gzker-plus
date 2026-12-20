@@ -1,3 +1,5 @@
+export const SELECTOR_FORUM_RETRO_STYLE = 'link[rel="stylesheet"][href*="/static/css/theme-retro-"]';
+
 /**
  * 主题链接元素
  */
