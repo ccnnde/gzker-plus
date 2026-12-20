@@ -1,0 +1,109 @@
+// 现代经典和怀旧经典沿用论坛原生弹窗，其他配色复用已映射的主题变量。
+html.gzkp-theme-controlled:is([data-gzkp-theme], [data-custom-css='geist'], [data-custom-css='claude']) {
+  #gzk-mobile-post-sheet .gzk-node-sheet {
+    --picker-text: var(--gzkp-control-text, var(--el-text-color-primary));
+    --picker-accent: var(--el-color-primary);
+    --picker-muted: color-mix(in srgb, var(--picker-text) 78%, var(--el-bg-color));
+
+    color: var(--picker-text);
+    background: var(--el-bg-color);
+    border-color: var(--el-border-color-light);
+    box-shadow: var(--gzkp-dialog-shadow);
+
+    &__title {
+      color: var(--picker-text);
+    }
+
+    &__plane,
+    &__empty,
+    &__search-icon,
+    &__footer {
+      color: var(--picker-muted);
+    }
+
+    &__search,
+    &__body,
+    &__footer {
+      border-color: var(--el-border-color-light);
+    }
+
+    &__close,
+    &__chip,
+    &__search-input,
+    &__footer {
+      background: var(--el-fill-color-light);
+    }
+
+    &__chip {
+      color: var(--picker-text) !important;
+    }
+
+    &__close,
+    &__search-input {
+      color: var(--picker-text);
+    }
+
+    &__search-input {
+      border-color: var(--el-border-color);
+
+      &::placeholder {
+        color: var(--picker-muted);
+      }
+
+      &:focus {
+        background: var(--el-bg-color);
+        border-color: var(--picker-accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--picker-accent) 20%, transparent);
+      }
+    }
+
+    &__mode {
+      &[data-sheet-mode='poll'] {
+        --picker-accent: var(--el-color-success);
+      }
+
+      &[data-sheet-mode='bounty'] {
+        --picker-accent: var(--el-color-warning);
+      }
+
+      &[data-sheet-mode='guess'] {
+        --picker-accent: #8b5cf6;
+      }
+
+      color: color-mix(in srgb, var(--picker-accent) 25%, var(--picker-text));
+      background: color-mix(in srgb, var(--picker-accent) 10%, var(--el-bg-color));
+      border-color: color-mix(in srgb, var(--picker-accent) 45%, var(--el-border-color));
+
+      &:hover {
+        border-color: var(--picker-accent);
+      }
+
+      &.is-active {
+        color: var(--el-color-white);
+        background: color-mix(in srgb, var(--picker-accent) 62%, #000);
+        border-color: transparent;
+      }
+
+      &[data-sheet-mode='none'].is-active {
+        background: var(--picker-accent);
+      }
+    }
+
+    &__close:hover,
+    &__chip:is(:hover, :focus-visible, .is-highlighted) {
+      background: var(--el-color-primary-light-9);
+      border-color: var(--picker-accent);
+    }
+
+    :is(button, a):focus-visible {
+      outline: 2px solid var(--picker-accent);
+      outline-offset: 2px;
+    }
+
+    &__footer kbd {
+      color: var(--picker-text);
+      background: var(--el-bg-color);
+      border-color: var(--el-border-color);
+    }
+  }
+}
