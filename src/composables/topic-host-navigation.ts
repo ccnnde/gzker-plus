@@ -3,18 +3,19 @@ import { ElMessage } from 'element-plus';
 
 import { request, waitTime } from '@/utils';
 import { emitter } from '@/utils/event-bus';
-import { topicLinkRegExp } from '@/constants';
+import { TOPIC_CREATE_PATH, topicLinkRegExp } from '@/constants';
 import { SELECTOR_TOPIC_LINK, SELECTOR_TOPIC_NODE_LINK } from '@/constants/selector';
 
 import topicLoadingIcon from '@/assets/icons/topic-loading.svg?raw';
 
 import type { Ref } from 'vue';
+import type { TopicAddonMode } from '@/types';
 
 interface UseTopicHostNavigationOptions {
   isTopicPage: Readonly<Ref<boolean>>;
   openTopicInBlank: Readonly<Ref<boolean>>;
   onTopicSelected: (topicId: string | undefined) => void;
-  onCreateTopic: (node: string) => void;
+  onCreateTopic: (node: string, mode: TopicAddonMode) => void;
 }
 
 interface UseTopicHostNavigationResult {
@@ -102,10 +103,16 @@ export const useTopicHostNavigation = ({
       await waitTime(300);
 
       if (import.meta.env.PROD) {
-        await request(href);
+        await request(href, { credentials: 'include' });
       }
 
-      onCreateTopic(node);
+      const { searchParams } = new URL(href, location.href);
+      const modes = ['poll', 'bounty', 'guess'] as const;
+      const mode = modes.find((name) => {
+        return searchParams.get(name) === '1';
+      });
+
+      onCreateTopic(node, mode ?? 'none');
     } catch (err) {
       ElMessage.error((err as Error).message);
       console.error(err);
@@ -128,7 +135,7 @@ export const useTopicHostNavigation = ({
   };
 
   const openCreateTopicForCurrentNode = () => {
-    return openCreateTopic(`/t/create/${getCurrentNode()}`);
+    return openCreateTopic(`${TOPIC_CREATE_PATH}${getCurrentNode()}`);
   };
 
   const insertTopicButton = () => {
@@ -139,7 +146,7 @@ export const useTopicHostNavigation = ({
       const button = document.createElement('a');
       const editIcon = document.createElement('div');
 
-      button.href = `/t/create/${DEFAULT_CREATE_TOPIC_NODE}`;
+      button.href = `${TOPIC_CREATE_PATH}${DEFAULT_CREATE_TOPIC_NODE}`;
       button.className = `btn btn-primary ${CREATE_BUTTON_CLASS}`;
       editIcon.className = 'i-mdi-lead-pencil';
 

@@ -587,6 +587,23 @@ export interface TopicMarkdownLabels {
   replyThanks: string;
 }
 
+export type TopicAddonMode = 'none' | 'poll' | 'bounty' | 'guess';
+
+export interface TopicBountyDraft {
+  amount: number | null;
+  days: number;
+}
+
+export interface TopicGuessDraft {
+  question: string;
+  options: string[];
+  deadline: string;
+  graceDays: number | null;
+  minBet: number | null;
+  maxBet: number | null;
+  seedAmount: number | null;
+}
+
 export interface TopicPollDraft {
   enabled: boolean;
   question: string;
@@ -619,15 +636,20 @@ export interface TopicEditData {
   pollLocked: boolean;
 }
 
-export interface TopicForm {
-  node: string;
-  title: string;
-  content: string;
+export interface TopicAddons {
+  mode?: TopicAddonMode;
+  bounty?: TopicBountyDraft;
+  guess?: TopicGuessDraft;
   poll?: TopicPollDraft;
 }
 
-export interface EditHistoryItem {
-  poll?: TopicPollDraft;
+export interface TopicForm extends TopicAddons {
+  node: string;
+  title: string;
+  content: string;
+}
+
+export interface EditHistoryItem extends TopicAddons {
   id: string;
   uid: string;
   topicId?: string;

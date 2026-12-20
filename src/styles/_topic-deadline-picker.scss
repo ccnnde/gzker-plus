@@ -1,0 +1,71 @@
+.topic-deadline-picker.el-popper {
+  box-sizing: border-box;
+  width: min(280px, calc(100vw - 32px));
+  border-color: var(--el-border-color);
+
+  .el-popper__arrow::before {
+    border-color: var(--el-border-color);
+  }
+
+  .el-date-picker {
+    width: 100%;
+  }
+
+  .el-picker-panel__content {
+    width: auto;
+    margin: 8px;
+  }
+
+  .el-date-picker__time-header {
+    padding: 8px;
+  }
+
+  .el-date-picker__header {
+    padding: 8px 8px 0;
+    margin: 0;
+  }
+
+  .el-date-picker__header-label {
+    font-size: 14px;
+  }
+
+  .el-date-picker__header--bordered {
+    padding-bottom: 8px;
+  }
+
+  .el-date-table th {
+    height: 24px;
+    padding: 0;
+    text-align: center;
+  }
+
+  .el-date-table td {
+    height: 28px;
+    padding: 0;
+  }
+
+  .el-date-table .el-date-table-cell {
+    height: 28px;
+    padding: 2px 0;
+  }
+
+  .el-month-table td,
+  .el-year-table td {
+    padding: 4px 0;
+  }
+
+  .el-time-panel {
+    right: 0;
+    left: auto;
+    width: 136px;
+  }
+
+  .el-time-spinner__wrapper {
+    max-height: 144px;
+  }
+
+  .el-time-spinner__list::before,
+  .el-time-spinner__list::after {
+    height: 56px;
+  }
+}

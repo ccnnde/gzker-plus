@@ -7,6 +7,7 @@ import { GZK_URL, NoticeKind, ReplyType, SearchResultType } from '@/constants';
 import {
   SELECTOR_CREDIT_LEVEL,
   SELECTOR_PROFILE_DIRECT_MESSAGE_LINK,
+  SELECTOR_TOPIC_ADDONS,
   SELECTOR_TOPIC_LINK,
   SELECTOR_USER_AVATAR,
   SELECTOR_USER_DISPLAY_NAME,
@@ -504,6 +505,13 @@ export const checkAlertInfo = (
 
     if (topicForm && error) {
       throw new Error(error.textContent?.trim() || failureMessage);
+    }
+
+    const addons = topicForm?.querySelector(SELECTOR_TOPIC_ADDONS);
+
+    if (addons) {
+      const message = addons.querySelector('[role="alert"]:not(:empty)')?.textContent?.trim();
+      throw new Error(message || failureMessage);
     }
   }
 

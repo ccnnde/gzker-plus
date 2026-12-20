@@ -7,6 +7,7 @@ import type { ElementPositionAndSize, Options, StorageSettings } from '@/types';
  */
 export const GZK_URL = 'https://www.guozaoke.com';
 
+export const TOPIC_CREATE_PATH = '/t/create/';
 export const TOPIC_DELETE_PATH = '/t/destory/';
 export const TOPIC_EDIT_PATH = '/t/edit/';
 

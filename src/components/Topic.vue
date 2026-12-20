@@ -63,7 +63,7 @@ import TopicUserInfoPopover from './TopicUserInfoPopover.vue';
 
 import type { CSSProperties } from 'vue';
 import type { DialogBeforeCloseFn, ScrollbarDirection } from 'element-plus';
-import type { TopicAction, UserReplyItem, UserTopic } from '@/types';
+import type { TopicAction, TopicAddonMode, UserReplyItem, UserTopic } from '@/types';
 
 import 'viewerjs/dist/viewer.css';
 
@@ -279,8 +279,8 @@ const { openCreateTopicForCurrentNode } = useTopicHostNavigation({
     openDialog();
     openTopic(selectedTopicId);
   },
-  onCreateTopic: (node) => {
-    addTopic(node);
+  onCreateTopic: (node, mode) => {
+    addTopic(node, mode);
   },
 });
 
@@ -645,9 +645,9 @@ provide(UPDATE_SCROLLBAR_INJECTION_KEY, updateScrollbar);
 
 const topicEditor = ref<InstanceType<typeof TopicEditor> | null>(null);
 
-const addTopic = (node: string) => {
+const addTopic = (node: string, mode: TopicAddonMode) => {
   const shouldRefreshAfterCreate = !dialogVisible.value;
-  topicEditor.value?.openCreateEditor(node, shouldRefreshAfterCreate);
+  topicEditor.value?.openCreateEditor(node, shouldRefreshAfterCreate, mode);
 };
 
 const replyEditor = ref<InstanceType<typeof ReplyEditor> | null>(null);
@@ -1380,7 +1380,10 @@ onUnmounted(() => {
 }
 
 .gzkp-topic-dialog {
+  width: 45%;
   padding: 0;
+
+  @include dynamic-width(55%, 60%, 65%, 70%, 75%, 80%, 85%, 90%);
 
   .el-dialog__header {
     padding: 0;
@@ -1455,13 +1458,6 @@ onUnmounted(() => {
   .el-dialog__header {
     padding-bottom: 0;
   }
-}
-
-.gzkp-topic-dialog,
-.gzkp-topic-editor-dialog {
-  width: 45%;
-
-  @include dynamic-width(55%, 60%, 65%, 70%, 75%, 80%, 85%, 90%);
 }
 
 .gzkp-reply-editor-dialog,

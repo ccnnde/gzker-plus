@@ -3,6 +3,8 @@
  */
 export const SELECTOR_TOPIC_LINK = 'a[href^="/t/"]:not([href*="?p="])';
 
+export const SELECTOR_TOPIC_ADDONS = '[data-addons-editor]';
+
 /**
  * 增强界面和论坛原生的一起玩应用卡片
  */

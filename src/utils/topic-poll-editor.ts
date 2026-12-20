@@ -1,6 +1,6 @@
 import { t } from '@/i18n';
 
-import type { TopicPollDraft, TopicPollEditData } from '@/types';
+import type { TopicGuessDraft, TopicPollDraft, TopicPollEditData } from '@/types';
 
 const DAY_SECONDS = 86400;
 
@@ -9,7 +9,14 @@ export const MAX_POLL_OPTIONS = 20;
 export const MAX_POLL_OPTION_LENGTH = 100;
 export const MAX_POLL_QUESTION_LENGTH = 160;
 export const MIN_POLL_DURATION_MS = 60 * 1000;
-export const MAX_POLL_DURATION_MS = 30 * DAY_SECONDS * 1000;
+export const MAX_POLL_DURATION_MS = 7 * DAY_SECONDS * 1000;
+export const MAX_GUESS_OPTIONS = 10;
+export const DEFAULT_GUESS_GRACE_DAYS = 7;
+export const MIN_GUESS_GRACE_DAYS = 1;
+export const MAX_GUESS_GRACE_DAYS = 30;
+export const GUESS_GRACE_PRESETS = [DEFAULT_GUESS_GRACE_DAYS, 14, MAX_GUESS_GRACE_DAYS];
+export const MIN_GUESS_DURATION_MS = 10 * MIN_POLL_DURATION_MS;
+export const MAX_GUESS_DURATION_MS = 30 * DAY_SECONDS * 1000;
 
 export const formatPollDeadline = (timestamp: number): string => {
   const date = new Date(timestamp);
@@ -28,6 +35,18 @@ export const createPollDraft = (): TopicPollDraft => {
     revote: true,
     results: 'always',
     deadline: formatPollDeadline(Date.now() + 3 * DAY_SECONDS * 1000),
+  };
+};
+
+export const createGuessDraft = (): TopicGuessDraft => {
+  return {
+    question: '',
+    options: ['', ''],
+    deadline: formatPollDeadline(Date.now() + DAY_SECONDS * 1000),
+    graceDays: DEFAULT_GUESS_GRACE_DAYS,
+    minBet: 1,
+    maxBet: 100,
+    seedAmount: 0,
   };
 };
 
@@ -77,17 +96,24 @@ export const parsePollDraft = (value: string, revisionRequired: boolean): TopicP
   }
 };
 
-export const getPollErrors = (draft: TopicPollDraft, now: number = Date.now()): Record<string, string> => {
+export const getChoiceErrors = (
+  draft: TopicPollDraft | TopicGuessDraft,
+  now: number = Date.now(),
+): Record<string, string> => {
   const errors: Record<string, string> = {};
 
+  const guess = 'minBet' in draft;
+  const messages = guess ? 'enhancedTopic.guessEditor' : 'enhancedTopic.pollEditor';
+  const maxOptions = guess ? MAX_GUESS_OPTIONS : MAX_POLL_OPTIONS;
+
   if (!draft.question.trim()) {
-    errors.question = t('enhancedTopic.pollEditor.missingQuestion');
+    errors.question = t(`${messages}.missingQuestion`);
   } else if (draft.question.length > MAX_POLL_QUESTION_LENGTH) {
-    errors.question = t('enhancedTopic.pollEditor.questionTooLong');
+    errors.question = t(`${messages}.questionTooLong`);
   }
 
-  if (draft.options.length < MIN_POLL_OPTIONS || draft.options.length > MAX_POLL_OPTIONS) {
-    errors.options = t('enhancedTopic.pollEditor.invalidOptions');
+  if (draft.options.length < MIN_POLL_OPTIONS || draft.options.length > maxOptions) {
+    errors.options = t(`${messages}.invalidOptions`);
   }
 
   const normalized = draft.options.map((option) => {
@@ -101,27 +127,29 @@ export const getPollErrors = (draft: TopicPollDraft, now: number = Date.now()): 
     });
 
     if (!value) {
-      errors[`options.${index}`] = t('enhancedTopic.pollEditor.missingOption');
+      errors[`options.${index}`] = t(`${messages}.missingOption`);
     } else if (value.length > MAX_POLL_OPTION_LENGTH) {
       errors[`options.${index}`] = t('enhancedTopic.pollEditor.optionTooLong');
     } else if (duplicated) {
-      errors[`options.${index}`] = t('enhancedTopic.pollEditor.duplicateOptions');
+      errors[`options.${index}`] = t(`${messages}.duplicateOptions`);
     }
   });
 
-  if (!Number.isInteger(draft.maxChoices) || draft.maxChoices < 1 || draft.maxChoices > draft.options.length) {
-    errors.maxChoices = t('enhancedTopic.pollEditor.invalidMaxChoices');
+  const closesAt = new Date(draft.deadline).getTime();
+  const duration = closesAt - now;
+  const minDuration = guess ? MIN_GUESS_DURATION_MS : MIN_POLL_DURATION_MS;
+  const maxDuration = guess ? MAX_GUESS_DURATION_MS : MAX_POLL_DURATION_MS;
+
+  if (!Number.isFinite(duration) || duration < minDuration || duration > maxDuration) {
+    errors.deadline = t(`${messages}.invalidDeadline`);
   }
 
-  const closesAt = Math.floor(new Date(draft.deadline).getTime() / 1000);
-  const nowSeconds = now / 1000;
+  if (guess) {
+    return errors;
+  }
 
-  if (
-    !Number.isFinite(closesAt) ||
-    closesAt < nowSeconds + MIN_POLL_DURATION_MS / 1000 ||
-    closesAt > nowSeconds + MAX_POLL_DURATION_MS / 1000
-  ) {
-    errors.deadline = t('enhancedTopic.pollEditor.invalidDeadline');
+  if (!Number.isInteger(draft.maxChoices) || draft.maxChoices < 1 || draft.maxChoices > draft.options.length) {
+    errors.maxChoices = t('enhancedTopic.pollEditor.invalidMaxChoices');
   }
 
   if (!['always', 'after_vote', 'after_close'].includes(draft.results)) {

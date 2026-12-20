@@ -12,17 +12,19 @@ import {
   parseUserInfo,
   parseUserMessageList,
 } from '@/utils/page-parser';
+import { serializeTopicAddons } from '@/utils/topic-addons';
 import { mergeTopicReplies } from '@/utils/topic-export';
 import { parseUserTopic } from '@/utils/topic-parser';
 import { serializePoll } from '@/utils/topic-poll-editor';
 import {
   GZK_URL,
+  TOPIC_CREATE_PATH,
   TOPIC_DELETE_PATH,
   TOPIC_EDIT_PATH,
   TOPIC_EXPORT_MAX_CONCURRENT,
   TOPIC_REPLY_PAGE_SIZE,
 } from '@/constants';
-import { SELECTOR_MSG_UNREAD_INDICATOR } from '@/constants/selector';
+import { SELECTOR_MSG_UNREAD_INDICATOR, SELECTOR_TOPIC_ADDONS } from '@/constants/selector';
 
 import type {
   BountyAcceptance,
@@ -289,17 +291,31 @@ export const getEditedTopic = async (topicId?: string): Promise<TopicEditData> =
   return parseEditedTopic(data);
 };
 
-export const createTopic = async ({ node, title, content, poll }: TopicForm): Promise<void> => {
-  const pollData = poll?.enabled ? serializePoll(poll) : '';
-  const path = `/t/create/${node}`;
+export const getTopicBalance = async (node: string): Promise<number> => {
+  const html = await request(`${TOPIC_CREATE_PATH}${node}`, {
+    credentials: 'include',
+    cache: 'no-store',
+  });
+  const page = new DOMParser().parseFromString(html, 'text/html');
+  const balance = page.querySelector<HTMLElement>(SELECTOR_TOPIC_ADDONS)?.dataset.balance;
+
+  if (!balance || !/^\d+$/.test(balance)) {
+    throw new Error(t('enhancedTopic.addons.balanceFailed'));
+  }
+
+  return Number(balance);
+};
+
+export const createTopic = async (form: TopicForm): Promise<void> => {
+  const { node, title, content } = form;
+  const path = `${TOPIC_CREATE_PATH}${node}`;
   const data = await request(path, {
     method: 'POST',
     credentials: 'include',
     body: new URLSearchParams({
       title,
       content,
-      gzk_poll_required: pollData ? '1' : '0',
-      gzk_poll: pollData,
+      ...serializeTopicAddons(form),
       gzk_mentions: '[]',
       _xsrf: getXsrfToken(),
     }),

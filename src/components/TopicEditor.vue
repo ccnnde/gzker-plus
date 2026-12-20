@@ -17,12 +17,13 @@ import {
   saveEditHistory,
 } from '@/utils/edit-history';
 import { convertWeiboEmojiToImg, convertWeiboImgToEmoji } from '@/utils/emoji';
+import { createGuessDraft, createPollDraft } from '@/utils/topic-poll-editor';
 import { DialogType } from '@/constants';
 
 import TopicEditorPanel from './TopicEditorPanel.vue';
 
 import type { CascaderNode, CascaderProps, DialogBeforeCloseFn } from 'element-plus';
-import type { EditHistoryItem, TopicEditData, TopicForm, TreeNode } from '@/types';
+import type { EditHistoryItem, TopicAddonMode, TopicEditData, TopicForm, TreeNode } from '@/types';
 
 interface Props {
   inlineTarget?: HTMLElement | null;
@@ -44,6 +45,26 @@ const topicForm = reactive<TopicForm>({
   title: '',
   content: '',
 });
+
+const changeMode = (mode: TopicAddonMode) => {
+  topicForm.mode = mode;
+
+  if (mode === 'poll') {
+    topicForm.poll ??= createPollDraft();
+  } else if (mode === 'guess') {
+    topicForm.guess ??= createGuessDraft();
+  } else if (mode === 'bounty') {
+    topicForm.bounty ??= {
+      amount: 5,
+      days: 1,
+    };
+  }
+
+  if (topicForm.poll) {
+    topicForm.poll.enabled = mode === 'poll';
+  }
+};
+
 const isAddContent = ref(true);
 const editData = ref<TopicEditData>();
 const editorVisible = ref(false);
@@ -104,7 +125,7 @@ const focusCreateTitle = () => {
   });
 };
 
-const openCreateEditor = async (node: string, shouldRefreshAfterCreate: boolean) => {
+const openCreateEditor = async (node: string, shouldRefreshAfterCreate: boolean, mode: TopicAddonMode) => {
   if (editorVisible.value) {
     closeEditor();
   }
@@ -114,6 +135,7 @@ const openCreateEditor = async (node: string, shouldRefreshAfterCreate: boolean)
   refreshAfterCreate = shouldRefreshAfterCreate;
   editHistoryId = '';
   topicForm.node = node;
+  changeMode(mode);
   topicForm.title = '';
   topicForm.content = '';
   resetDialogFullscreen();
@@ -223,6 +245,9 @@ const closeEditor = () => {
   topicForm.node = '';
   topicForm.title = '';
   topicForm.content = '';
+  topicForm.mode = undefined;
+  topicForm.guess = undefined;
+  topicForm.bounty = undefined;
   topicForm.poll = undefined;
   editData.value = undefined;
   resetDialogFullscreen();
@@ -253,7 +278,7 @@ const editorHistoryType = computed<EditHistoryType>(() => {
 
 watch(
   () => {
-    return [topicForm.title, topicForm.content, topicForm.poll];
+    return [topicForm.title, topicForm.content, topicForm.poll, topicForm.mode, topicForm.bounty, topicForm.guess];
   },
   () => {
     if (!editHistoryId) {
@@ -289,6 +314,9 @@ const importEditHistory = async (data: EditHistoryItem) => {
 
   if (isAddContent.value) {
     topicForm.poll = cloneDeep(data.poll);
+    topicForm.guess = cloneDeep(data.guess);
+    topicForm.bounty = cloneDeep(data.bounty);
+    changeMode(data.mode ?? (data.poll?.enabled ? 'poll' : 'none'));
 
     if (topicForm.poll) {
       delete topicForm.poll.revision;
@@ -385,10 +413,14 @@ defineExpose({
       v-model:title="topicForm.title"
       v-model:content="topicForm.content"
       v-model:poll="topicForm.poll"
-      allow-poll
+      :mode="topicForm.mode"
+      :node="topicForm.node"
+      :bounty="topicForm.bounty"
+      :guess="topicForm.guess"
       :editor-title="editorTitle"
       :editor-history-type="editorHistoryType"
       :loading="isLoading"
+      @change-mode="changeMode"
       @close="closeEditor"
       @submit="sendTopic"
       @import-history="importEditHistory"
@@ -401,6 +433,7 @@ defineExpose({
 .gzkp-topic-editor-dialog {
   --topic-editor-panel-inset: var(--el-dialog-padding-primary);
 
+  width: clamp(45%, 940px, 90%);
   height: 540px;
   padding-inline: 0;
 
