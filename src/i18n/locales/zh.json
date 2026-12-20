@@ -283,6 +283,7 @@
       "amount": "悬赏早点",
       "days": "{days} 天",
       "duration": "悬赏期限",
+      "history": "{amount} 早点 · {days} 天",
       "invalidAmount": "请输入 5–100 的整数",
       "invalidDays": "请选择 1、3 或 7 天",
       "remove": "移除悬赏",
@@ -336,6 +337,7 @@
       "duplicateOptions": "竞猜选项不能重复",
       "graceDays": "封盘后开奖宽限期（1–30 天）",
       "graceHint": "开奖截止前 1 天，消息中心会提醒发起人，开奖宽限期可延长 1 次，最多 {maxDays} 天",
+      "history": "底池赞助 {seed} 早点 · 每人 {min}–{max} 早点 · 开奖宽限期 {days} 天",
       "invalidBet": "请输入 1–500 的整数",
       "invalidDeadline": "封盘时间须在 10 分钟后至 30 天内",
       "invalidGrace": "开奖宽限期须为 1–30 天的整数",
@@ -449,7 +451,6 @@
       "label": "投票",
       "maxChoices": "最多可选 {count} 项",
       "missingOption": "选项 {index}（未填写）",
-      "notAttached": "未附加",
       "private": "不公开参与者",
       "public": "公开参与者",
       "revoteDisabled": "不允许修改或撤回投票"

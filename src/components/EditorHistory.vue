@@ -7,6 +7,7 @@ import { useScrollbar } from '@/composables/scrollbar';
 import { t } from '@/i18n';
 import { deleteAllEditHistoryByType, EditHistoryType, getAllEditHistoryByType } from '@/utils/edit-history';
 
+import EditorHistoryGuess from './EditorHistoryGuess.vue';
 import EditorHistoryPoll from './EditorHistoryPoll.vue';
 
 import type { EditHistoryItem } from '@/types';
@@ -181,7 +182,23 @@ defineExpose({
                   :class="`history-card-content cherry-markdown theme__${markdownTheme}`"
                   v-html="renderMarkdown(item.content) || '-'"
                 ></p>
-                <EditorHistoryPoll v-if="item.poll" :poll="item.poll" />
+                <section v-if="item.mode === 'bounty' && item.bounty" class="editor-history-bounty">
+                  <label class="history-card-label">{{ $t('enhancedTopic.bounty.label') }}</label>
+                  <p class="history-card-content">
+                    {{
+                      $t(
+                        'enhancedTopic.bountyEditor.history',
+                        { amount: item.bounty.amount ?? '-', days: item.bounty.days },
+                        item.bounty.days,
+                      )
+                    }}
+                  </p>
+                </section>
+                <EditorHistoryGuess v-else-if="item.mode === 'guess' && item.guess" :draft="item.guess" />
+                <EditorHistoryPoll
+                  v-else-if="item.poll && (item.mode === 'poll' || (item.mode === undefined && item.poll.enabled))"
+                  :draft="item.poll"
+                />
               </ElCard>
             </ElTimelineItem>
           </TransitionGroup>
@@ -297,6 +314,10 @@ defineExpose({
   color: var(--el-text-color-regular);
   border-left: 3px solid var(--el-color-primary);
   border-radius: var(--el-border-radius-small);
+}
+
+.editor-history-bounty {
+  margin-top: 16px;
 }
 
 .history-card-content {

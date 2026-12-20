@@ -283,6 +283,7 @@
       "amount": "Bounty points",
       "days": "{days} day | {days} days",
       "duration": "Duration",
+      "history": "{amount} points · {days} day | {amount} points · {days} days",
       "invalidAmount": "Enter an integer from 5 to 100",
       "invalidDays": "Choose 1, 3 or 7 days",
       "remove": "Remove bounty",
@@ -336,6 +337,7 @@
       "duplicateOptions": "Outcomes must be distinct",
       "graceDays": "Result grace period after closing (1–30 days)",
       "graceHint": "The message center reminds the creator one day before the result deadline, and the creator can extend the grace period once, up to {maxDays} days",
+      "history": "Seed {seed} points · {min}–{max} points per person · Days to announce the result: {days}",
       "invalidBet": "Enter an integer from 1 to 500",
       "invalidDeadline": "Choose a time between 10 minutes and 30 days from now",
       "invalidGrace": "Enter a whole number of days from 1 to 30",
@@ -449,7 +451,6 @@
       "label": "Poll",
       "maxChoices": "Choose up to {count} options",
       "missingOption": "Option {index} (empty)",
-      "notAttached": "Not attached",
       "private": "Private participants",
       "public": "Public participants",
       "revoteDisabled": "Changing or withdrawing votes is disabled"
