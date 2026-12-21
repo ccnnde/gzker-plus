@@ -7,6 +7,7 @@ import {
   SELECTOR_TOPIC_BOUNTY,
   SELECTOR_TOPIC_POLL,
   SELECTOR_TOPIC_TAG_LINK,
+  SELECTOR_USER_ADMIN_BADGE,
   SELECTOR_USER_DISPLAY_NAME,
   SELECTOR_USER_LINK,
 } from '@/constants/selector';
@@ -173,19 +174,20 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
   const authorLink = authorElement?.getAttribute('href') || undefined;
   const voteElement = metaElement?.querySelector<HTMLAnchorElement>('.J_replyVote');
   const timeElements = Array.from(metaElement?.querySelectorAll<HTMLElement>(':scope > span.time') || []);
-  const hasTimeLabel = (label: string) => {
-    return timeElements.some((element) => element.textContent?.trim() === label);
-  };
+
+  const isOriginalPoster = timeElements.some((element) => {
+    return element.textContent?.trim() === '楼主';
+  });
   const [replyTimeElement, replyIpElement] = timeElements.filter((element) => {
     const text = element.textContent?.trim();
-    return Boolean(text) && text !== '楼主' && text !== '管理员';
+
+    return Boolean(text) && text !== '楼主';
   });
+
   const voteLink = voteElement?.getAttribute('href');
   const replyId = item.id.match(/^r(\d+)$/)?.[1] || voteLink?.match(/[?&]reply_id=(\d+)/)?.[1];
   const replyNumberText = metaElement?.querySelector(':scope > span.floor:not(.reply-to)')?.textContent;
-  const hasAdministratorIcon = Boolean(metaElement?.querySelector('.icon-group[title="管理员"]'));
-  const isOriginalPoster = hasTimeLabel('楼主');
-  const isAdministrator = hasAdministratorIcon || hasTimeLabel('管理员');
+  const isAdministrator = Boolean(metaElement?.querySelector(SELECTOR_USER_ADMIN_BADGE));
   const isBountyAccepted = Boolean(metaElement?.querySelector(SELECTOR_REPLY_BOUNTY_ACCEPTED));
 
   return {

@@ -47,6 +47,7 @@ export const SELECTOR_REPLY_EDIT_BUTTON = '[data-gzkp-reply-edit]';
 export const SELECTOR_USER_LINK = 'a[href^="/u/"]:not([href*="?p="])';
 
 export const SELECTOR_USER_DISPLAY_NAME = 'a.gzk-display-name[href^="/u/"]';
+export const SELECTOR_USER_ADMIN_BADGE = '.gzk-admin-badge';
 
 /**
  * 旧版用户名链接元素（存在显示名链接时属于重复内容）
