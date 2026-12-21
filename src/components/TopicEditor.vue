@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref, watch } from 'vue';
-import { ElMessage, useLockscreen } from 'element-plus';
+import { ElMessage } from 'element-plus';
 import { cloneDeep, debounce } from 'lodash-es';
 
 import { useClickModal } from '@/composables/click-modal';
@@ -103,8 +103,6 @@ const showEmbeddedEditor = computed(() => {
 const showEditorDialog = computed(() => {
   return editorVisible.value && isAddContent.value;
 });
-
-useLockscreen(showEditorDialog);
 
 const prepareEditorPanel = () => {
   nextTick(() => {
@@ -430,6 +428,11 @@ defineExpose({
 </template>
 
 <style lang="scss">
+// 论坛已通过 scrollbar-gutter 预留滚动条空间，直接锁定根元素以避免重复补偿。
+html:has(.gzkp-topic-editor-dialog) {
+  overflow: hidden;
+}
+
 .gzkp-topic-editor-dialog {
   --topic-editor-panel-inset: var(--el-dialog-padding-primary);
 

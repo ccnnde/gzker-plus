@@ -4,6 +4,11 @@
 @use 'app-card';
 @import 'mixin';
 
+// Element Plus 已缩减主体宽度时，暂停论坛的 scrollbar-gutter 以免重复补偿。
+html:has(body:is(.el-popup-parent--hidden, .el-message-box-parent--hidden)[style*='width: calc(100% - ']) {
+  scrollbar-gutter: auto;
+}
+
 // 原生主题的全局表单规则不应进入 Element Plus；输入框的边框和焦点由外层 wrapper 管理。
 html.gzkp-theme-controlled body {
   // 固定增强界面在经典主题下原有的继承字体，不改变论坛原生界面。
