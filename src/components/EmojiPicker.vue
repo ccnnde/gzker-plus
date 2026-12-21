@@ -67,8 +67,11 @@ const handlePickerShow = () => {
 };
 
 const handlePickerHide = () => {
-  const emojiPanel = picker.value?.$refs.scroll as HTMLDivElement;
-  emojiPanel.scrollTo({ top: 0 });
+  const emojiPanel = picker.value?.$refs.scroll;
+
+  if (emojiPanel instanceof HTMLElement) {
+    emojiPanel.scrollTo({ top: 0 });
+  }
 };
 
 defineExpose({
