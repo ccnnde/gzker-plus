@@ -6,6 +6,7 @@ import {
   SELECTOR_REPLY_BOUNTY_ACCEPTED,
   SELECTOR_TOPIC_BOUNTY,
   SELECTOR_TOPIC_POLL,
+  SELECTOR_TOPIC_TAG_LINK,
   SELECTOR_USER_DISPLAY_NAME,
   SELECTOR_USER_LINK,
 } from '@/constants/selector';
@@ -90,12 +91,14 @@ const parseTopicDetail = (topicDocument: Document): UserTopicDetail => {
   const editInfo = editInfoElement?.textContent?.trim();
   const statisticsElement = topicDocument.querySelector('.gzk-topic-stats');
   const ownerActionsElement = topicDocument.querySelector('.gzk-topic-owner-actions');
-  const tags = Array.from(
-    topicElement?.querySelectorAll<HTMLAnchorElement>(':scope > .topic-tags > a.tag-badge') || [],
-  ).map((element) => ({
-    name: element.textContent?.trim() || '',
-    href: element.getAttribute('href') || '',
-  }));
+  const tags = Array.from(topicElement?.querySelectorAll<HTMLAnchorElement>(SELECTOR_TOPIC_TAG_LINK) || []).map(
+    (element) => {
+      return {
+        name: element.textContent?.trim().replace(/^#\s*/, '') || '',
+        href: element.getAttribute('href') || '',
+      };
+    },
+  );
 
   editInfoElement?.remove();
 

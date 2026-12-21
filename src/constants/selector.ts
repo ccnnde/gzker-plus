@@ -22,6 +22,8 @@ export const SELECTOR_TOPIC_BOUNTY = ':scope > section#gzk-bounty';
  */
 export const SELECTOR_TOPIC_POLL = ':scope > section.gzk-poll[data-poll-id]';
 
+export const SELECTOR_TOPIC_TAG_LINK = ':scope > .gzk-topic-footer > .topic-tags.gzk-topic-tags > a.tag-badge';
+
 /**
  * 回复元数据中的悬赏采纳标记
  */
