@@ -448,7 +448,7 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       border-color: var(--el-border-color-light);
     }
 
-    :is(form fieldset, .yw-form) input[type='file'] {
+    :is(form fieldset, .yw-form, .gzk-pro-creative-form) input[type='file'] {
       &::file-selector-button {
         color: var(--el-text-color-primary);
         background-color: var(--el-fill-color);
@@ -1091,6 +1091,34 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       var(--gzk-pro-surface),
       color-mix(in srgb, var(--gzk-pro-brand) 10%, var(--gzk-pro-surface))
     );
+  }
+
+  .gzk-pro-field {
+    input::placeholder {
+      color: var(--gzk-pro-text);
+      opacity: 1;
+    }
+  }
+
+  .gzk-pro-field :is(input, select, textarea):focus-visible,
+  .gzk-pro-duration input:focus-visible {
+    outline: 2px solid var(--gzk-pro-brand);
+    outline-offset: 2px;
+  }
+
+  .gzk-pro-creative-form input[type='file']:disabled::file-selector-button {
+    color: var(--gzk-pro-muted);
+    background-color: var(--gzk-pro-soft);
+  }
+
+  &.gzkp-dark :is(.gzk-pro-page .gzk-pro-btn--primary, .gzk-pro-quote .gzk-pro-action) {
+    // 原生主按钮使用白字，深色主题需要为按钮单独加深底色。
+    --gzk-pro-brand: color-mix(in srgb, var(--el-color-primary) 55%, var(--el-color-black));
+    --gzk-pro-brand-hover: color-mix(in srgb, var(--el-color-primary) 65%, var(--el-color-black));
+  }
+
+  &.gzkp-dark :is(.gzk-pro-hero-links a:first-child, .gzk-pro-resume a:last-child) {
+    --gzk-pro-brand-hover: color-mix(in srgb, var(--el-color-primary) 75%, var(--el-color-white));
   }
 
   .gzk-navpref-chip {
@@ -2221,6 +2249,26 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
 
     .footer-bg a {
       color: var(--el-text-color-secondary);
+    }
+  }
+
+  .footer.gzk-footer {
+    --gf-text: var(--el-text-color-primary);
+    --gf-muted: var(--el-text-color-regular);
+    --gf-faint: var(--gf-muted);
+    --gf-border: var(--el-border-color);
+    --gf-border-strong: var(--el-border-color-dark);
+    --gf-soft: var(--el-fill-color-light);
+    --gf-soft-hover: var(--el-fill-color);
+    --gf-drawer-bg: var(--el-bg-color);
+    --gf-card-bg: var(--el-bg-color-overlay);
+    --gf-accent: var(--el-color-primary);
+    --gf-biz: var(--gf-accent);
+    --gf-focus-shadow: var(--el-box-shadow-light);
+
+    .gzk-footer__beian a:focus-visible,
+    .gzk-footer__trigger:focus-visible {
+      color: var(--gf-text);
     }
   }
 }
