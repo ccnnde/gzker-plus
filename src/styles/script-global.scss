@@ -308,7 +308,8 @@ img[src^="https://img.whzxc.cn/bd"]
   & > body > {
     div.google-auto-placed,
     div.container,
-    div.footer {
+    div.footer,
+    footer#gzk-site-footer {
       display: none;
     }
   }
