@@ -1900,8 +1900,6 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   }
 
   .topics {
-    --read-hover: var(--el-fill-color-dark);
-
     .hotlink {
       padding-bottom: 13px;
       margin-bottom: 0;
@@ -1966,23 +1964,6 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
 
       .count {
         background: transparent;
-
-        a {
-          color: var(--el-text-color-primary);
-          background: var(--gzkp-reply-count-bg-color);
-
-          // 论坛的阅读状态优先于浏览器历史，使用 :any-link 覆盖论坛配色。
-          &:visited:not([data-gzk-read]),
-          &[data-gzk-read='yes']:any-link {
-            color: var(--el-text-color-primary) !important;
-            background: var(--gzkp-reply-count-visited-bg-color) !important;
-          }
-
-          &[data-gzk-read='no']:any-link {
-            color: var(--el-color-white) !important;
-            background: var(--gzkp-reply-count-new-bg-color, var(--el-color-primary-dark-2)) !important;
-          }
-        }
       }
     }
   }
@@ -2270,5 +2251,42 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     .gzk-footer__trigger:focus-visible {
       color: var(--gf-text);
     }
+  }
+}
+
+html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css][data-theme] body .topics .topic-item .count > a:any-link {
+  --gzkp-reply-count-ink: color-mix(
+    in srgb,
+    var(--gzkp-control-text, var(--el-text-color-primary)) 36%,
+    var(--el-text-color-primary)
+  );
+
+  color: var(--gzkp-reply-count-ink) !important;
+  background: var(
+    --gzkp-reply-count-bg-color,
+    color-mix(in srgb, var(--el-text-color-primary) 17%, var(--el-bg-color))
+  ) !important;
+
+  // 论坛标记优先于浏览器的访问记录。
+  &:is([data-gzk-read='yes'], :visited:not([data-gzk-read])) {
+    color: var(--gzkp-reply-count-visited-text-color, var(--gzkp-reply-count-ink)) !important;
+    background: var(
+      --gzkp-reply-count-visited-bg-color,
+      color-mix(in srgb, var(--el-text-color-primary) 7%, var(--el-bg-color))
+    ) !important;
+  }
+
+  // 论坛给未读和有新回复使用相同状态，仅为有新回复的计数添加提示。
+  &[data-gzk-read='no'][title^='有新回复'] {
+    color: var(--gzkp-control-text, var(--el-text-color-primary)) !important;
+    background: var(
+      --gzkp-reply-count-new-bg-color,
+      color-mix(in srgb, var(--el-color-primary) 23%, var(--el-bg-color))
+    ) !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
   }
 }
