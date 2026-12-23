@@ -1874,6 +1874,32 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   }
 
   .notifications {
+    &.gzk-notif-page {
+      --gn-accent: var(--el-color-primary);
+      --gn-unread-bar: var(--gn-accent);
+      --gn-unread-bg: color-mix(in srgb, var(--gn-accent) 8%, transparent);
+      --gn-danger: color-mix(in srgb, var(--el-color-danger) 75%, var(--gzkp-control-text));
+      --gn-danger-bg: color-mix(in srgb, var(--gn-danger) 12%, transparent);
+      --gn-danger-border: color-mix(in srgb, var(--gn-danger) 35%, transparent);
+
+      .gzk-notice-title-icon {
+        color: var(--gn-accent);
+        background: color-mix(in srgb, var(--gn-accent) 12%, transparent);
+      }
+
+      .gzk-clear-confirm__go {
+        background: color-mix(in srgb, var(--gn-danger) 65%, var(--el-color-black));
+      }
+
+      :is(.gzk-notice-clear-btn, .gzk-notice-delete):focus-visible {
+        color: var(--gn-danger);
+        background: var(--gn-danger-bg);
+        outline: 2px solid var(--gn-danger);
+        outline-offset: 2px;
+        opacity: 1;
+      }
+    }
+
     .gzk-notice-tags {
       --gn-text: var(--el-text-color-primary);
       --gn-muted: var(--el-text-color-regular);
@@ -1892,6 +1918,10 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
         }
       }
     }
+  }
+
+  &[data-gzkp-theme^='light-'] .notifications.gzk-notif-page {
+    --gn-danger: color-mix(in srgb, var(--el-color-danger-dark-2) 75%, var(--gzkp-control-text));
   }
 
   .gzk-poll-topic-icon {

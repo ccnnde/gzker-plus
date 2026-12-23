@@ -8,6 +8,13 @@
     transition-property: color, background-color, border-color, box-shadow, text-shadow;
   }
 
+  html.gzkp-theme-controlled[data-gzkp-theme] & a.notification-indicator {
+    --gzk-notif-color: var(--el-text-color-regular);
+    --gzk-notif-active: var(--gzkp-navbar-text-hover);
+    --gzk-notif-hover: var(--el-fill-color-light);
+    --gzk-notif-ring: var(--el-bg-color);
+  }
+
   &.navbar .gzk-nav-shortcuts > .gzk-shortcut-trigger {
     display: none !important;
   }
