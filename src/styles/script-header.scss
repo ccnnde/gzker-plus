@@ -4,6 +4,10 @@
   --gzkp-header-button-gap: 4px;
   --gzkp-header-icon-size: 18px;
 
+  html.gzkp-theme-controlled & .nav li a {
+    transition-property: color, background-color, border-color, box-shadow, text-shadow;
+  }
+
   &.navbar .gzk-nav-shortcuts > .gzk-shortcut-trigger {
     display: none !important;
   }

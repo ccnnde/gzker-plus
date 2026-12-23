@@ -969,7 +969,6 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     }
 
     .divider-vertical {
-      height: 52px;
       border-right-color: var(--el-border-color-lighter);
       border-left-color: var(--el-border-color-lighter);
     }
@@ -1901,10 +1900,8 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
 
   .topics {
     .hotlink {
-      padding-bottom: 13px;
-      margin-bottom: 0;
       text-shadow: none;
-      border-bottom: 1px solid var(--el-border-color-light);
+      border-bottom-color: var(--el-border-color-light);
 
       a {
         color: var(--el-text-color-regular);
@@ -1912,8 +1909,7 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     }
 
     .topic-item {
-      border: none;
-      border-bottom: 1px solid var(--el-border-color-light);
+      border-color: var(--el-border-color-light);
 
       &:hover {
         background-color: var(--gzkp-topic-hover-bg-color);

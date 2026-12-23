@@ -2,6 +2,7 @@
 @use 'script-header';
 @use 'tooltip';
 @use 'app-card';
+@use 'forum-layout';
 @import 'mixin';
 
 // Element Plus 已缩减主体宽度时，暂停论坛的 scrollbar-gutter 以免重复补偿。

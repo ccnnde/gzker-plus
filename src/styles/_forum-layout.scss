@@ -1,0 +1,187 @@
+@use 'mixin';
+
+// 切换到扩展配色时，论坛的怀旧样式表会停用。排版尺寸由两种配色共用。
+html.gzkp-theme-controlled[data-custom-css='retro'][data-theme] {
+  &,
+  body {
+    font-family: mixin.$script-font-family, 'Microsoft YaHei', sans-serif !important;
+  }
+
+  .top-navbar {
+    border-top-width: 0;
+    border-inline-width: 0;
+
+    .divider-vertical {
+      height: var(--gzkp-top-navbar-height);
+    }
+  }
+
+  .gzk-home-usercard {
+    > .gzk-card-stats {
+      padding: 0 !important;
+
+      > .status {
+        padding: 5px 2px !important;
+        margin-block: 10px !important;
+        font-size: 12px !important;
+        line-height: 18px !important;
+
+        strong {
+          font-size: 15px !important;
+          font-weight: 700 !important;
+          line-height: 18px !important;
+        }
+      }
+    }
+
+    > .gzk-dm-dual-card {
+      min-height: 36px !important;
+
+      > :is(.gzk-dm-card-half, .gzk-points-card) {
+        gap: 5px;
+        min-height: 36px !important;
+        font-size: 12.5px !important;
+        font-weight: 400 !important;
+      }
+    }
+  }
+
+  .topics .topic-item {
+    border-top-width: 0;
+    transition: background-color 0.1s ease;
+
+    .meta {
+      line-height: 20px;
+
+      .gzk-visible-identity,
+      .gzk-display-name,
+      .username a,
+      .gzk-last-reply-name a,
+      .last-reply-username strong {
+        font-weight: 700;
+      }
+    }
+  }
+
+  .gzk-home-container .topics > .hotlink {
+    padding: 10px 12px !important;
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 24px;
+
+    .gzk-node-links {
+      gap: 6px 14px;
+
+      a {
+        padding: 0 !important;
+        font-size: 14px;
+        line-height: 24px;
+        transition-property: color, background-color, border-color, box-shadow, text-shadow;
+      }
+    }
+  }
+
+  .topics .gzk-pager-wrap {
+    padding-inline: 12px;
+
+    :is(.gzk-pager__info, .gzk-pager__link) {
+      padding: 3px 10px;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.4;
+      border-style: solid;
+      border-width: 1px;
+    }
+  }
+
+  &[data-gzkp-theme] .topics .gzk-pager-wrap {
+    .gzk-pager__info {
+      border-color: transparent;
+    }
+
+    .gzk-pager__link {
+      border-top-color: transparent;
+      border-inline-color: transparent;
+    }
+  }
+
+  .gzk-home-sidebar {
+    .sidebox .ui-header .title {
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .sidebox.hot-nodes .ui-content a {
+      padding-inline: 6px !important;
+      margin-inline: 2px !important;
+    }
+  }
+
+  .gzk-home-container .gzk-desktop-post-btn {
+    font-family: inherit !important;
+    font-size: 14px;
+    line-height: 20px;
+    transition-property: color, background-color, border-color, box-shadow;
+  }
+
+  @media (width >= 769px) {
+    .gzk-home-container .gzk-home-tabs > li > a {
+      font-size: 13px !important;
+      line-height: 18px !important;
+    }
+
+    .topics .topic-item {
+      padding: 10px 46px 10px 10px !important;
+
+      .main {
+        padding: 0 0 0 52px !important;
+      }
+
+      .avatar {
+        width: 42px !important;
+        height: 42px !important;
+        margin: 0 10px 0 0 !important;
+      }
+    }
+  }
+
+  @media (width <= 768px) {
+    .topics .topic-item {
+      gap: 9px;
+      padding: 9px 10px !important;
+
+      .avatar {
+        width: 30px !important;
+        height: 30px !important;
+      }
+
+      .title {
+        font-size: 15px;
+      }
+
+      .meta {
+        gap: 6px !important;
+        margin-top: 4px !important;
+
+        > :is(.username:not(.gzk-legacy-id), .gzk-visible-identity, .last-touched)::before {
+          content: none !important;
+        }
+      }
+    }
+  }
+
+  @media (width <= 767px) {
+    .gzk-home-container .topics > .hotlink {
+      padding: 8px 10px !important;
+
+      .gzk-node-links {
+        gap: 12px;
+
+        a {
+          font-size: 13.5px !important;
+          line-height: 22px !important;
+        }
+      }
+    }
+  }
+}
