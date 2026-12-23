@@ -1928,6 +1928,24 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     color: var(--el-color-primary) !important;
   }
 
+  .gzk-bounty-topic-icon {
+    color: var(--el-color-danger-dark-2) !important;
+  }
+
+  .gzk-guess-topic-icon {
+    color: #6938b8 !important;
+  }
+
+  &[data-gzkp-theme^='dark-'] {
+    .gzk-bounty-topic-icon {
+      color: var(--el-color-danger) !important;
+    }
+
+    .gzk-guess-topic-icon {
+      color: #c4a6f7 !important;
+    }
+  }
+
   .topics {
     .hotlink {
       text-shadow: none;
@@ -1952,6 +1970,10 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
           background-color: transparent;
           border-color: var(--el-color-primary);
         }
+      }
+
+      .title {
+        text-shadow: none;
       }
 
       .title a {
@@ -1992,6 +2014,30 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
         background: transparent;
       }
     }
+  }
+
+  .gzk-pin-seal {
+    --gzkp-topic-seal-accent: var(--el-color-primary);
+  }
+
+  .gzk-elite-seal {
+    --gzkp-topic-seal-accent: var(--el-color-danger);
+  }
+
+  &[data-gzkp-theme^='light-'] {
+    .gzk-pin-seal {
+      --gzkp-topic-seal-accent: var(--el-color-primary-dark-2);
+    }
+
+    .gzk-elite-seal {
+      --gzkp-topic-seal-accent: var(--el-color-danger-dark-2);
+    }
+  }
+
+  :is(.gzk-pin-seal, .gzk-elite-seal) {
+    color: color-mix(in srgb, var(--gzkp-topic-seal-accent) 75%, var(--gzkp-control-text)) !important;
+    background-color: color-mix(in srgb, currentcolor 12%, transparent);
+    border-color: color-mix(in srgb, currentcolor 38%, transparent);
   }
 
   .node-topics {
