@@ -2205,16 +2205,24 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       border-color: var(--el-border-color-light);
 
       label {
-        color: var(--el-text-color-regular);
+        color: var(--el-text-color-primary);
         text-shadow: none;
       }
 
       .nodes a {
         color: var(--gzkp-control-text) !important;
         text-shadow: none;
+        background-color: transparent;
+        transition-property: color, background-color;
 
         &:is(:hover, :focus-visible) {
-          background: var(--el-fill-color);
+          text-decoration: underline;
+          background-color: color-mix(in srgb, var(--el-color-primary) 22%, transparent);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--el-color-primary);
+          outline-offset: 2px;
         }
       }
     }

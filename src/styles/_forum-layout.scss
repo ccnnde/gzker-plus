@@ -46,6 +46,51 @@ html.gzkp-theme-controlled[data-custom-css='retro'][data-theme] {
     }
   }
 
+  .nodes-cloud {
+    padding: 0 !important;
+    border-radius: 5px;
+
+    > .title {
+      padding: 10px 10px 10px 20px !important;
+      margin: 0 !important;
+      font-size: 13px !important;
+      line-height: 16px !important;
+    }
+
+    > ul > li {
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 0;
+      padding: 7px 10px 7px 0 !important;
+      line-height: 24px;
+      border-bottom-style: solid;
+
+      &:last-child {
+        border-bottom-width: 0;
+      }
+
+      > label {
+        padding: 0 14px 0 0 !important;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 24px;
+        text-align: right !important;
+        border-left: 0;
+      }
+
+      > .nodes {
+        gap: 2px 6px;
+
+        > a {
+          padding: 0 5px !important;
+          font-size: 13px;
+          line-height: 24px;
+          border: 0;
+          border-radius: 3px;
+        }
+      }
+    }
+  }
+
   .topics .topic-item {
     border-top-width: 0;
     transition: background-color 0.1s ease;
@@ -183,5 +228,43 @@ html.gzkp-theme-controlled[data-custom-css='retro'][data-theme] {
         }
       }
     }
+  }
+}
+
+// 怀旧经典的原生选中、悬停和焦点样式会给排序链接铺满蓝色背景。
+html.gzkp-theme-controlled[data-theme] .gzk-home-container .nav.nav-pills.gzk-home-tabs {
+  --gzkp-home-tab-accent: var(--gzk-link, var(--el-color-primary));
+
+  > li > a:any-link {
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: color 0.13s ease;
+  }
+
+  > li.active > a {
+    color: var(--gzkp-home-tab-accent) !important;
+    text-shadow: none !important;
+  }
+
+  > li:not(.active) > a:is(:hover, :active) {
+    color: color-mix(
+      in srgb,
+      var(--gzkp-home-tab-accent) 75%,
+      var(--gzk-ui-text, var(--el-text-color-primary))
+    ) !important;
+  }
+
+  > li > a:any-link:focus-visible {
+    outline: 2px solid var(--gzkp-home-tab-accent);
+    outline-offset: -2px;
+  }
+
+  > li.active > a::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    pointer-events: none;
+    content: '';
+    background: var(--gzkp-home-tab-accent) !important;
   }
 }
