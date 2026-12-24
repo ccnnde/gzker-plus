@@ -68,6 +68,7 @@ const changeMode = (mode: TopicAddonMode) => {
 const isAddContent = ref(true);
 const editData = ref<TopicEditData>();
 const editorVisible = ref(false);
+const reserveScrollbarSpace = ref(false);
 const { closeOnClickModal } = useClickModal(DialogType.TopicEditor);
 const editorPanel = ref<InstanceType<typeof TopicEditorPanel> | null>(null);
 const {
@@ -137,6 +138,8 @@ const openCreateEditor = async (node: string, shouldRefreshAfterCreate: boolean,
   topicForm.title = '';
   topicForm.content = '';
   resetDialogFullscreen();
+
+  reserveScrollbarSpace.value = window.innerWidth > document.body.clientWidth;
   editorVisible.value = true;
 
   prepareEditorPanel();
@@ -379,7 +382,12 @@ defineExpose({
   <ElDialog
     v-if="showEditorDialog"
     :model-value="showEditorDialog"
-    :class="['gzkp-editor-dialog', 'gzkp-topic-editor-dialog', dialogFullscreenClass]"
+    :class="[
+      'gzkp-editor-dialog',
+      'gzkp-topic-editor-dialog',
+      dialogFullscreenClass,
+      { 'gzkp-topic-editor-dialog-scrollbar': reserveScrollbarSpace },
+    ]"
     :style="dialogFullscreenStyle"
     :modal-class="isAddContent ? 'gzkp-dialog-overlay' : ''"
     :lock-scroll="false"
@@ -428,7 +436,7 @@ defineExpose({
 </template>
 
 <style lang="scss">
-// 论坛已通过 scrollbar-gutter 预留滚动条空间，直接锁定根元素以避免重复补偿。
+// 直接锁定根元素，避免 Element Plus 重复补偿滚动条空间。
 html:has(.gzkp-topic-editor-dialog) {
   overflow: hidden;
 }
