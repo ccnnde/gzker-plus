@@ -1,5 +1,11 @@
 // 默认浅色沿用原生主题变量；扩展自定义主题由 data-gzkp-theme 独立控制。
 html.gzkp-theme-controlled:not([data-gzkp-theme]) {
+  .gzk-pager__select option {
+    color: CanvasText;
+    text-shadow: none;
+    background-color: Canvas;
+  }
+
   &[data-custom-css='geist'] {
     --gzkp-forum-canvas: var(--vg-canvas);
     --gzkp-forum-panel: var(--vg-panel);

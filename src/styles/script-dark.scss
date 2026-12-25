@@ -348,19 +348,14 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   .btn-primary,
   .yw-chat .btn-primary,
   .dropdown.open > .dropdown-toggle.btn-primary,
-  .btn-success {
-    --gzkp-button-accent: var(--el-color-primary);
-
+  .btn-success,
+  .gzk-points .gzk-points-wallet-actions > a.gzk-pt-btn--primary {
     color: var(--el-color-white) !important;
-    background: color-mix(in srgb, var(--gzkp-button-accent) 62%, #000) !important;
-    border-color: transparent;
-
-    &.btn-success {
-      --gzkp-button-accent: var(--el-color-success);
-    }
+    background: color-mix(in srgb, var(--el-color-primary) 62%, #000) !important;
+    border-color: transparent !important;
 
     &:not(:disabled):is(:hover, :focus-visible) {
-      background: color-mix(in srgb, var(--gzkp-button-accent) 52%, #000) !important;
+      background: color-mix(in srgb, var(--el-color-primary) 52%, #000) !important;
     }
   }
 
@@ -688,6 +683,56 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     background-color: var(--el-fill-color-light);
   }
 
+  .gzk-sec-choice > input[type='radio'],
+  :is(#nav-preferences, #topic-opening, #custom-css, #reply-display) .gzk-reply-option > input[type='radio'] {
+    accent-color: var(--el-color-primary);
+
+    @media (forced-colors: none) {
+      &:enabled {
+        box-sizing: border-box;
+        width: 13px;
+        height: 13px;
+        appearance: none;
+        background-color: var(--el-bg-color);
+        border: 1px solid var(--el-border-color-darker);
+        border-radius: 50%;
+
+        &:focus {
+          outline: none;
+        }
+
+        &:is(:hover, :focus-visible, :checked) {
+          border-color: var(--el-color-primary);
+        }
+
+        &:checked {
+          background-image: radial-gradient(circle, var(--el-color-primary) 3px, transparent 3.5px);
+        }
+      }
+    }
+  }
+
+  .gzk-sec-choice {
+    color: var(--el-text-color-primary);
+    background-color: var(--el-bg-color-overlay);
+    border-color: var(--el-border-color);
+
+    &:hover {
+      border-color: var(--el-border-color-dark);
+    }
+
+    &:has(> input:checked) {
+      background-color: var(--el-color-primary-light-9);
+      border-color: var(--el-color-primary);
+      box-shadow: 0 0 0 1px var(--el-color-primary);
+    }
+
+    &:has(> input:focus-visible) {
+      outline: 2px solid var(--el-color-primary);
+      outline-offset: 2px;
+    }
+  }
+
   #nav-preferences,
   #topic-opening,
   #custom-css,
@@ -704,32 +749,6 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       }
 
       > input[type='radio'] {
-        accent-color: var(--el-color-primary);
-
-        @media (forced-colors: none) {
-          &:enabled {
-            box-sizing: border-box;
-            width: 13px;
-            height: 13px;
-            appearance: none;
-            background-color: var(--el-bg-color);
-            border: 1px solid var(--el-border-color-darker);
-            border-radius: 50%;
-
-            &:focus {
-              outline: none;
-            }
-
-            &:is(:hover, :focus-visible, :checked) {
-              border-color: var(--el-color-primary);
-            }
-
-            &:checked {
-              background-image: radial-gradient(circle, var(--el-color-primary) 3px, transparent 3.5px);
-            }
-          }
-        }
-
         &:checked + span {
           background-color: var(--el-color-primary-light-9);
           border-color: var(--el-color-primary);
@@ -773,6 +792,24 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   }
 
   .gzk-lb {
+    &__search:focus {
+      border-color: var(--el-color-primary);
+      outline: 2px solid var(--el-color-primary-light-7);
+    }
+
+    &__search::placeholder,
+    &-guide__note {
+      color: var(--el-text-color-secondary);
+    }
+
+    &-guide__list li {
+      color: var(--el-text-color-regular);
+
+      strong {
+        color: var(--el-text-color-primary);
+      }
+    }
+
     &__podium-wrap,
     &__toolbar,
     &__row {
@@ -1082,6 +1119,20 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   .gzk-navpref-planes {
     background: var(--el-bg-color-overlay) !important;
     border-color: var(--el-border-color-light);
+  }
+
+  .gzk-pro-pin-status,
+  .gzk-avatar-anim-card.is-unlocked {
+    color: var(--el-text-color-primary);
+    background: var(--el-color-primary-light-9);
+    border-color: var(--el-color-primary-light-7);
+  }
+
+  .gzk-avatar-pill:is(.is-unlocked, .is-gif),
+  .gzk-points-quota {
+    color: var(--el-text-color-primary);
+    background: var(--el-color-primary-light-8);
+    border-color: var(--el-color-primary-light-5);
   }
 
   .gzk-pro-hero {
@@ -1580,8 +1631,8 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     --pt-subtle: var(--el-fill-color-light);
     --pt-surface: var(--el-bg-color-overlay);
     --pt-text: var(--el-text-color-primary);
-    --pt-wallet-bg: var(--el-color-danger-light-9);
-    --pt-wallet-border: var(--el-color-danger-light-7);
+    --pt-wallet-bg: var(--el-color-primary-light-9);
+    --pt-wallet-border: var(--el-color-primary-light-7);
     --gzk-point-red: var(--el-color-primary);
 
     .gzk-points-header,
@@ -1602,6 +1653,33 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     .gzk-points-wallet,
     .gzk-points-note {
       background: var(--el-fill-color-light);
+    }
+
+    .gzk-points-wallet {
+      box-shadow: none;
+    }
+
+    .gzk-points-wallet::after {
+      background: none;
+    }
+
+    .gzk-points-wallet-actions > a.gzk-pt-btn {
+      box-shadow: none !important;
+    }
+
+    .gzk-points-balance :is(strong, .gzk-point-icon) {
+      color: var(--el-color-primary);
+    }
+
+    .gzk-pt-btn:not(.gzk-pt-btn--primary) {
+      color: var(--el-text-color-regular);
+      background: var(--el-bg-color);
+      border-color: var(--el-border-color);
+
+      &:hover {
+        background: var(--pt-accent-soft);
+        border-color: var(--pt-accent);
+      }
     }
 
     .gzk-points-note {
