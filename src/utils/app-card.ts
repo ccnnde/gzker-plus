@@ -37,7 +37,7 @@ const fetchJson = async (path: string): Promise<unknown> => {
 
   try {
     const response = await fetch(`${GZK_URL}${path}`, {
-      credentials: 'omit',
+      credentials: 'include',
       headers: { Accept: 'application/json' },
       signal: controller.signal,
     });
