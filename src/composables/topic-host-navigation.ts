@@ -4,7 +4,12 @@ import { ElMessage } from 'element-plus';
 import { request, waitTime } from '@/utils';
 import { emitter } from '@/utils/event-bus';
 import { TOPIC_CREATE_PATH, topicLinkRegExp } from '@/constants';
-import { SELECTOR_TOPIC_LINK, SELECTOR_TOPIC_NODE_LINK } from '@/constants/selector';
+import {
+  SELECTOR_HIGHLIGHTED_POST_NODE,
+  SELECTOR_POST_NODE_FILTER,
+  SELECTOR_TOPIC_LINK,
+  SELECTOR_TOPIC_NODE_LINK,
+} from '@/constants/selector';
 
 import topicLoadingIcon from '@/assets/icons/topic-loading.svg?raw';
 
@@ -56,6 +61,7 @@ export const useTopicHostNavigation = ({
   onCreateTopic,
 }: UseTopicHostNavigationOptions): UseTopicHostNavigationResult => {
   let topicLinkElements: NodeListOf<HTMLAnchorElement>;
+  let nodeFilter: HTMLInputElement | null;
   let insertedTopicButton: HTMLAnchorElement | undefined;
   let nodePublishButton: HTMLAnchorElement | null;
   let nodePublishButtonOriginalHtml: string | undefined;
@@ -134,6 +140,23 @@ export const useTopicHostNavigation = ({
     }
   };
 
+  const handleNodeFilterKeydown = (event: KeyboardEvent) => {
+    if (event.key !== 'Enter' || event.isComposing || event.defaultPrevented) {
+      return;
+    }
+
+    const link = document.querySelector<HTMLAnchorElement>(SELECTOR_HIGHLIGHTED_POST_NODE);
+
+    if (!link) {
+      return;
+    }
+
+    // 在论坛直接跳转前，沿用点击节点时的弹窗和选择器关闭逻辑。
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    link.click();
+  };
+
   const openCreateTopicForCurrentNode = () => {
     return openCreateTopic(`${TOPIC_CREATE_PATH}${getCurrentNode()}`);
   };
@@ -188,6 +211,9 @@ export const useTopicHostNavigation = ({
       }
     });
 
+    nodeFilter = document.querySelector<HTMLInputElement>(SELECTOR_POST_NODE_FILTER);
+    nodeFilter?.addEventListener('keydown', handleNodeFilterKeydown, true);
+
     emitter.on('clickTopic', handleTopicClick);
   });
 
@@ -196,6 +222,8 @@ export const useTopicHostNavigation = ({
       element.removeEventListener('click', handleTopicClick);
       element.removeEventListener('click', handleCreateTopicClick);
     });
+
+    nodeFilter?.removeEventListener('keydown', handleNodeFilterKeydown, true);
 
     emitter.off('clickTopic', handleTopicClick);
     insertedTopicButton?.removeEventListener('click', handleCreateTopicClick);

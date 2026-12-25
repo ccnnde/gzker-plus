@@ -4,6 +4,8 @@ export const SELECTOR_FORUM_RETRO_STYLE = 'link[rel="stylesheet"][href*="/static
  * 主题链接元素
  */
 export const SELECTOR_TOPIC_LINK = 'a[href^="/t/"]:not([href*="?p="])';
+export const SELECTOR_POST_NODE_FILTER = '#gzk-node-sheet-filter';
+export const SELECTOR_HIGHLIGHTED_POST_NODE = 'a.gzk-node-sheet__chip.is-highlighted';
 
 export const SELECTOR_TOPIC_ADDONS = '[data-addons-editor]';
 

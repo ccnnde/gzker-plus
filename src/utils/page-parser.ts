@@ -411,7 +411,7 @@ export const parseSearchNodeOptions = (htmlStr: string): SearchNodeOption[] => {
 
 export const parseNodeList = (htmlStr: string): TreeNode[] => {
   const nodeDocument = new DOMParser().parseFromString(htmlStr, 'text/html');
-  const nodeGroupElements = nodeDocument.querySelectorAll('.nodes-cloud > ul > li');
+  const nodeGroupElements = nodeDocument.querySelectorAll('.nodes-cloud > ul > li, #gzk-nodes-browse-view > ul > li');
 
   return Array.from(nodeGroupElements).map((groupElement): TreeNode => {
     const label = getElementText(groupElement, ':scope > label');
