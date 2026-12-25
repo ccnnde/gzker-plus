@@ -263,6 +263,35 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     }
   }
 
+  .gzk-editor-bar {
+    background: var(--el-fill-color-light);
+    border-color: var(--el-border-color);
+
+    .gzk-editor-sep {
+      background: var(--el-border-color);
+    }
+
+    .gzk-editor-btn {
+      color: var(--el-text-color-regular);
+
+      &:not(.is-disabled):is(:hover, :focus-visible, .is-active) {
+        color: var(--el-color-primary);
+        background: var(--el-color-primary-light-9);
+      }
+    }
+  }
+
+  .gzk-editor-preview {
+    color: var(--el-text-color-primary);
+    background: var(--el-bg-color);
+    border-color: var(--el-border-color);
+  }
+
+  .gzk-editor-preview__empty {
+    color: var(--el-text-color-secondary);
+  }
+
+  .gzk-editor-right,
   .gzk-reply-compose-tools {
     color: var(--el-text-color-secondary);
 
@@ -2002,6 +2031,167 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     --gn-danger: color-mix(in srgb, var(--el-color-danger-dark-2) 75%, var(--gzkp-control-text));
   }
 
+  .gzk-addons-editor,
+  .gzk-bounty-box,
+  .gzk-reply-zaodian-badge {
+    --addon-gold: color-mix(in srgb, var(--el-color-warning) 52%, var(--gzkp-control-text));
+  }
+
+  .gzk-addons-editor,
+  .gzk-guess {
+    --addon-text: var(--el-text-color-primary);
+    --addon-muted: var(--el-text-color-secondary);
+    --addon-line: var(--el-border-color);
+    --addon-surface: var(--el-bg-color-overlay);
+    --addon-soft: var(--el-fill-color-light);
+    --addon-accent: var(--el-color-primary);
+    --addon-accent-soft: var(--el-color-primary-light-9);
+    --addon-fill: color-mix(in srgb, var(--addon-accent) 20%, var(--addon-soft));
+    --addon-fill-win: color-mix(in srgb, var(--addon-green) 24%, var(--addon-soft));
+    --addon-green: color-mix(in srgb, var(--el-color-success) 48%, var(--addon-accent));
+    --addon-green-soft: color-mix(in srgb, var(--addon-green) 12%, var(--addon-surface));
+    --addon-danger: var(--el-color-danger);
+    --addon-danger-soft: var(--el-color-danger-light-9);
+    --guess-color: var(--el-color-primary);
+    --guess-tint: var(--el-color-primary-light-9);
+  }
+
+  .gzk-addons-editor {
+    .gzk-addon-tab,
+    .gzk-addon-chip {
+      color: var(--addon-text);
+      background: var(--addon-surface);
+      border-color: var(--addon-line);
+
+      &:is(:hover, :focus-visible, .is-active, .is-selected) {
+        color: var(--addon-text);
+        background: var(--addon-accent-soft);
+        border-color: var(--addon-accent);
+      }
+
+      &:is(.is-active, .is-selected) {
+        box-shadow: inset 0 0 0 1px var(--addon-accent);
+      }
+    }
+
+    input[type='checkbox'] {
+      accent-color: var(--addon-accent);
+    }
+  }
+
+  .gzk-poll {
+    --poll-text: var(--el-text-color-primary);
+    --poll-muted: var(--el-text-color-secondary);
+    --poll-line: var(--el-border-color);
+    --poll-soft: var(--el-fill-color-light);
+    --poll-fill: var(--el-color-primary-light-7);
+    --poll-blue: var(--el-color-primary);
+  }
+
+  .gzk-guess {
+    &__banner--settled,
+    &__opt--winner {
+      border-color: color-mix(in srgb, var(--addon-green) 55%, var(--addon-line));
+    }
+
+    &__status--settled,
+    &__person--won {
+      color: color-mix(in srgb, var(--addon-green) 45%, var(--addon-text));
+      background: var(--addon-green-soft);
+    }
+
+    &__tag--win {
+      color: var(--addon-surface);
+      background: color-mix(in srgb, var(--addon-green) 55%, var(--addon-text));
+    }
+  }
+
+  .gzk-bounty-accepted {
+    color: var(--gzk-ui-ok);
+    background: var(--gzk-ui-ok-bg);
+  }
+
+  .gzk-bounty-box,
+  .gzk-reply-zaodian-badge {
+    color: var(--addon-gold);
+    background: color-mix(in srgb, var(--el-color-warning) 9%, var(--el-bg-color-overlay));
+    border-color: color-mix(in srgb, var(--el-color-warning) 35%, var(--el-border-color));
+  }
+
+  .gzk-bounty-box {
+    p {
+      color: var(--el-text-color-regular);
+    }
+
+    a:any-link {
+      color: var(--el-color-primary) !important;
+    }
+  }
+
+  .gzk-cps-bar {
+    color: var(--el-text-color-secondary);
+  }
+
+  .gzk-reply-sort-btn {
+    color: var(--el-text-color-secondary) !important;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--el-color-primary) !important;
+      background: var(--el-color-primary-light-9);
+    }
+  }
+
+  .gzk-ai-summary__bar:is(:hover, :focus-visible) {
+    color: var(--el-color-primary);
+    background: var(--el-color-primary-light-9);
+  }
+
+  .gzk-ai-summary {
+    &__meta,
+    &__body,
+    &__op,
+    &__list {
+      color: var(--el-text-color-regular);
+      border-color: var(--el-border-color-light);
+    }
+
+    &__handle,
+    &__headline {
+      color: var(--el-text-color-primary);
+    }
+
+    &__hint,
+    &__foot,
+    &__chevron {
+      color: var(--el-text-color-secondary);
+    }
+
+    &__avatar {
+      background: var(--el-bg-color);
+      border-color: var(--el-bg-color);
+    }
+
+    &__badge {
+      color: var(--el-text-color-primary);
+      background: var(--el-color-primary-light-8);
+    }
+  }
+
+  .gzk-cps-pill {
+    color: var(--el-text-color-regular);
+    background: var(--el-fill-color-light);
+    border-color: var(--el-border-color);
+
+    &__tag {
+      color: var(--el-text-color-secondary);
+    }
+
+    &:hover {
+      color: var(--el-color-primary);
+      border-color: var(--el-color-primary);
+    }
+  }
+
   .gzk-poll-topic-icon {
     color: var(--el-color-primary) !important;
   }
@@ -2163,11 +2353,20 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
         }
       }
 
-      .gzk-topic-ignore .gzk-text-action {
-        color: var(--el-text-color-secondary);
+      .gzk-topic-primary :is(a, .gzk-text-action) {
+        color: var(--el-text-color-regular) !important;
+        background: var(--el-fill-color-light);
+        border-color: var(--el-border-color);
+        box-shadow: none;
+
+        &:not(:disabled):is(:hover, :focus-visible) {
+          color: var(--el-color-primary) !important;
+          background: var(--el-color-primary-light-9);
+          border-color: var(--el-color-primary);
+        }
 
         &:disabled {
-          color: var(--el-text-color-disabled);
+          color: var(--el-text-color-disabled) !important;
         }
       }
     }
@@ -2183,6 +2382,22 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   }
 
   .topic-reply {
+    .gzk-reply-quote {
+      color: var(--el-text-color-regular) !important;
+      background: var(--el-fill-color-light);
+      border-left-color: var(--el-color-primary-light-5);
+
+      .gzk-quote-author {
+        color: var(--el-color-primary);
+      }
+
+      &:is(:hover, :focus-visible) {
+        color: var(--el-text-color-primary) !important;
+        background: var(--el-color-primary-light-9);
+        border-left-color: var(--el-color-primary);
+      }
+    }
+
     .ui-header {
       background: var(--el-bg-color-overlay);
       background-image: none;
