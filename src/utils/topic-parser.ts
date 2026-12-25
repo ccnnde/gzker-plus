@@ -4,6 +4,7 @@ import {
   SELECTOR_CREDIT_LEVEL,
   SELECTOR_REPLY_BOUNTY_ACCEPT_FORM,
   SELECTOR_REPLY_BOUNTY_ACCEPTED,
+  SELECTOR_REPLY_ORIGINAL_POSTER_TAG,
   SELECTOR_TOPIC_BOUNTY,
   SELECTOR_TOPIC_POLL,
   SELECTOR_TOPIC_TAG_LINK,
@@ -24,6 +25,8 @@ import type {
 const getUserId = (userLink: string | undefined): string | undefined => {
   return userLink?.match(/^\/u\/(.+)$/)?.[1];
 };
+
+const ORIGINAL_POSTER_TAG_TEXT = '楼主';
 
 const parseTopicBounty = (topicElement: Element | null): TopicBounty | undefined => {
   const bountyElement = topicElement?.querySelector(SELECTOR_TOPIC_BOUNTY);
@@ -173,15 +176,18 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
   const displayNameElement = metaElement?.querySelector<HTMLAnchorElement>(`:scope > ${SELECTOR_USER_DISPLAY_NAME}`);
   const authorLink = authorElement?.getAttribute('href') || undefined;
   const voteElement = metaElement?.querySelector<HTMLAnchorElement>('.J_replyVote');
+  const originalPosterTagElement = metaElement?.querySelector(SELECTOR_REPLY_ORIGINAL_POSTER_TAG);
   const timeElements = Array.from(metaElement?.querySelectorAll<HTMLElement>(':scope > span.time') || []);
 
-  const isOriginalPoster = timeElements.some((element) => {
-    return element.textContent?.trim() === '楼主';
-  });
+  const isOriginalPoster =
+    Boolean(originalPosterTagElement) ||
+    timeElements.some((element) => {
+      return element.textContent?.trim() === ORIGINAL_POSTER_TAG_TEXT;
+    });
   const [replyTimeElement, replyIpElement] = timeElements.filter((element) => {
     const text = element.textContent?.trim();
 
-    return Boolean(text) && text !== '楼主';
+    return Boolean(text) && text !== ORIGINAL_POSTER_TAG_TEXT;
   });
 
   const voteLink = voteElement?.getAttribute('href');

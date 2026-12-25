@@ -30,6 +30,11 @@ export const SELECTOR_TOPIC_TAG_LINK = ':scope > .gzk-topic-footer > .topic-tags
 export const SELECTOR_REPLY_BOUNTY_ACCEPTED = ':scope > .gzk-bounty-accepted';
 
 /**
+ * 回复元数据中的论坛原站楼主标识链接
+ */
+export const SELECTOR_REPLY_ORIGINAL_POSTER_TAG = ':scope > .gzk-op-tag-link';
+
+/**
  * 回复元数据中用于采纳回复并发放悬赏的原站表单
  */
 export const SELECTOR_REPLY_BOUNTY_ACCEPT_FORM = ':scope > form.gzk-accept-bounty[method="post" i]';
