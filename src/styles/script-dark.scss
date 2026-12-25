@@ -104,6 +104,19 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     }
   }
 
+  // 部分原站表单未使用 form-control，占位文案和聚焦边框仍沿用浏览器默认值。
+  :is(input[placeholder], textarea[placeholder]):where(:not([data-v-app] *)) {
+    &::placeholder {
+      color: var(--el-text-color-placeholder);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--el-color-primary);
+      outline: none;
+    }
+  }
+
   .yw-tools,
   .yw-form,
   .yw-chat-form,
