@@ -377,6 +377,7 @@
     "originalPoster": "楼主",
     "parseTopicFailed": "解析主题数据失败，请刷新页面重试",
     "playTogether": "一起玩",
+    "pointsReward": "早点 +{num}",
     "poll": {
       "anonymous": "匿名投票，仅显示汇总结果",
       "changeVote": "修改投票",

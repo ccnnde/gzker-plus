@@ -201,6 +201,9 @@ const handleReplyEdit = () => {
         <span v-if="isBountyAccepted" class="reply-item-bounty-accepted">
           {{ $t('enhancedTopic.bounty.accepted') }}
         </span>
+        <span v-if="pointsCount" class="reply-item-points" :title="pointsTitle">
+          {{ $t('enhancedTopic.pointsReward', { num: pointsCount }) }}
+        </span>
       </div>
       <div
         v-img-load="updateScrollbar"
@@ -296,6 +299,10 @@ const handleReplyEdit = () => {
 
 .reply-item-bounty-accepted {
   color: var(--el-color-success);
+}
+
+.reply-item-points {
+  color: var(--el-color-warning);
 }
 
 .reply-footer {

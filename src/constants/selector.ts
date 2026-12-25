@@ -35,6 +35,11 @@ export const SELECTOR_REPLY_BOUNTY_ACCEPTED = ':scope > .gzk-bounty-accepted';
 export const SELECTOR_REPLY_ORIGINAL_POSTER_TAG = ':scope > .gzk-op-tag-link';
 
 /**
+ * 回复元数据中的早点奖励标记
+ */
+export const SELECTOR_REPLY_POINTS_BADGE = ':scope > .gzk-reply-zaodian-badge';
+
+/**
  * 回复元数据中用于采纳回复并发放悬赏的原站表单
  */
 export const SELECTOR_REPLY_BOUNTY_ACCEPT_FORM = ':scope > form.gzk-accept-bounty[method="post" i]';

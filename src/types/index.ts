@@ -361,6 +361,8 @@ export interface UserReplyItem {
   replyNo?: string;
   replyTime?: string;
   replyIp?: string;
+  pointsCount?: string;
+  pointsTitle?: string;
   content?: string;
   liked?: boolean;
   likeNumber?: string;

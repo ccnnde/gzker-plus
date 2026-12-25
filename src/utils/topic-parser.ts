@@ -5,6 +5,7 @@ import {
   SELECTOR_REPLY_BOUNTY_ACCEPT_FORM,
   SELECTOR_REPLY_BOUNTY_ACCEPTED,
   SELECTOR_REPLY_ORIGINAL_POSTER_TAG,
+  SELECTOR_REPLY_POINTS_BADGE,
   SELECTOR_TOPIC_BOUNTY,
   SELECTOR_TOPIC_POLL,
   SELECTOR_TOPIC_TAG_LINK,
@@ -195,6 +196,9 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
   const replyNumberText = metaElement?.querySelector(':scope > span.floor:not(.reply-to)')?.textContent;
   const isAdministrator = Boolean(metaElement?.querySelector(SELECTOR_USER_ADMIN_BADGE));
   const isBountyAccepted = Boolean(metaElement?.querySelector(SELECTOR_REPLY_BOUNTY_ACCEPTED));
+  const pointsBadgeElement = metaElement?.querySelector(SELECTOR_REPLY_POINTS_BADGE);
+  const pointsCount = pointsBadgeElement?.textContent?.trim().match(/早点\s*\+(\d+)/)?.[1];
+  const pointsTitle = pointsBadgeElement?.getAttribute('title')?.trim() || undefined;
 
   return {
     uid: displayNameElement?.dataset.username?.trim() || getUserId(authorLink),
@@ -210,6 +214,8 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
     replyNo: replyNumberText?.match(/#(\d+)/)?.[1],
     replyTime: replyTimeElement?.textContent?.trim(),
     replyIp: replyIpElement?.textContent?.trim(),
+    pointsCount,
+    pointsTitle,
     content: item.querySelector(':scope > .main > .content')?.innerHTML,
     liked: voteElement?.dataset.voted === '1',
     likeNumber: voteElement?.dataset.count,
