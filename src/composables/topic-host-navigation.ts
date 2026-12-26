@@ -60,7 +60,6 @@ export const useTopicHostNavigation = ({
   onTopicSelected,
   onCreateTopic,
 }: UseTopicHostNavigationOptions): UseTopicHostNavigationResult => {
-  let topicLinkElements: NodeListOf<HTMLAnchorElement>;
   let nodeFilter: HTMLInputElement | null;
   let insertedTopicButton: HTMLAnchorElement | undefined;
   let nodePublishButton: HTMLAnchorElement | null;
@@ -69,6 +68,10 @@ export const useTopicHostNavigation = ({
   let isOpeningCreateTopic = false;
 
   const handleTopicClick = (event: Event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
+
     let link: HTMLAnchorElement | null = null;
 
     if (event.currentTarget instanceof HTMLAnchorElement) {
@@ -78,6 +81,14 @@ export const useTopicHostNavigation = ({
     }
 
     const href = link?.href;
+    const createHref = link?.getAttribute('href');
+
+    if (createHref && CREATE_TOPIC_LINK_REGEXP.test(createHref)) {
+      event.preventDefault();
+      openCreateTopic(createHref);
+      return;
+    }
+
     const topicId = href?.match(topicLinkRegExp)?.[1];
 
     if (!href || !topicId) {
@@ -129,17 +140,6 @@ export const useTopicHostNavigation = ({
     }
   };
 
-  const handleCreateTopicClick = (event: Event) => {
-    event.preventDefault();
-
-    const link = event.currentTarget as HTMLAnchorElement;
-    const href = link.getAttribute('href');
-
-    if (href) {
-      openCreateTopic(href);
-    }
-  };
-
   const handleNodeFilterKeydown = (event: KeyboardEvent) => {
     if (event.key !== 'Enter' || event.isComposing || event.defaultPrevented) {
       return;
@@ -175,7 +175,6 @@ export const useTopicHostNavigation = ({
 
       parentElement.prepend(button);
       button.prepend(createButtonSpinner(), editIcon);
-      button.addEventListener('click', handleCreateTopicClick);
       insertedTopicButton = button;
     }
 
@@ -199,17 +198,8 @@ export const useTopicHostNavigation = ({
   });
 
   onMounted(() => {
-    topicLinkElements = document.querySelectorAll<HTMLAnchorElement>(SELECTOR_TOPIC_LINK);
-
-    topicLinkElements.forEach((element) => {
-      const { href } = element;
-
-      if (topicLinkRegExp.test(href)) {
-        element.addEventListener('click', handleTopicClick);
-      } else if (CREATE_TOPIC_LINK_REGEXP.test(href)) {
-        element.addEventListener('click', handleCreateTopicClick);
-      }
-    });
+    // 首页切换标签时论坛会替换列表，委托点击以覆盖新插入的链接。
+    document.body.addEventListener('click', handleTopicClick);
 
     nodeFilter = document.querySelector<HTMLInputElement>(SELECTOR_POST_NODE_FILTER);
     nodeFilter?.addEventListener('keydown', handleNodeFilterKeydown, true);
@@ -218,15 +208,11 @@ export const useTopicHostNavigation = ({
   });
 
   onUnmounted(() => {
-    topicLinkElements?.forEach((element) => {
-      element.removeEventListener('click', handleTopicClick);
-      element.removeEventListener('click', handleCreateTopicClick);
-    });
+    document.body.removeEventListener('click', handleTopicClick);
 
     nodeFilter?.removeEventListener('keydown', handleNodeFilterKeydown, true);
 
     emitter.off('clickTopic', handleTopicClick);
-    insertedTopicButton?.removeEventListener('click', handleCreateTopicClick);
     insertedTopicButton?.remove();
 
     if (nodePublishButton && nodePublishButtonOriginalHtml !== undefined) {
