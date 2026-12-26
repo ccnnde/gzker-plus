@@ -1,44 +1,12 @@
-import { t } from '@/i18n';
-import { getXsrfToken } from '@/utils';
-import { GZK_URL } from '@/constants';
+import { requestTopicAddon } from './topic-addon';
 
 import type { TopicPoll, TopicPollVote, TopicPollVoterPage, TopicPollVoterQuery } from '@/types';
 
-const API_POLL = `${GZK_URL}/api/polls/`;
-
-interface PollResponse<T> {
-  ok?: boolean;
-  data?: T | null;
-  message?: string;
-}
-
-const requestPoll = async <T>(path: string, signal: AbortSignal, body?: object): Promise<T> => {
-  const headers = new Headers({ Accept: 'application/json' });
-  const init: RequestInit = {
-    headers,
+const requestPoll = <T>(path: string, signal: AbortSignal, body?: object): Promise<T> => {
+  return requestTopicAddon<T>('poll', path, {
     signal,
-    credentials: 'include',
-    cache: 'no-store',
-  };
-
-  if (body !== undefined) {
-    headers.set('Content-Type', 'application/json');
-    headers.set('X-XSRFToken', getXsrfToken());
-    init.method = 'POST';
-    init.body = JSON.stringify(body);
-  }
-
-  const response = await fetch(API_POLL + path, init);
-  const result = (await response.json().catch(() => {
-    return undefined;
-  })) as PollResponse<T> | undefined;
-
-  if (!response.ok || result?.ok !== true || result.data === undefined || result.data === null) {
-    const message = typeof result?.message === 'string' ? result.message : '';
-    throw new Error(message || t('enhancedTopic.poll.requestFailed'));
-  }
-
-  return result.data;
+    body,
+  });
 };
 
 export const getTopicPoll = (pollId: string, signal: AbortSignal): Promise<TopicPoll> => {
