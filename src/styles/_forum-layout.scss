@@ -1,5 +1,24 @@
 @use 'mixin';
 
+html.gzkp-theme-controlled[data-theme] .nodes-cloud {
+  .gzk-nodes-mode-btn,
+  .nodes > a {
+    transition-duration: 0s;
+  }
+
+  #gzk-nodes-edit-view {
+    padding: 16px;
+
+    .gzk-navpref-planes {
+      background: transparent !important;
+    }
+
+    .gzk-navpref-actions {
+      margin-top: 12px;
+    }
+  }
+}
+
 // 切换到扩展配色时，论坛的怀旧样式表会停用。排版尺寸由两种配色共用。
 html.gzkp-theme-controlled[data-custom-css='retro'][data-theme] {
   &,
@@ -57,7 +76,8 @@ html.gzkp-theme-controlled[data-custom-css='retro'][data-theme] {
       line-height: 16px !important;
     }
 
-    > ul > li {
+    > ul > li,
+    > :where(#gzk-nodes-browse-view) > ul > li {
       grid-template-columns: 92px minmax(0, 1fr);
       gap: 0;
       padding: 7px 10px 7px 0 !important;
