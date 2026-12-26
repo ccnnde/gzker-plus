@@ -15,6 +15,7 @@ export const useSearchTrigger = ({ onOpen }: UseSearchTriggerOptions): UseSearch
   let desktopSearchForm: HTMLFormElement | null = null;
   let desktopSearchInput: HTMLInputElement | null = null;
   let mobileSearchLink: HTMLAnchorElement | null = null;
+  let shortcut: HTMLSpanElement | null = null;
   let originalReadOnly = false;
   let originalInputHasPopup: string | null = null;
   let originalInputExpanded: string | null = null;
@@ -63,6 +64,15 @@ export const useSearchTrigger = ({ onOpen }: UseSearchTriggerOptions): UseSearch
     mobileSearchLink = document.querySelector<HTMLAnchorElement>(SELECTOR_MOBILE_SEARCH_LINK);
 
     if (desktopSearchForm && desktopSearchInput) {
+      const icon = document.createElement('span');
+      icon.className = 'i-gzkp-slash';
+
+      shortcut = document.createElement('span');
+      shortcut.className = 'gzkp-search-shortcut';
+      shortcut.setAttribute('aria-hidden', 'true');
+      shortcut.append(icon);
+      desktopSearchForm.append(shortcut);
+
       originalReadOnly = desktopSearchInput.readOnly;
       originalInputHasPopup = desktopSearchInput.getAttribute('aria-haspopup');
       originalInputExpanded = desktopSearchInput.getAttribute('aria-expanded');
@@ -84,6 +94,8 @@ export const useSearchTrigger = ({ onOpen }: UseSearchTriggerOptions): UseSearch
   };
 
   const removeSearchTriggers = () => {
+    shortcut?.remove();
+
     if (desktopSearchForm && desktopSearchInput) {
       desktopSearchInput.removeEventListener('focus', handleSearchInputFocus);
       desktopSearchForm.removeEventListener('click', handleOpenTrigger);
