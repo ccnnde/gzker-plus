@@ -1646,6 +1646,20 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     background: var(--gzk-ui-ok-bg);
   }
 
+  .gzk-play-pill.is-open {
+    &:is(.is-guess, .is-bounty) {
+      background: color-mix(in srgb, currentcolor 14%, transparent);
+    }
+
+    &.is-guess {
+      color: #4548ac;
+    }
+
+    &.is-bounty {
+      color: #a73830;
+    }
+  }
+
   .user-page > .profile > .ui-header > div.username + span.label-success,
   .node-topics > .ui-header > span.label-success {
     padding: 0.2em 0;
@@ -2218,6 +2232,14 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   }
 
   &[data-gzkp-theme^='dark-'] {
+    .gzk-play-pill.is-guess.is-open {
+      color: #a5b4fc;
+    }
+
+    .gzk-play-pill.is-bounty.is-open {
+      color: #ff998f;
+    }
+
     .gzk-bounty-topic-icon {
       color: var(--el-color-danger) !important;
     }
