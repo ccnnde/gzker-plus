@@ -7,6 +7,7 @@ import {
   SELECTOR_REPLY_ORIGINAL_POSTER_TAG,
   SELECTOR_REPLY_POINTS_BADGE,
   SELECTOR_TOPIC_BOUNTY,
+  SELECTOR_TOPIC_GUESS,
   SELECTOR_TOPIC_POLL,
   SELECTOR_TOPIC_TAG_LINK,
   SELECTOR_USER_ADMIN_BADGE,
@@ -71,6 +72,11 @@ const parseTopicBounty = (topicElement: Element | null): TopicBounty | undefined
   };
 };
 
+const parseAddonId = (topic: Element | null, selector: string, attribute: string) => {
+  const id = topic?.querySelector(selector)?.getAttribute(attribute);
+  return id && /^\d+$/.test(id) ? id : undefined;
+};
+
 const parseTopicDetail = (topicDocument: Document): UserTopicDetail => {
   const topicElement = topicDocument.querySelector('.topic-detail');
   const headerElement = topicElement?.querySelector(':scope > .ui-header');
@@ -91,7 +97,6 @@ const parseTopicDetail = (topicDocument: Document): UserTopicDetail => {
   const lastReplyName = lastReplyAnchor?.textContent || '';
   const lastReplyNameIndex = lastReplyName ? lastReplyText.indexOf(lastReplyName) : -1;
   const contentElement = topicElement?.querySelector(':scope > .ui-content');
-  const pollId = topicElement?.querySelector(SELECTOR_TOPIC_POLL)?.getAttribute('data-poll-id');
   const editInfoElement = contentElement?.querySelector(':scope > .edit-info');
   const editInfo = editInfoElement?.textContent?.trim();
   const statisticsElement = topicDocument.querySelector('.gzk-topic-stats');
@@ -129,7 +134,8 @@ const parseTopicDetail = (topicDocument: Document): UserTopicDetail => {
     },
     content: contentElement?.innerHTML,
     bounty: parseTopicBounty(topicElement),
-    pollId: pollId && /^\d+$/.test(pollId) ? pollId : undefined,
+    guessId: parseAddonId(topicElement, SELECTOR_TOPIC_GUESS, 'data-guess-id'),
+    pollId: parseAddonId(topicElement, SELECTOR_TOPIC_POLL, 'data-poll-id'),
     editInfo,
     tags,
     liked: topicElement?.querySelector('.J_topicVote')?.getAttribute('data-voted') === '1',

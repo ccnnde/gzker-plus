@@ -254,6 +254,79 @@ export interface ConfiguredTopicBounty {
 
 export type TopicBounty = ConfiguredTopicBounty | { setupHref: string };
 
+export interface GuessEntry {
+  position: number;
+  amount: number;
+  payout: number | null;
+}
+
+export interface GuessBet {
+  position: number;
+  amount: number;
+  viewer_id: number;
+  request_id: string;
+}
+
+export interface TopicGuess {
+  topic_id: number;
+  server_now?: number | null;
+  logged_in?: boolean;
+  viewer_id?: number | null;
+  balance?: number | null;
+  can_bet: boolean;
+  question: string;
+  state: 'open' | 'pending_settle' | 'disputed' | 'settled' | 'expired' | 'refunded';
+  betting_closed: boolean;
+  total_pool: number;
+  total_bets: number;
+  seed_amount: number;
+  bettor_count: number;
+  min_bet: number;
+  max_bet: number;
+  closes_at: number;
+  closed_at?: number | null;
+  settle_deadline?: number | null;
+  settle_at?: number | null;
+  settled_at?: number | null;
+  grace_extended_count: number;
+  winning_position?: number | null;
+  proposed_by?: number | null;
+  proposed_at?: number | null;
+  open_disputes: number;
+  note?: string | null;
+  is_author: boolean;
+  is_admin: boolean;
+  can_close: boolean;
+  can_void: boolean;
+  can_extend: boolean;
+  can_propose: boolean;
+  can_dispute: boolean;
+  max_extend_days?: number | null;
+  options: {
+    topic_id: number;
+    position: number;
+    label: string;
+    percent: number;
+    pool_amount: number;
+    bettor_count: number;
+    est_multiplier?: number | null;
+  }[];
+  mine?: GuessEntry | null;
+  participants?:
+    | (GuessEntry & {
+        uid: number;
+        username: string;
+        display_name?: string | null;
+      })[]
+    | null;
+}
+
+export type GuessAction =
+  | { action: 'close' | 'void'; body: { confirm: true } }
+  | { action: 'extend'; body: { days: number; confirm: true } }
+  | { action: 'propose'; body: { position: number; confirm: true } }
+  | { action: 'dispute'; body: { reason: string } };
+
 export interface TopicPoll {
   question: string;
   options: { position: number; label: string; votes?: number | null; percent?: number | null }[];
@@ -316,6 +389,7 @@ export interface UserTopicDetail {
   };
   content?: string;
   bounty?: TopicBounty;
+  guessId?: string;
   pollId?: string;
   favorited?: boolean;
   favoriteNumber?: string;

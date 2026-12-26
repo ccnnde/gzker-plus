@@ -112,7 +112,7 @@ const updateScrollbar = inject(UPDATE_SCROLLBAR_INJECTION_KEY);
           <span class="topic-bounty-points">
             {{ $t('enhancedTopic.bounty.label') }}
             <strong>{{ configuredBounty.amount }}</strong>
-            {{ $t('enhancedTopic.bounty.points') }}
+            {{ $t('enhancedTopic.addons.points') }}
           </span>
         </span>
         <span v-if="statusLabel" :class="['topic-bounty-status', { 'topic-bounty-status-accepted': isBountyAccepted }]">

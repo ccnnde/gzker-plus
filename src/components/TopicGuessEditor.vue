@@ -188,7 +188,7 @@ defineExpose({ focusQuestion });
           @update:model-value="selectGraceDays"
         >
           <ElRadioButton v-for="days in GUESS_GRACE_PRESETS" :key="days" :value="days">
-            {{ $t('enhancedTopic.bountyEditor.days', { days }, days) }}
+            {{ $t('enhancedTopic.addons.days', { days }, days) }}
           </ElRadioButton>
         </ElRadioGroup>
       </ElFormItem>

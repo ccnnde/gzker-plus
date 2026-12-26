@@ -7,6 +7,7 @@ import { linkifyContent } from '@/utils/reply-content';
 import { UPDATE_SCROLLBAR_INJECTION_KEY } from '@/constants/inject-key';
 
 import TopicBounty from './TopicBounty.vue';
+import TopicGuess from './TopicGuess.vue';
 import TopicPoll from './TopicPoll.vue';
 import UserAvatar from './UserAvatar.vue';
 
@@ -95,6 +96,13 @@ const updateScrollbar = inject(UPDATE_SCROLLBAR_INJECTION_KEY);
       class="main-content markdown-body"
       v-html="linkifyContent(convertEmojiToNative(content) || '')"
     ></section>
+    <TopicGuess
+      v-if="guessId"
+      :key="guessId"
+      :guess-id="guessId"
+      :topic-id="topicId"
+      :is-topic-refreshing="isTopicRefreshing"
+    />
     <TopicPoll
       v-if="pollId"
       :key="pollId"

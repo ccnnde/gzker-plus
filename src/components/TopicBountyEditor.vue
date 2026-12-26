@@ -95,20 +95,20 @@ watch(
             :fallback-placements="['top-end']"
             :popper-options="presetPopperOptions"
             :model-value="presetAmount"
-            :placeholder="$t('enhancedTopic.bounty.points')"
-            :aria-label="$t('enhancedTopic.bounty.points')"
-            :data-label="$t('enhancedTopic.bounty.points')"
+            :placeholder="$t('enhancedTopic.addons.points')"
+            :aria-label="$t('enhancedTopic.addons.points')"
+            :data-label="$t('enhancedTopic.addons.points')"
             :validate-event="false"
             @pointerdown="presetPointerFocus = true"
             @keydown="presetPointerFocus = false"
             @blur="presetPointerFocus = false"
             @update:model-value="selectAmount"
           >
-            <template #label>{{ $t('enhancedTopic.bounty.points') }}</template>
+            <template #label>{{ $t('enhancedTopic.addons.points') }}</template>
             <ElOption
               v-for="amount in BOUNTY_PRESETS"
               :key="amount"
-              :label="`${amount} ${$t('enhancedTopic.bounty.points')}`"
+              :label="`${amount} ${$t('enhancedTopic.addons.points')}`"
               :value="amount"
               :disabled="balance !== undefined && amount > balance"
             />
@@ -118,7 +118,7 @@ watch(
       <ElFormItem prop="points.days" label-position="top" :label="$t('enhancedTopic.bountyEditor.duration')">
         <ElRadioGroup v-model="bounty.days" class="topic-bounty-editor-duration">
           <ElRadioButton v-for="days in BOUNTY_DAYS" :key="days" :value="days">
-            {{ $t('enhancedTopic.bountyEditor.days', { days }, days) }}
+            {{ $t('enhancedTopic.addons.days', { days }, days) }}
           </ElRadioButton>
         </ElRadioGroup>
       </ElFormItem>

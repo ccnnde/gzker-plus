@@ -20,8 +20,9 @@ export const SELECTOR_APP_CARD = '.gzkp-app-card, .gzk-app-card';
 export const SELECTOR_TOPIC_BOUNTY = ':scope > section#gzk-bounty';
 
 /**
- * 主题详情中带有投票 ID 的原站投票区块
+ * 主题详情中带有独立 ID 的原站竞猜和投票区块
  */
+export const SELECTOR_TOPIC_GUESS = ':scope > section.gzk-guess[data-guess-id]';
 export const SELECTOR_TOPIC_POLL = ':scope > section.gzk-poll[data-poll-id]';
 
 export const SELECTOR_TOPIC_TAG_LINK = ':scope > .gzk-topic-footer > .topic-tags.gzk-topic-tags > a.tag-badge';
