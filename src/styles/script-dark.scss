@@ -2274,20 +2274,18 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
         color: var(--el-text-color-secondary);
 
         .node {
-          background: var(--gzkp-node-bg-color);
+          background: var(--gzkp-node-bg-color) !important;
+        }
 
-          a {
-            color: var(--el-text-color-secondary);
-          }
+        .node a,
+        .last-touched {
+          color: var(--el-text-color-secondary) !important;
         }
 
         .username a,
-        .gzk-display-name {
-          color: var(--el-color-info);
-        }
-
+        .gzk-display-name,
         .last-reply-username strong {
-          color: var(--el-color-info);
+          color: var(--el-color-info) !important;
         }
       }
 

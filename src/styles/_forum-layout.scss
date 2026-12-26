@@ -1,5 +1,30 @@
 @use 'mixin';
 
+@media (width <= 767px) {
+  .gzk-home-toolbar-row .gzk-mobile-post-btn {
+    html.gzkp-theme-controlled & {
+      min-height: 32px;
+      padding-inline: clamp(8px, 2.5vw, 14px) !important;
+      white-space: nowrap;
+    }
+
+    html[data-gzkp-theme] & {
+      color: var(--el-color-white);
+      background: color-mix(in srgb, var(--el-color-primary) 80%, black);
+      border-color: transparent;
+
+      &:is(:hover, :focus-visible) {
+        filter: brightness(0.92);
+      }
+    }
+
+    html.gzkp-dark[data-gzkp-theme] & {
+      color: var(--el-bg-color);
+      background: var(--el-color-primary);
+    }
+  }
+}
+
 html.gzkp-theme-controlled[data-theme] .nodes-cloud {
   .gzk-nodes-mode-btn,
   .nodes > a {
