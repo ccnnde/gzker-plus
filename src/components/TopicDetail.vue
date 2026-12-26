@@ -131,6 +131,10 @@ const updateScrollbar = inject(UPDATE_SCROLLBAR_INJECTION_KEY);
 </template>
 
 <style lang="scss" scoped>
+.main-content:empty:has(+ .topic-guess, + .topic-poll) {
+  display: none;
+}
+
 .topic-detail-extra {
   display: flex;
   flex-direction: column;

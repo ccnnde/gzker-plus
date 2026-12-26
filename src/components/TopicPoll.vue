@@ -456,7 +456,7 @@ onBeforeUnmount(() => {
   --topic-poll-padding-block: 14px;
 
   padding: var(--topic-poll-padding-block) 16px;
-  margin-top: 16px;
+  margin-top: 15px;
   color: var(--el-text-color-primary);
   background: var(--el-bg-color);
   border: 1px solid var(--el-border-color-light);
