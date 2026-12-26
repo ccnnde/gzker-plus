@@ -75,6 +75,14 @@
   form.gzk-header-search {
     input.form-control[type='search'] {
       width: 100%;
+      max-width: 100%;
+    }
+
+    html[data-gzkp-theme] & .gzk-search-kbd {
+      color: var(--el-text-color-secondary);
+      background: transparent;
+      border-color: var(--el-border-color);
+      box-shadow: none;
     }
 
     button,
@@ -262,7 +270,7 @@
     display: none !important;
     flex: 1;
     min-width: 0;
-    max-width: 230px;
+    max-width: 288px;
     padding: 0;
     margin: 0;
     border: 0;
