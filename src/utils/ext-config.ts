@@ -4,15 +4,15 @@ import { getStorage, setStorage } from '@/utils';
 import { getAllImgHistory, replaceAllImgHistory } from '@/utils/bili-img-store';
 import {
   BellStyle,
-  DarkMode,
-  DarkTheme,
+  DARK_MODES,
+  DARK_THEMES,
   defaultExtensionOptions,
   DialogType,
   EXT_CONFIG_FILENAME_PREFIX,
   EXT_CONFIG_VERSION,
   GzkInfoType,
   ImageHostingPlatform,
-  LightTheme,
+  LIGHT_THEMES,
   LinkElementType,
   NESTED_REPLY_DISPLAY_MODES,
   OptionsKey,
@@ -82,13 +82,13 @@ const CONFIG_OPTION_VALIDATORS: Record<OptionsKey, ConfigOptionValidator> = {
     ]);
   },
   [OptionsKey.DarkMode]: (value) => {
-    return hasOptionalEnumValue(value, 'mode', [DarkMode.Off, DarkMode.On, DarkMode.System]);
+    return hasOptionalEnumValue(value, 'mode', DARK_MODES);
   },
   [OptionsKey.DarkTheme]: (value) => {
-    return hasOptionalEnumValue(value, 'theme', [DarkTheme.Default, DarkTheme.Soft]);
+    return hasOptionalEnumValue(value, 'theme', DARK_THEMES);
   },
   [OptionsKey.LightTheme]: (value) => {
-    return hasOptionalEnumValue(value, 'theme', [LightTheme.Default, LightTheme.Solarized, LightTheme.TokyoNight]);
+    return hasOptionalEnumValue(value, 'theme', LIGHT_THEMES);
   },
   [OptionsKey.DblclickToTop]: (value) => {
     return hasOptionalBooleanValue(value, 'checked');

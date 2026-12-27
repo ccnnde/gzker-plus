@@ -5,6 +5,18 @@
 @use 'forum-layout';
 @import 'mixin';
 
+// 开发环境中全局样式可能晚于外观脚本加载。
+html.gzkp-theme-initializing {
+  --gzkp-theme-initializing: 1;
+
+  &,
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
 // Element Plus 已缩减主体宽度时，暂停论坛的 scrollbar-gutter 以免重复补偿。
 html:has(body:is(.el-popup-parent--hidden, .el-message-box-parent--hidden)[style*='width: calc(100% - ']) {
   scrollbar-gutter: auto;

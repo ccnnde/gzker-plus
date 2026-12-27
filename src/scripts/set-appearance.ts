@@ -1,3 +1,5 @@
+import { browser } from 'wxt/browser';
+
 import {
   getStorage,
   isSystemDarkMode,
@@ -8,26 +10,132 @@ import {
 } from '@/utils';
 import {
   DARK_MODE_CLASS,
+  DARK_MODES,
+  DARK_THEMES,
   FORUM_BASE_STYLE,
   FORUM_STYLE_ATTR,
   FORUM_THEME_ATTR,
+  LIGHT_THEMES,
   OptionsKey,
   THEME_ATTR,
 } from '@/constants';
 import { SELECTOR_FORUM_RETRO_STYLE } from '@/constants/selector';
 
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
+import type { Appearance, Options } from '@/types';
+
+const CACHE_KEY = 'gzkp-appearance';
+const INITIALIZING_CLASS = 'gzkp-theme-initializing';
+
+const getAppearance = (options: Options): Appearance => {
+  return {
+    mode: options[OptionsKey.DarkMode].mode,
+    darkTheme: options[OptionsKey.DarkTheme].theme,
+    lightTheme: options[OptionsKey.LightTheme].theme,
+  };
+};
+
+const readAppearance = (): Appearance | undefined => {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+
+    if (!raw) {
+      return;
+    }
+
+    // 论坛也能写入此缓存，只接受扩展支持的模式和主题。
+    const cached: Appearance = JSON.parse(raw);
+
+    if (
+      DARK_MODES.includes(cached.mode) &&
+      DARK_THEMES.includes(cached.darkTheme) &&
+      LIGHT_THEMES.includes(cached.lightTheme)
+    ) {
+      return cached;
+    }
+  } catch {
+    // 站点存储被禁用或缓存损坏时，等待扩展配置。
+  }
+};
+
+const cacheAppearance = (appearance: Appearance) => {
+  try {
+    const value = JSON.stringify(appearance);
+
+    if (localStorage.getItem(CACHE_KEY) !== value) {
+      localStorage.setItem(CACHE_KEY, value);
+    }
+  } catch {
+    // 站点存储不可用时仍能正常应用主题。
+  }
+};
+
+const setTheme = (appearance: Appearance) => {
+  const isDark = shouldBeDarkMode(appearance.mode, isSystemDarkMode());
+  updateDarkModeClass(isDark);
+
+  if (isDark) {
+    updateDarkTheme(appearance.darkTheme);
+  } else {
+    updateLightTheme(appearance.lightTheme);
+  }
+};
+
+const pauseTransitions = (ctx: ContentScriptContext) => {
+  const root = document.documentElement;
+  root.classList.add(INITIALIZING_CLASS);
+
+  const resume = () => {
+    clearTimeout(timeout);
+    root.classList.remove(INITIALIZING_CLASS);
+  };
+
+  const timeout = ctx.setTimeout(resume, 2000);
+  ctx.onInvalidated(resume);
+
+  const waitForStyles = () => {
+    if (!root.classList.contains(INITIALIZING_CLASS)) {
+      return;
+    }
+
+    // 保留禁用过渡的状态直到主题样式完成一次绘制。
+    if (getComputedStyle(root).getPropertyValue('--gzkp-theme-initializing')) {
+      ctx.requestAnimationFrame(resume);
+      return;
+    }
+
+    ctx.requestAnimationFrame(waitForStyles);
+  };
+
+  const scheduleResume = () => {
+    ctx.requestAnimationFrame(waitForStyles);
+  };
+
+  return () => {
+    if (document.readyState === 'loading') {
+      ctx.addEventListener(document, 'DOMContentLoaded', scheduleResume, { once: true });
+      return;
+    }
+
+    scheduleResume();
+  };
+};
 
 const overrideForumStyle = (context: ContentScriptContext) => {
   const root = document.documentElement;
   let originalStyle: string | null | undefined;
-  let retroSheet: HTMLLinkElement | null = null;
+  const originalMedia = new Map<HTMLLinkElement, string | null>();
 
   const restoreForumStyle = () => {
-    if (retroSheet) {
-      retroSheet.disabled = false;
-      retroSheet = null;
+    for (const [sheet, media] of originalMedia) {
+      if (media === null) {
+        sheet.removeAttribute('media');
+      } else {
+        sheet.media = media;
+      }
     }
+
+    originalMedia.clear();
 
     if (originalStyle === undefined) {
       return;
@@ -48,12 +156,17 @@ const overrideForumStyle = (context: ContentScriptContext) => {
       return;
     }
 
-    // 账号保存怀旧经典后，论坛还会额外加载一份带强制覆盖的样式表。
-    const sheet = document.querySelector<HTMLLinkElement>(SELECTOR_FORUM_RETRO_STYLE);
+    // 强制刷新时 Chrome 可能仍应用已标记 disabled 的怀旧样式，改用媒体条件隔离。
+    const sheets = document.querySelectorAll<HTMLLinkElement>(SELECTOR_FORUM_RETRO_STYLE);
 
-    if (sheet && !sheet.disabled) {
-      sheet.disabled = true;
-      retroSheet = sheet;
+    for (const sheet of sheets) {
+      if (!originalMedia.has(sheet)) {
+        originalMedia.set(sheet, sheet.getAttribute('media'));
+      }
+
+      if (sheet.media !== 'not all') {
+        sheet.media = 'not all';
+      }
     }
 
     const currentStyle = root.getAttribute(FORUM_STYLE_ATTR);
@@ -75,12 +188,30 @@ const overrideForumStyle = (context: ContentScriptContext) => {
     attributeFilter: [THEME_ATTR, FORUM_STYLE_ATTR],
   });
 
-  // document_start 执行时，主题样式表可能尚未解析。
-  context.addEventListener(document, 'DOMContentLoaded', syncForumStyle);
+  // 缓存命中时主题属性可能早于 head 出现，等到 DOMContentLoaded 才禁用怀旧样式会闪白。
+  const headObserver = new MutationObserver(() => {
+    if (document.body || document.head?.querySelector(SELECTOR_FORUM_RETRO_STYLE)) {
+      headObserver.disconnect();
+      syncForumStyle();
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    headObserver.observe(root, {
+      childList: true,
+      subtree: true,
+    });
+
+    context.addEventListener(document, 'DOMContentLoaded', () => {
+      headObserver.disconnect();
+      syncForumStyle();
+    });
+  }
 
   syncForumStyle();
 
   context.onInvalidated(() => {
+    headObserver.disconnect();
     observer.disconnect();
     restoreForumStyle();
   });
@@ -144,7 +275,10 @@ const overrideForumTheme = (context: ContentScriptContext) => {
   });
 };
 
-export const applyAppearance = async (ctx: ContentScriptContext) => {
+export const applyAppearance = async (ctx: ContentScriptContext): Promise<void> => {
+  const resumeAfterPaint = pauseTransitions(ctx);
+  const cached = readAppearance();
+
   overrideForumTheme(ctx);
   overrideForumStyle(ctx);
 
@@ -161,23 +295,37 @@ export const applyAppearance = async (ctx: ContentScriptContext) => {
     }
   });
 
-  const { options } = await getStorage();
-
-  if (ctx.isInvalid) {
-    return;
+  if (cached) {
+    setTheme(cached);
   }
 
-  const { mode } = options[OptionsKey.DarkMode];
-  const isDark = shouldBeDarkMode(mode, isSystemDarkMode());
+  const handleStorageChange = (changes: Record<string, { newValue?: unknown }>) => {
+    const options = changes.options?.newValue as Options | undefined;
 
-  updateDarkModeClass(isDark);
+    if (options) {
+      cacheAppearance(getAppearance(options));
+    }
+  };
 
-  // 应用对应主题
-  if (isDark) {
-    const { theme } = options[OptionsKey.DarkTheme];
-    updateDarkTheme(theme);
-  } else {
-    const { theme } = options[OptionsKey.LightTheme];
-    updateLightTheme(theme);
+  browser.storage.sync.onChanged.addListener(handleStorageChange);
+
+  ctx.onInvalidated(() => {
+    browser.storage.sync.onChanged.removeListener(handleStorageChange);
+  });
+
+  try {
+    const { options } = await getStorage();
+
+    if (ctx.isInvalid) {
+      return;
+    }
+
+    const appearance = getAppearance(options);
+    setTheme(appearance);
+    cacheAppearance(appearance);
+  } finally {
+    if (!ctx.isInvalid) {
+      resumeAfterPaint();
+    }
   }
 };

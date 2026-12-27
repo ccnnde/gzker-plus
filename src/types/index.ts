@@ -97,6 +97,12 @@ export interface SettingProps<T extends OptionsKey> {
   settings: Options[T];
 }
 
+export interface Appearance {
+  mode: DarkMode;
+  darkTheme: DarkTheme;
+  lightTheme: LightTheme;
+}
+
 export interface Options {
   [OptionsKey.BlankLink]: {
     checkedLinkTypes: LinkElementType[];

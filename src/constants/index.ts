@@ -180,6 +180,10 @@ export const enum LightTheme {
   TokyoNight = 'tokyo-night',
 }
 
+export const DARK_MODES = [DarkMode.Off, DarkMode.On, DarkMode.System] as const;
+export const DARK_THEMES = [DarkTheme.Default, DarkTheme.Soft] as const;
+export const LIGHT_THEMES = [LightTheme.Default, LightTheme.Solarized, LightTheme.TokyoNight] as const;
+
 export const THEME_ATTR = 'data-gzkp-theme';
 
 export const FORUM_THEME_ATTR = 'data-theme';
