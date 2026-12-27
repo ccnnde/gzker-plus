@@ -38,6 +38,12 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   &[data-gzkp-theme='light-solarized'] {
     // 金黄色选中背景需要比正文更深的 Solarized Base02。
     --gzkp-control-text: #073642;
+
+    .user-page .profile .ui-header .gzk-profile-actions .gzk-dm-profile-link,
+    .gzk-follows-page .gzk-follows-more-link,
+    .gzk-follows-page .gzk-follow-row__name .gzk-display-name:is(:hover, :focus-visible) {
+      color: var(--gzkp-control-text) !important;
+    }
   }
 
   body {
@@ -1378,6 +1384,26 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       background: var(--el-color-success-light-9);
     }
 
+    .ui-header .gzk-profile-follow-stats {
+      .gzk-profile-follow-stat {
+        color: var(--el-text-color-regular) !important;
+
+        strong {
+          color: var(--gzkp-control-text) !important;
+        }
+
+        &:is(:hover, :focus-visible) {
+          color: var(--gzkp-control-text) !important;
+          text-decoration: underline;
+          text-decoration-color: var(--el-color-primary);
+        }
+      }
+
+      .gzk-follow-stat-dot {
+        color: var(--el-text-color-secondary) !important;
+      }
+    }
+
     .ui-header .gzk-profile-actions {
       .gzk-profile-action {
         color: var(--el-color-primary) !important;
@@ -1393,31 +1419,6 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
         }
       }
 
-      .gzk-profile-follow {
-        color: var(--gzkp-control-text) !important;
-        background: var(--el-color-primary-light-9) !important;
-        border-color: var(--el-color-primary-light-5) !important;
-        box-shadow: none;
-
-        &:is(:hover, :focus-within) {
-          color: var(--gzkp-control-text) !important;
-          background: var(--el-color-primary-light-8) !important;
-          border-color: var(--el-color-primary) !important;
-        }
-
-        &.is-following {
-          color: var(--el-text-color-regular) !important;
-          background: var(--el-fill-color-light) !important;
-          border-color: var(--el-border-color) !important;
-
-          &:is(:hover, :focus-within) {
-            color: var(--el-text-color-primary) !important;
-            background: var(--el-fill-color) !important;
-            border-color: var(--el-border-color-hover) !important;
-          }
-        }
-      }
-
       a:focus-visible {
         outline-color: var(--el-color-primary);
       }
@@ -1429,8 +1430,55 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     }
   }
 
-  &.gzkp-dark .user-page .profile .gzk-profile-actions {
-    .gzk-profile-follow {
+  .gzk-follows-page {
+    .gzk-follows-tab.is-active {
+      color: var(--gzkp-control-text) !important;
+      background: var(--el-color-primary-light-9);
+
+      .gzk-follows-tab__num {
+        color: inherit;
+      }
+    }
+
+    .gzk-follow-row__name .gzk-display-name {
+      color: var(--el-text-color-primary) !important;
+
+      &:is(:hover, :focus-visible) {
+        color: var(--el-color-primary) !important;
+      }
+    }
+  }
+
+  // 主页的原生关注按钮有高优先级的关系状态和悬停样式。
+  $follow-actions: ':is(.user-page .profile.container-box .ui-header .gzk-profile-actions, .gzk-follows-page .gzk-follow-row)';
+
+  &[data-theme] #{$follow-actions} button.gzk-follow-btn[aria-pressed] {
+    color: var(--gzkp-control-text) !important;
+    background: var(--el-color-primary-light-9) !important;
+    border-color: var(--el-color-primary-light-5) !important;
+    outline-color: var(--el-color-primary);
+    box-shadow: none !important;
+
+    &:is(:hover, :focus-within) {
+      background: var(--el-color-primary-light-8) !important;
+      border-color: var(--el-color-primary) !important;
+    }
+
+    &.is-following {
+      color: var(--el-text-color-regular) !important;
+      background: var(--el-fill-color-light) !important;
+      border-color: var(--el-border-color) !important;
+
+      &:is(:hover, :focus-within) {
+        color: var(--el-text-color-primary) !important;
+        background: var(--el-fill-color) !important;
+        border-color: var(--el-border-color-hover) !important;
+      }
+    }
+  }
+
+  &.gzkp-dark[data-theme] #{$follow-actions} {
+    .gzk-follow-btn {
       --gzkp-profile-action-accent: #34d399;
     }
 
@@ -1438,7 +1486,7 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       --gzkp-profile-action-accent: var(--el-color-primary);
     }
 
-    :is(.gzk-profile-follow:not(.is-following), .gzk-dm-profile-link) {
+    :is(button.gzk-follow-btn[aria-pressed]:not(.is-following), .gzk-dm-profile-link) {
       color: color-mix(in srgb, var(--gzkp-profile-action-accent) 72%, var(--el-text-color-primary)) !important;
       background: color-mix(in srgb, var(--gzkp-profile-action-accent) 15%, var(--el-bg-color)) !important;
       border-color: color-mix(in srgb, var(--gzkp-profile-action-accent) 40%, var(--el-bg-color)) !important;
