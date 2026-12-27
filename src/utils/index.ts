@@ -277,7 +277,7 @@ export const blockTopics = (topicIds: string[], keywords?: string[]) => {
       return;
     }
 
-    const topicId = topicLinkElement.href.match(topicLinkRegExp)?.[1];
+    const topicId = topicLinkElement.pathname.match(topicLinkRegExp)?.[1];
     const topicTitle = topicLinkElement.innerText;
     const isKeywordHit = keywords?.some((k) => {
       if (k.startsWith('/')) {

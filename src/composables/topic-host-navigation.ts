@@ -67,18 +67,21 @@ export const useTopicHostNavigation = ({
       link = event.target.closest<HTMLAnchorElement>(SELECTOR_TOPIC_LINK);
     }
 
-    const href = link?.href;
-    const createHref = link?.getAttribute('href');
-
-    if (createHref && CREATE_TOPIC_LINK_REGEXP.test(createHref)) {
-      event.preventDefault();
-      openCreateTopic(createHref);
+    if (!link || link.origin !== location.origin) {
       return;
     }
 
-    const topicId = href?.match(topicLinkRegExp)?.[1];
+    const { href, pathname, search } = link;
 
-    if (!href || !topicId) {
+    if (CREATE_TOPIC_LINK_REGEXP.test(pathname)) {
+      event.preventDefault();
+      openCreateTopic(pathname + search);
+      return;
+    }
+
+    const topicId = pathname.match(topicLinkRegExp)?.[1];
+
+    if (!topicId) {
       return;
     }
 

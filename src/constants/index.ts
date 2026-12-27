@@ -1,11 +1,9 @@
 import { SELECTOR_NODE_LINK, SELECTOR_TOPIC_LINK, SELECTOR_USER_LINK } from './selector';
+import { GZK_URL } from './url';
 
 import type { ElementPositionAndSize, Options, StorageSettings } from '@/types';
 
-/**
- * 过早客论坛地址
- */
-export const GZK_URL = 'https://www.guozaoke.com';
+export { GZK_URL };
 
 export const TOPIC_CREATE_PATH = '/t/create/';
 export const TOPIC_DELETE_PATH = '/t/destory/';
@@ -371,7 +369,7 @@ export const initialElementPositionAndSize: ElementPositionAndSize = {
   height: 0,
 };
 
-export const topicLinkRegExp = /\/t\/(\d+)(#reply(\d+)?|#r\d+)?$/;
+export const topicLinkRegExp = /^\/t\/(\d+)\/?$/;
 
 /**
  * 必应搜索 URL
