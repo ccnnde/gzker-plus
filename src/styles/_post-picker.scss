@@ -1,3 +1,8 @@
+#gzk-mobile-post-sheet.gzk-node-sheet-backdrop {
+  background-color: var(--el-overlay-color-lighter);
+  backdrop-filter: none;
+}
+
 // 现代经典和怀旧经典沿用论坛原生弹窗，其他配色复用已映射的主题变量。
 html.gzkp-theme-controlled:is([data-gzkp-theme], [data-custom-css='geist'], [data-custom-css='claude']) {
   #gzk-mobile-post-sheet .gzk-node-sheet {
