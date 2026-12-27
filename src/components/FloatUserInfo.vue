@@ -10,7 +10,6 @@ import ElementConfig from './ElementConfig.vue';
 import UserInfoPopover from './UserInfoPopover.vue';
 
 let avatarHoverTimer: number | undefined;
-let avatarElements: NodeListOf<HTMLImageElement>;
 
 const avatarWrapperStyle = ref(initialElementPositionAndSize);
 const uid = ref('');
@@ -20,31 +19,39 @@ const userLink = computed(() => {
 });
 
 onMounted(() => {
-  avatarElements = document.querySelectorAll<HTMLImageElement>(SELECTOR_USER_AVATAR);
-
-  avatarElements.forEach((element) => {
-    element.addEventListener('mouseenter', handleAvatarMouseEnter);
-    element.addEventListener('mouseleave', handleAvatarMouseLeave);
-  });
+  // 首页切换标签会替换头像，在捕获阶段监听不冒泡的进入和离开事件。
+  document.body.addEventListener('mouseenter', handleAvatarMouseEnter, true);
+  document.body.addEventListener('mouseleave', handleAvatarMouseLeave, true);
 });
 
 onUnmounted(() => {
   window.clearTimeout(avatarHoverTimer);
 
-  avatarElements?.forEach((element) => {
-    element.removeEventListener('mouseenter', handleAvatarMouseEnter);
-    element.removeEventListener('mouseleave', handleAvatarMouseLeave);
-  });
+  document.body.removeEventListener('mouseenter', handleAvatarMouseEnter, true);
+  document.body.removeEventListener('mouseleave', handleAvatarMouseLeave, true);
 });
 
-const handleAvatarMouseEnter = (e: Event) => {
+const isUserAvatar = (target: EventTarget | null): target is HTMLImageElement => {
+  return target instanceof HTMLImageElement && target.matches(SELECTOR_USER_AVATAR);
+};
+
+const handleAvatarMouseEnter = (event: MouseEvent) => {
+  const avatar = event.target;
+
+  if (!isUserAvatar(avatar)) {
+    return;
+  }
+
+  window.clearTimeout(avatarHoverTimer);
   avatarHoverTimer = window.setTimeout(() => {
-    const avatarEle = e.target as HTMLImageElement;
-    const { href } = avatarEle.parentNode as HTMLAnchorElement;
-    const { left, top, width, height } = avatarEle.getBoundingClientRect();
+    const link = avatar.parentElement;
 
-    uid.value = href.split(API_USER)[1] || '';
+    if (!avatar.isConnected || !(link instanceof HTMLAnchorElement)) {
+      return;
+    }
 
+    const { left, top, width, height } = avatar.getBoundingClientRect();
+    uid.value = link.href.split(API_USER)[1] || '';
     avatarWrapperStyle.value = {
       left: addUnit(left),
       top: addUnit(top + document.documentElement.scrollTop),
@@ -54,8 +61,10 @@ const handleAvatarMouseEnter = (e: Event) => {
   }, 100);
 };
 
-const handleAvatarMouseLeave = () => {
-  window.clearTimeout(avatarHoverTimer);
+const handleAvatarMouseLeave = (event: MouseEvent) => {
+  if (isUserAvatar(event.target)) {
+    window.clearTimeout(avatarHoverTimer);
+  }
 };
 
 const handlePopoverHide = () => {
