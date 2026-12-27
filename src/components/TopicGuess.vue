@@ -731,7 +731,7 @@ onBeforeUnmount(() => {
   overflow-wrap: anywhere;
   background: var(--el-bg-color);
   border: 1px solid var(--el-border-color-light);
-  border-radius: 8px;
+  border-radius: var(--el-border-radius-base);
 
   h3,
   p {
@@ -757,7 +757,7 @@ onBeforeUnmount(() => {
     padding: 12px;
     background: var(--el-fill-color-light);
     border: 1px solid var(--el-border-color-light);
-    border-radius: 6px;
+    border-radius: var(--el-border-radius-base);
   }
 
   details > * + *,
@@ -845,7 +845,7 @@ onBeforeUnmount(() => {
 .topic-guess-notice,
 .topic-guess-stats {
   padding: 10px 12px;
-  border-radius: 6px;
+  border-radius: var(--el-border-radius-base);
 }
 
 .topic-guess-stats {
