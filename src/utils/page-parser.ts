@@ -199,6 +199,27 @@ const getMessageReplyType = (noticeKind: string | undefined, title: string): Rep
   return undefined;
 };
 
+const parseProfileFollowed = (profile: Element) => {
+  const control = profile.querySelector('.gzk-profile-follow');
+
+  if (!control) {
+    return false;
+  }
+
+  const pressed = control.getAttribute('aria-pressed');
+
+  if (pressed === 'true' || pressed === 'false') {
+    return pressed === 'true';
+  }
+
+  if (control.classList.contains('is-following')) {
+    return true;
+  }
+
+  const label = control.textContent?.replace(/\s+/g, '');
+  return label === '已关注' || label === '取消关注';
+};
+
 export const parseUserInfo = (htmlStr: string): UserInfo => {
   const userDocument = new DOMParser().parseFromString(htmlStr, 'text/html');
   const profile = userDocument.querySelector('.user-page > .profile');
@@ -230,7 +251,6 @@ export const parseUserInfo = (htmlStr: string): UserInfo => {
     return getElementText(section, ':scope > .ui-header > .title') === '自我介绍';
   });
 
-  const followText = getElementText(profile, '.gzk-profile-follow > a');
   const blocked = sidebarSections.some((section) => {
     return Boolean(section.querySelector(`a[href="/u/${memberNo}/unblock"]`));
   });
@@ -263,7 +283,7 @@ export const parseUserInfo = (htmlStr: string): UserInfo => {
     replyListTitle: replies.title,
     favoriteListTitle: favorites.title,
     creditValue: getElementText(statistics, '.status-reputation > strong'),
-    followed: followText?.replace(/\s+/g, '') === '取消关注',
+    followed: parseProfileFollowed(profile),
     blocked,
   };
 };
