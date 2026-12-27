@@ -371,7 +371,7 @@ export const initialElementPositionAndSize: ElementPositionAndSize = {
   height: 0,
 };
 
-export const topicLinkRegExp = /\/t\/(\d+)(#reply(\d+)?)?$/;
+export const topicLinkRegExp = /\/t\/(\d+)(#reply(\d+)?|#r\d+)?$/;
 
 /**
  * 必应搜索 URL
