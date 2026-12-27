@@ -1,4 +1,4 @@
-import { parseMetadataLink } from '@/utils';
+import { parseAdminTitle, parseBuilderTitle, parseMetadataLink } from '@/utils';
 import { TOPIC_DELETE_PATH } from '@/constants';
 import {
   SELECTOR_CREDIT_LEVEL,
@@ -10,9 +10,9 @@ import {
   SELECTOR_TOPIC_GUESS,
   SELECTOR_TOPIC_POLL,
   SELECTOR_TOPIC_TAG_LINK,
-  SELECTOR_USER_ADMIN_BADGE,
   SELECTOR_USER_DISPLAY_NAME,
   SELECTOR_USER_LINK,
+  SELECTOR_USER_PRO_BADGE,
 } from '@/constants/selector';
 
 import type {
@@ -116,10 +116,15 @@ const parseTopicDetail = (topicDocument: Document): UserTopicDetail => {
     title: headerElement?.querySelector('.title')?.innerHTML,
     authorId,
     authorLink,
+    adminTitle: parseAdminTitle(metaElement, visibleIdentity, usernameElement),
     avatarUrl: avatarElement?.querySelector<HTMLImageElement>('img.avatar')?.getAttribute('src') || undefined,
     meta: {
       node: parseMetadataLink(metaElement?.querySelector(':scope > .node > a')),
       authorName: displayNameElement?.dataset.displayName?.trim() || authorElement?.textContent?.trim() || authorId,
+      authorProBadge: parseMetadataLink(
+        visibleIdentity?.querySelector(SELECTOR_USER_PRO_BADGE) ||
+          usernameElement?.querySelector(SELECTOR_USER_PRO_BADGE),
+      ),
       authorLevel: parseMetadataLink(
         visibleIdentity?.querySelector(SELECTOR_CREDIT_LEVEL) || usernameElement?.querySelector(SELECTOR_CREDIT_LEVEL),
       ),
@@ -200,7 +205,7 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
   const voteLink = voteElement?.getAttribute('href');
   const replyId = item.id.match(/^r(\d+)$/)?.[1] || voteLink?.match(/[?&]reply_id=(\d+)/)?.[1];
   const replyNumberText = metaElement?.querySelector(':scope > span.floor:not(.reply-to)')?.textContent;
-  const isAdministrator = Boolean(metaElement?.querySelector(SELECTOR_USER_ADMIN_BADGE));
+  const adminTitle = parseAdminTitle(metaElement);
   const isBountyAccepted = Boolean(metaElement?.querySelector(SELECTOR_REPLY_BOUNTY_ACCEPTED));
   const pointsBadgeElement = metaElement?.querySelector(SELECTOR_REPLY_POINTS_BADGE);
   const pointsCount = pointsBadgeElement?.textContent?.trim().match(/早点\s*\+(\d+)/)?.[1];
@@ -213,7 +218,10 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
     userLink: displayNameElement?.getAttribute('href') || authorLink,
     avatarUrl: item.querySelector<HTMLImageElement>(':scope > a > img.avatar')?.getAttribute('src') || undefined,
     isOriginalPoster,
-    isAdministrator,
+    isAdministrator: Boolean(adminTitle),
+    adminTitle,
+    builderTitle: parseBuilderTitle(metaElement),
+    proBadge: parseMetadataLink(metaElement?.querySelector(SELECTOR_USER_PRO_BADGE)),
     isBountyAccepted,
     bountyAcceptance: parseBountyAcceptance(metaElement, replyId),
     replyId,

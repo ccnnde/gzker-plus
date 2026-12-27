@@ -7,6 +7,7 @@ import { useStorageStore } from '@/stores/storage';
 import { API_USER, blockUser, followUser, getUserInfo, unblockUser } from '@/api';
 
 import LoadError from './LoadError.vue';
+import UserAvatar from './UserAvatar.vue';
 
 import type { PopoverProps } from 'element-plus';
 import type { UserInfo } from '@/types';
@@ -198,7 +199,14 @@ const handleUserBlock = (event: MouseEvent) => {
       >
         <template v-if="userInfo">
           <div class="user-basic-info">
-            <img class="user-info-popover-avatar" :src="userInfo.avatarUrl" alt="" />
+            <UserAvatar
+              class="user-info-popover-avatar"
+              :avatar-url="userInfo.avatarUrl"
+              :avatar-size="65"
+              :admin-title="userInfo.adminTitle"
+              :pro-badge="userInfo.proBadge"
+              :builder-title="userInfo.builderTitle"
+            />
             <div class="user-basic-info-detail">
               <div class="user-basic-info-item">
                 <un-i-mdi-account class="user-basic-info-icon" />
@@ -307,12 +315,11 @@ const handleUserBlock = (event: MouseEvent) => {
 }
 
 .user-info-popover-avatar {
-  flex-shrink: 0;
-  width: 65px;
-  height: 100%;
   margin-right: 10px;
-  object-fit: cover;
-  border-radius: var(--gzkp-avatar-border-radius);
+
+  :deep(img) {
+    object-fit: cover;
+  }
 }
 
 .user-basic-info-detail {

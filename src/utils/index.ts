@@ -16,7 +16,13 @@ import {
   CAN_NOT_LIKE_YOUR_TOPIC,
   USER_NOT_LOGIN,
 } from '@/constants/res-msg';
-import { SELECTOR_LOGIN_USER_LINK, SELECTOR_TOP_NAVBAR, SELECTOR_TOPIC_LINK } from '@/constants/selector';
+import {
+  SELECTOR_LOGIN_USER_LINK,
+  SELECTOR_TOP_NAVBAR,
+  SELECTOR_TOPIC_LINK,
+  SELECTOR_USER_ADMIN_BADGE,
+  SELECTOR_USER_BUILDER_BADGE,
+} from '@/constants/selector';
 
 import type { App } from 'vue';
 import type { LoadingOptions } from 'element-plus';
@@ -456,6 +462,22 @@ export const updateLightTheme = (theme: LightTheme) => {
  */
 export const blurActiveElement = () => {
   (document.activeElement as HTMLElement | null)?.blur();
+};
+
+export const parseBuilderTitle = (container: Element | null | undefined): string | undefined => {
+  return container?.querySelector(SELECTOR_USER_BUILDER_BADGE)?.getAttribute('title') || undefined;
+};
+
+export const parseAdminTitle = (...containers: (Element | null | undefined)[]): string | undefined => {
+  for (const container of containers) {
+    const badge = container?.querySelector(SELECTOR_USER_ADMIN_BADGE);
+
+    if (badge) {
+      return badge.getAttribute('title') || badge.getAttribute('aria-label') || t('enhancedTopic.administrator');
+    }
+  }
+
+  return undefined;
 };
 
 export const parseMetadataLink = (element: Element | null | undefined): MetadataLink | undefined => {

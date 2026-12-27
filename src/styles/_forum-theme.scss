@@ -1,4 +1,15 @@
 html.gzkp-theme-controlled {
+  --gzkp-forum-admin-bg: var(--el-color-primary-dark-2);
+  --gzkp-forum-pro-color: color-mix(in srgb, var(--el-color-warning) 30%, var(--el-text-color-primary));
+  --gzkp-forum-pro-bg: color-mix(in srgb, var(--el-color-warning) 14%, var(--el-bg-color-overlay));
+
+  &.gzkp-dark {
+    --gzkp-forum-admin-bg: var(--el-color-primary);
+    --gzkp-forum-admin-color: var(--el-bg-color);
+    --gzkp-forum-pro-color: #f7ca78;
+    --gzkp-forum-pro-bg: #26384d;
+  }
+
   // 默认浅色沿用原生主题变量；扩展自定义主题由 data-gzkp-theme 独立控制。
   &:not([data-gzkp-theme]) {
     .gzk-pager__select option {
@@ -124,14 +135,9 @@ html.gzkp-theme-controlled {
       height: 16px !important;
       font-size: 10px !important;
       line-height: 16px !important;
-      color: color-mix(in srgb, var(--el-color-warning) 30%, var(--el-text-color-primary)) !important;
+      color: var(--gzkp-forum-pro-color) !important;
       text-shadow: none;
-      background: color-mix(in srgb, var(--el-color-warning) 14%, var(--el-bg-color-overlay)) !important;
-    }
-
-    &.gzkp-dark a.gzk-pro-badge {
-      color: #f7ca78 !important;
-      background: #26384d !important;
+      background: var(--gzkp-forum-pro-bg) !important;
     }
   }
 }

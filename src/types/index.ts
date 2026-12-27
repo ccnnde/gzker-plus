@@ -175,7 +175,13 @@ export interface ScriptAppOptions {
   onRemove?: () => void;
 }
 
-export interface UserInfo {
+export interface UserBadges {
+  adminTitle?: string;
+  proBadge?: MetadataLink;
+  builderTitle?: string;
+}
+
+export interface UserInfo extends UserBadges {
   uid?: string;
   nickname?: string;
   online?: boolean;
@@ -370,6 +376,7 @@ export interface TopicPollVoterQuery {
 }
 
 export interface UserTopicDetail {
+  adminTitle?: string;
   editInfo?: string;
   tags?: { name: string; href: string }[];
   title?: string;
@@ -379,6 +386,7 @@ export interface UserTopicDetail {
   meta?: {
     node?: MetadataLink;
     authorName?: string;
+    authorProBadge?: MetadataLink;
     authorLevel?: MetadataLink;
     createdTime?: string;
     postedAt?: string;
@@ -421,7 +429,7 @@ export interface BountyAcceptanceController {
   accept: (reply: UserReplyItem) => Promise<void>;
 }
 
-export interface UserReplyItem {
+export interface UserReplyItem extends UserBadges {
   uid?: string;
   userId?: string;
   displayName?: string;

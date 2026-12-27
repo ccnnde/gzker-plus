@@ -47,7 +47,13 @@ const updateScrollbar = inject(UPDATE_SCROLLBAR_INJECTION_KEY);
         </div>
       </div>
       <div class="detail-header-bottom">
-        <UserAvatar :uid="authorId" :user-link="authorLink" :avatar-url="avatarUrl" />
+        <UserAvatar
+          :uid="authorId"
+          :user-link="authorLink"
+          :avatar-url="avatarUrl"
+          :admin-title="adminTitle"
+          :pro-badge="meta?.authorProBadge"
+        />
         <div v-if="meta" class="topic-detail-info">
           <div class="user-id topic-detail-author">
             <a

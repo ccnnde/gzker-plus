@@ -168,7 +168,15 @@ const handleReplyEdit = () => {
     :data-reply-no="replyNo"
   >
     <div class="reply-avatar">
-      <UserAvatar :uid="uid" :user-link="userLink" :avatar-url="avatarUrl" :avatar-size="avatarSize" />
+      <UserAvatar
+        :uid="uid"
+        :user-link="userLink"
+        :avatar-url="avatarUrl"
+        :avatar-size="avatarSize"
+        :admin-title="adminTitle"
+        :pro-badge="proBadge"
+        :builder-title="builderTitle"
+      />
     </div>
     <div class="reply-main">
       <div class="reply-header">
@@ -185,11 +193,6 @@ const handleReplyEdit = () => {
           <span v-if="isOriginalPoster" class="uno-relative">
             <ElTag class="uno-absolute" size="small" disable-transitions>
               {{ $t('enhancedTopic.originalPoster') }}
-            </ElTag>
-          </span>
-          <span v-else-if="isAdministrator" class="uno-relative">
-            <ElTag class="uno-absolute" type="danger" size="small" disable-transitions>
-              {{ $t('enhancedTopic.administrator') }}
             </ElTag>
           </span>
         </span>

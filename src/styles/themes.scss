@@ -4,6 +4,12 @@
 @use 'post-picker';
 
 html {
+  --gzkp-badge-admin-color: #286ac2;
+  --gzkp-badge-admin-bg: color-mix(in srgb, var(--gzkp-badge-admin-color) 10%, var(--el-bg-color-overlay));
+  --gzkp-badge-builder-color: #fff;
+  --gzkp-badge-builder-bg: #d33222;
+  --gzkp-badge-pro-color: #f7ca78;
+  --gzkp-badge-pro-bg: #26384d;
   --gzkp-dialog-shadow: 0 6px 20px rgb(0 0 0 / 12%);
   --gzkp-selection-bg-color: #b5cfee;
   --gzkp-img-viewer-bg-color: rgb(0 0 0 / 90%);
@@ -18,6 +24,11 @@ html {
   &::selection {
     background-color: var(--gzkp-selection-bg-color);
   }
+}
+
+html.gzkp-dark {
+  --gzkp-badge-admin-color: #79b4e3;
+  --gzkp-badge-admin-bg: #223e50;
 }
 
 html[data-gzkp-theme] {
@@ -266,6 +277,7 @@ html.gzkp-dark[data-gzkp-theme='dark-soft'] {
 
 // Light Solarized Theme (Solarized Light inspired)
 html[data-gzkp-theme='light-solarized'] {
+  --gzkp-badge-admin-color: var(--el-color-primary-dark-2);
   --gzkp-selection-bg-color: var(--el-color-primary-light-9);
   --gzkp-scrollbar-thumb-color: #b5b0a4;
   --gzkp-search-highlight-color: var(--el-color-danger-dark-2);
@@ -405,6 +417,7 @@ html[data-gzkp-theme='light-solarized'] {
 
 // Light Tokyo Night Theme (Tokyo Night Light inspired)
 html[data-gzkp-theme='light-tokyo-night'] {
+  --gzkp-badge-admin-color: var(--el-color-primary);
   --gzkp-selection-bg-color: var(--el-color-primary-light-7);
   --gzkp-search-highlight-color: #913e4e;
   --gzkp-scrollbar-thumb-color: #838798;

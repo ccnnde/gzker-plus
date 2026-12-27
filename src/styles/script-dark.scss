@@ -1354,7 +1354,7 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       }
 
       .gzk-admin-badge {
-        color: var(--el-color-primary-dark-2) !important;
+        color: var(--gzkp-forum-admin-bg) !important;
       }
     }
 
@@ -1368,12 +1368,8 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     }
   }
 
-  &.gzkp-dark :is(.usercard, .user-page .profile) .ui-header .gzk-admin-badge {
-    color: var(--el-color-primary) !important;
-
-    path + path {
-      fill: var(--el-bg-color);
-    }
+  &.gzkp-dark :is(.usercard, .user-page .profile) .ui-header .gzk-admin-badge path + path {
+    fill: var(--gzkp-forum-admin-color);
   }
 
   .user-page .profile {

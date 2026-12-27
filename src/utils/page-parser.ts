@@ -1,7 +1,7 @@
 import { escapeRegExp } from 'lodash-es';
 
 import { t } from '@/i18n';
-import { parseMetadataLink } from '@/utils';
+import { parseAdminTitle, parseBuilderTitle, parseMetadataLink } from '@/utils';
 import { createPollDraft, parsePollDraft } from '@/utils/topic-poll-editor';
 import { GZK_URL, NoticeKind, ReplyType, SearchResultType } from '@/constants';
 import {
@@ -13,6 +13,7 @@ import {
   SELECTOR_USER_DISPLAY_NAME,
   SELECTOR_USER_LEGACY_ID,
   SELECTOR_USER_LINK,
+  SELECTOR_USER_PRO_BADGE,
 } from '@/constants/selector';
 
 import type {
@@ -217,7 +218,8 @@ export const parseUserInfo = (htmlStr: string): UserInfo => {
   }
 
   const identity = profile.querySelector('.gzk-profile-identity');
-  const displayName = identity?.querySelector<HTMLAnchorElement>('.gzk-card-display > .gzk-display-name');
+  const display = identity?.querySelector('.gzk-card-display');
+  const displayName = display?.querySelector<HTMLAnchorElement>(`:scope > ${SELECTOR_USER_DISPLAY_NAME}`);
   const statistics = userDocument.querySelector('.sidebar-right .user-page > .usercard > .ui-content');
   const topics = parseProfileStatistic(statistics, '.status-topic > strong');
   const replies = parseProfileStatistic(statistics, '.status-reply > strong');
@@ -245,6 +247,9 @@ export const parseUserInfo = (htmlStr: string): UserInfo => {
     blog: parseMetadataLink(getProfileFieldElement(profile, 'Blog')?.querySelector('a[href]')),
     directMessageLink: parseMetadataLink(profile.querySelector(SELECTOR_PROFILE_DIRECT_MESSAGE_LINK)),
     creditLevel: parseMetadataLink(identity?.querySelector(SELECTOR_CREDIT_LEVEL)),
+    adminTitle: parseAdminTitle(identity),
+    builderTitle: parseBuilderTitle(identity),
+    proBadge: parseMetadataLink(display?.querySelector(SELECTOR_USER_PRO_BADGE)),
     avatarUrl: profile.querySelector('.gzk-profile-avatar > img')?.getAttribute('src') || undefined,
     memberNo,
     checkInTime,
