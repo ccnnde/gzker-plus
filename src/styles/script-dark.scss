@@ -39,6 +39,13 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     // 金黄色选中背景需要比正文更深的 Solarized Base02。
     --gzkp-control-text: #073642;
 
+    .gzk-points,
+    .gzk-points-sidebar {
+      --pt-accent: var(--el-color-primary-dark-2);
+      --pt-accent-hover: var(--gzkp-control-text);
+      --pt-muted: var(--el-text-color-primary);
+    }
+
     .user-page .profile .ui-header .gzk-profile-actions .gzk-dm-profile-link,
     .gzk-follows-page .gzk-follows-more-link,
     .gzk-follows-page .gzk-follow-row__name .gzk-display-name:is(:hover, :focus-visible) {
@@ -1716,26 +1723,42 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
     }
   }
 
-  .gzk-points {
+  .gzk-points,
+  .gzk-points-sidebar {
     --pt-accent: var(--el-color-primary);
     --pt-accent-hover: var(--el-color-primary-light-3);
     --pt-accent-soft: var(--el-color-primary-light-9);
     --pt-border: var(--el-border-color-light);
     --pt-border-strong: var(--el-border-color);
+    --pt-brand: var(--el-color-primary);
+    --pt-danger: var(--el-color-danger);
+    --pt-danger-soft: var(--el-color-danger-light-9);
     --pt-hover: var(--el-fill-color);
+    --pt-info-bg: var(--pt-accent-soft);
+    --pt-info-text: var(--gzkp-control-text);
+    --pt-info-border: var(--el-color-primary-light-7);
     --pt-muted: var(--el-text-color-secondary);
     --pt-neg: var(--el-text-color-regular);
-    --pt-ok-bg: var(--gzk-ui-ok-bg);
-    --pt-ok-text: var(--gzk-ui-ok);
-    --pt-ok-border: var(--el-color-success-light-7);
+    --pt-ok-bg: color-mix(in srgb, var(--el-color-success) 14%, var(--pt-surface));
+    --pt-ok-text: var(--gzkp-control-text);
+    --pt-ok-border: color-mix(in srgb, var(--el-color-success) 40%, var(--pt-surface));
     --pt-pos: var(--el-color-danger);
     --pt-subtle: var(--el-fill-color-light);
     --pt-surface: var(--el-bg-color-overlay);
     --pt-text: var(--el-text-color-primary);
     --pt-wallet-bg: var(--el-color-primary-light-9);
     --pt-wallet-border: var(--el-color-primary-light-7);
+    --pt-warn-bg: color-mix(in srgb, var(--el-color-warning) 14%, var(--pt-surface));
+    --pt-warn-text: var(--gzkp-control-text);
+    --pt-warn-border: color-mix(in srgb, var(--el-color-warning) 40%, var(--pt-surface));
     --gzk-point-red: var(--el-color-primary);
+  }
 
+  &[data-gzkp-theme^='light-'] .gzk-points .gzk-pt-pill--muted {
+    color: var(--pt-text);
+  }
+
+  .gzk-points {
     .gzk-points-header,
     .gzk-points-wallet,
     .gzk-points-tabs,
@@ -1824,6 +1847,11 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
       color: var(--el-text-color-secondary);
     }
 
+    .gzk-level-badge {
+      color: var(--gzkp-control-text);
+      background: var(--pt-accent-soft);
+    }
+
     .gzk-points-rules {
       th,
       td {
@@ -1876,6 +1904,9 @@ html.gzkp-theme-controlled[data-gzkp-theme][data-custom-css] {
   }
 
   &.gzkp-dark .gzk-points {
+    --pt-ok-text: var(--gzk-ui-ok);
+    --pt-warn-text: color-mix(in srgb, var(--el-color-warning) 30%, var(--gzkp-control-text));
+
     #promotion-topic-search,
     #bounty-amount {
       color-scheme: dark;
