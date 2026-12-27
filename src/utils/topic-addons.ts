@@ -14,7 +14,7 @@ const MAX_GUESS_SEED = 500;
 
 const formatPointBalance = (balance: number | undefined): string => {
   return balance === undefined
-    ? t('enhancedTopic.addons.balanceLabel')
+    ? t('enhancedTopic.addons.balanceLoading')
     : t('enhancedTopic.addons.balance', { balance });
 };
 

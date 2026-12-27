@@ -291,8 +291,8 @@ export const getEditedTopic = async (topicId?: string): Promise<TopicEditData> =
   return parseEditedTopic(data);
 };
 
-export const getTopicBalance = async (node: string): Promise<number> => {
-  const html = await request(`${TOPIC_CREATE_PATH}${node}`, {
+export const getTopicBalance = async (node: string, mode: 'bounty' | 'guess'): Promise<number> => {
+  const html = await request(`${TOPIC_CREATE_PATH}${node}?${mode}=1`, {
     credentials: 'include',
     cache: 'no-store',
   });

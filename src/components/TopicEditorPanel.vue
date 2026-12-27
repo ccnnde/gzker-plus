@@ -125,7 +125,8 @@ watch(
     });
 
     try {
-      const available = await getTopicBalance(node);
+      const mode = 'amount' in draft ? 'bounty' : 'guess';
+      const available = await getTopicBalance(node, mode);
 
       if (!cancelled) {
         balance.value = available;
@@ -146,7 +147,6 @@ const addonHeader = computed(() => {
       hint: t('enhancedTopic.bountyEditor.topicHint', {
         min: MIN_BOUNTY_AMOUNT,
         max: MAX_BOUNTY_AMOUNT,
-        balanceHint: formatPointBalance(balance.value),
       }),
       remove: 'enhancedTopic.bountyEditor.remove',
     };
@@ -155,9 +155,7 @@ const addonHeader = computed(() => {
   if (props.mode === 'guess') {
     return {
       label: 'enhancedTopic.guessEditor.label',
-      hint: t('enhancedTopic.guessEditor.topicHint', {
-        balanceHint: formatPointBalance(balance.value),
-      }),
+      hint: t('enhancedTopic.guessEditor.topicHint'),
       remove: 'enhancedTopic.guessEditor.remove',
     };
   }
@@ -611,9 +609,14 @@ defineExpose({
             <div class="topic-editor-panel-addon-heading">
               <span>{{ $t(addonHeader.label) }}</span>
               <span class="topic-editor-panel-addon-hint">{{ addonHeader.hint }}</span>
-              <span v-if="points && balanceFailed" class="topic-editor-panel-addon-hint">
-                <span role="alert">{{ $t('enhancedTopic.addons.balanceFailed') }}</span>
-                <ElButton link type="primary" @click="retryCount++">{{ $t('enhancedTopic.addons.retry') }}</ElButton>
+              <span v-if="points" class="topic-editor-panel-addon-hint topic-editor-panel-balance">
+                <template v-if="balanceFailed">
+                  <span role="alert">{{ $t('enhancedTopic.addons.balanceFailed') }}</span>
+                  <ElButton link type="primary" size="small" @click="retryCount++">
+                    {{ $t('enhancedTopic.addons.retry') }}
+                  </ElButton>
+                </template>
+                <span v-else role="status">{{ formatPointBalance(balance) }}</span>
               </span>
             </div>
             <ElButton v-if="mode || (allowPoll && !pollRequired)" type="danger" link @click="removeAddon">
@@ -792,6 +795,12 @@ defineExpose({
   font-size: var(--el-font-size-small);
   line-height: 1.6;
   color: var(--el-text-color-secondary);
+}
+
+.topic-editor-panel-balance {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
 }
 
 .topic-editor-panel-addon-body {

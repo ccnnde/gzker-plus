@@ -249,8 +249,8 @@
   "enhancedTopic": {
     "addons": {
       "balance": "可用 {balance} 早点",
-      "balanceFailed": "无法读取可用早点",
-      "balanceLabel": "可用",
+      "balanceFailed": "早点余额加载失败",
+      "balanceLoading": "正在加载早点余额…",
       "days": "{days} 天",
       "insufficient": "可用早点不足（剩余 {balance} 早点）",
       "points": "早点",
@@ -288,7 +288,7 @@
       "invalidDays": "请选择 1、3 或 7 天",
       "remove": "移除悬赏",
       "rules": "到期前，楼主可采纳其他社友的一条有效回复并一次性发赏。到期未采纳则全额退回。需绑定手机号且注册满 7 天",
-      "topicHint": "发帖时冻结悬赏早点，金额范围 {min}–{max} 早点，{balanceHint}"
+      "topicHint": "发帖时冻结悬赏早点，金额范围 {min}–{max} 早点"
     },
     "cannotEditSelectedReply": "当前指向的回复不可编辑",
     "cannotReplyByInvalidUser": "未登录或未绑定手机号，无法回复",
@@ -448,7 +448,7 @@
       "rulesRefund": "若逾期未公布结果、无人猜中，或仅单边下注且无底池，所有早点原路全额退回",
       "rulesTitle": "开奖与防作恶规则",
       "seed": "底池赞助（0 或 5–500 早点）",
-      "topicHint": "猜中者按投入比例瓜分奖池，{balanceHint}"
+      "topicHint": "猜中者按投入比例瓜分奖池"
     },
     "hotReplies": "热门回复",
     "like": "点赞",

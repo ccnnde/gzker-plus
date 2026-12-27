@@ -250,7 +250,7 @@
     "addons": {
       "balance": "{balance} points available",
       "balanceFailed": "Could not load your balance",
-      "balanceLabel": "Available points",
+      "balanceLoading": "Loading your balance…",
       "days": "{days} day | {days} days",
       "insufficient": "Insufficient points ({balance} available)",
       "points": "points",
@@ -288,7 +288,7 @@
       "invalidDays": "Choose 1, 3 or 7 days",
       "remove": "Remove bounty",
       "rules": "Accept one eligible reply from another member before the deadline to award the full bounty. If none is accepted, the bounty is refunded in full. Requires a linked phone number and an account at least 7 days old",
-      "topicHint": "Bounty points are held when you post, amount range {min}–{max} points, {balanceHint}"
+      "topicHint": "Bounty points ({min}–{max}) are held when you post"
     },
     "cannotEditSelectedReply": "The selected reply cannot be edited",
     "cannotReplyByInvalidUser": "Not logged in or not bound to a phone number, unable to reply",
@@ -448,7 +448,7 @@
       "rulesRefund": "All points are returned in full to their original contributors if no result is announced by the deadline, nobody guesses correctly, or only one side bets and the pool has no seed",
       "rulesTitle": "Results and fair play",
       "seed": "Seed (0 or 5–500 points)",
-      "topicHint": "Winners split the prize pool in proportion to their stakes, {balanceHint}"
+      "topicHint": "Winners split the prize pool in proportion to their stakes"
     },
     "hotReplies": "Hot replies",
     "like": "Like",
