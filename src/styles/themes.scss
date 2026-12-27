@@ -25,6 +25,40 @@ html[data-gzkp-theme] {
   --gzkp-topic-visited-text-color: color-mix(in srgb, var(--el-text-color-placeholder) 80%, var(--el-bg-color));
   --gzkp-search-highlight-color: var(--el-color-primary-dark-2);
 
+  .gzk-404-card {
+    background: var(--el-bg-color-overlay);
+    border-color: var(--el-border-color);
+  }
+
+  .gzk-404-code {
+    color: var(--el-color-primary);
+    background: none;
+    -webkit-text-fill-color: currentcolor;
+  }
+
+  .gzk-404-title {
+    color: var(--el-text-color-primary);
+  }
+
+  .gzk-404-desc {
+    color: var(--el-text-color-regular);
+  }
+
+  .gzk-404-foot {
+    color: var(--el-text-color-secondary);
+  }
+
+  .gzk-404-btn {
+    color: var(--el-text-color-primary);
+    background: var(--el-fill-color-light);
+    border-color: var(--el-border-color);
+
+    &:is(:hover, :focus-visible) {
+      background: var(--el-fill-color);
+      border-color: var(--el-color-primary);
+    }
+  }
+
   .markdown-body,
   .cherry-markdown.theme__github,
   .topic-detail .ui-content,
@@ -46,7 +80,8 @@ html[data-gzkp-theme^='dark'] {
   --gzkp-qq-group-qrcode: url('@/assets/img/qq-group-qrcode-dark.webp');
   --gzkp-topic-tag-bg-color: var(--el-fill-color-dark);
 
-  body:not(.gzkp-hide-logo) .top-navbar .navbar-brand img {
+  body:not(.gzkp-hide-logo) .top-navbar .navbar-brand img,
+  .gzk-404-brand img {
     filter: brightness(1.7);
   }
 }
@@ -172,6 +207,7 @@ html.gzkp-dark[data-gzkp-theme='dark-soft'] {
   }
 
   .btn-primary,
+  .gzk-404-btn.is-primary,
   .yw-chat .btn-primary,
   .dropdown.open > .dropdown-toggle.btn-primary,
   .sidebar-left .nav.nav-pills > li.active > a,

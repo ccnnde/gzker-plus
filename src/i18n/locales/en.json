@@ -460,6 +460,8 @@
     "noOriginalPosterReply": "The OP has not replied yet",
     "noOwnEditableReply": "None of your replies in the current list can be edited",
     "noReply": "No replies yet, what do you think?",
+    "notFound": "Topic not found",
+    "notFoundHint": "The topic may have been deleted or moved to a private section, or the link may be incorrect.",
     "onlyOriginalPoster": "Only OP",
     "originalPoster": "OP",
     "parseTopicFailed": "Failed to parse topic data, please refresh the page and try again",

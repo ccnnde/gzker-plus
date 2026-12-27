@@ -2,6 +2,7 @@ import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { ElMessage } from 'element-plus';
 
 import { getUserTopic } from '@/api';
+import { HttpError } from '@/utils';
 import { mergeReplyInteractionState, updateReplyInLists } from '@/utils/reply-list';
 import {
   createFirstPageTopicData,
@@ -37,6 +38,7 @@ import type {
 
 interface UseTopicRepliesOptions {
   dialogVisible: Readonly<Ref<boolean>>;
+  isTopicPage: Readonly<Ref<boolean>>;
   options: Readonly<Ref<Options | undefined>>;
   topicContainer: Ref<HTMLDivElement | null>;
 }
@@ -48,6 +50,7 @@ interface LoadTopicRepliesOptions {
 interface UseTopicRepliesResult {
   topicId: Ref<string | undefined>;
   topicDetail: Ref<UserTopicDetail | undefined>;
+  isTopicNotFound: Ref<boolean>;
   topicStatus: Ref<UserTopicStatus | undefined>;
   replyTotal: Ref<string>;
   onlyOriginalPoster: Ref<boolean>;
@@ -91,11 +94,13 @@ interface UseTopicRepliesResult {
 
 export const useTopicReplies = ({
   dialogVisible,
+  isTopicPage,
   options,
   topicContainer,
 }: UseTopicRepliesOptions): UseTopicRepliesResult => {
   const isTopicPreloadLoading = ref(false);
   const topicPreloadError = ref(false);
+  const isTopicNotFound = ref(false);
   const topicId = ref<string>();
   const topicDetail = ref<UserTopicDetail>();
   const topicStatus = ref<UserTopicStatus>();
@@ -120,6 +125,7 @@ export const useTopicReplies = ({
     topicPreloadAbortController = undefined;
     isTopicPreloadLoading.value = false;
     topicPreloadError.value = false;
+    isTopicNotFound.value = false;
   };
 
   const resetReplyNextLoadLock = () => {
@@ -429,6 +435,7 @@ export const useTopicReplies = ({
     topicPreloadAbortController = abortController;
     isTopicPreloadLoading.value = true;
     topicPreloadError.value = false;
+    isTopicNotFound.value = false;
 
     try {
       const firstPageData = await getUserTopic(currentTopicId, 1, abortController.signal);
@@ -447,6 +454,14 @@ export const useTopicReplies = ({
       return firstPageData;
     } catch (err) {
       if (preloadVersion !== topicPreloadVersion || abortController.signal.aborted) {
+        return undefined;
+      }
+
+      if (err instanceof HttpError && err.status === 404 && !isTopicPage.value) {
+        topicDetail.value = undefined;
+        topicStatus.value = undefined;
+        replyTotal.value = '0';
+        isTopicNotFound.value = true;
         return undefined;
       }
 
@@ -885,6 +900,7 @@ export const useTopicReplies = ({
   return {
     topicId,
     topicDetail,
+    isTopicNotFound,
     topicStatus,
     replyTotal,
     onlyOriginalPoster,

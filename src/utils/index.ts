@@ -53,7 +53,7 @@ const requestText = async (url: string, init?: RequestInit): Promise<string> => 
   const res = await fetch(GZK_URL + url, init);
 
   if (!res.ok || res.status !== 200) {
-    throw new Error(`HTTP Error: ${res.status}`);
+    throw new HttpError(res.status);
   }
 
   if (res.redirected && res.url.includes('/login')) {
@@ -143,6 +143,12 @@ export const createDebouncedStorageSync = () => {
     { maxWait: 1000 },
   );
 };
+
+export class HttpError extends Error {
+  public constructor(public readonly status: number) {
+    super(`HTTP Error: ${status}`);
+  }
+}
 
 export const requestJson = async <T extends ApiJsonResponse>(url: string, init?: RequestInit): Promise<T> => {
   const text = await requestText(url, init);

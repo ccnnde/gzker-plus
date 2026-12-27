@@ -48,7 +48,11 @@ import {
   REPLY_HOVER_INJECTION_KEY,
   UPDATE_SCROLLBAR_INJECTION_KEY,
 } from '@/constants/inject-key';
-import { SELECTOR_ENHANCED_REPLY_ITEM, SELECTOR_REPLY_EDIT_BUTTON } from '@/constants/selector';
+import {
+  SELECTOR_ENHANCED_REPLY_ITEM,
+  SELECTOR_NOT_FOUND_PAGE,
+  SELECTOR_REPLY_EDIT_BUTTON,
+} from '@/constants/selector';
 
 import ElementConfig from './ElementConfig.vue';
 import HotRepliesDialog from './HotRepliesDialog.vue';
@@ -110,6 +114,7 @@ provide(REPLY_HOVER_INJECTION_KEY, {
 const {
   topicId,
   topicDetail,
+  isTopicNotFound,
   topicStatus,
   replyTotal,
   onlyOriginalPoster,
@@ -151,6 +156,7 @@ const {
   scrollBy,
 } = useTopicReplies({
   dialogVisible,
+  isTopicPage,
   options,
   topicContainer,
 });
@@ -231,6 +237,11 @@ onBeforeMount(() => {
   const { pathname } = window.location;
 
   if (!topicLinkRegExp.test(pathname)) {
+    return;
+  }
+
+  if (document.querySelector(SELECTOR_NOT_FOUND_PAGE)) {
+    hideGlobalLoading();
     return;
   }
 
@@ -972,7 +983,15 @@ onUnmounted(() => {
           <un-i-mdi-close class="topic-operate-icon" @click="close" />
         </div>
       </template>
+      <div v-if="isTopicNotFound" class="topic-not-found" :style="{ height: `${topicDialogVH}vh` }">
+        <div role="status">
+          <span class="topic-not-found-icon i-gzkp-paper-plane" aria-hidden="true"></span>
+          <h2 class="topic-not-found-title">{{ $t('enhancedTopic.notFound') }}</h2>
+          <p class="topic-not-found-hint">{{ $t('enhancedTopic.notFoundHint') }}</p>
+        </div>
+      </div>
       <div
+        v-else
         v-show="!isTopicEditing"
         v-loading="isTopicBodyLoading"
         :style="topicBodyStyle"
@@ -1090,7 +1109,7 @@ onUnmounted(() => {
         />
       </div>
       <div v-if="isTopicEditing" ref="topicEditorContainer" class="topic-editor-host"></div>
-      <template v-if="!isTopicEditing" #footer>
+      <template v-if="!isTopicEditing && !isTopicNotFound" #footer>
         <TopicActionRail :actions="topicActions" :topic-id="topicId" :topic-title="topicDetail?.title" />
       </template>
     </ElDialog>
@@ -1496,6 +1515,41 @@ onUnmounted(() => {
 .topic-container {
   width: 100%;
   padding: var(--gzkp-topic-padding);
+}
+
+.topic-not-found {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: var(--gzkp-topic-padding);
+  overflow: auto;
+  text-align: center;
+}
+
+.topic-not-found-icon {
+  display: block;
+  width: 112px;
+  height: 88px;
+  margin: 0 auto 20px;
+  color: var(--el-color-primary);
+}
+
+.topic-not-found-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--el-text-color-primary);
+}
+
+.topic-not-found-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--el-text-color-secondary);
+  text-wrap: balance;
 }
 
 .topic-reply-action-prompt {

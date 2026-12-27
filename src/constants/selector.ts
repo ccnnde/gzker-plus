@@ -94,6 +94,11 @@ export const SELECTOR_TOP_NAVBAR = '.navbar.top-navbar';
 export const SELECTOR_MAIN_CONTAINER = '.navbar.top-navbar + div.container';
 
 /**
+ * 论坛原生 404 页的提示卡片，用于跳过失效主题链接的详情解析
+ */
+export const SELECTOR_NOT_FOUND_PAGE = 'main#page-404.gzk-404-card';
+
+/**
  * 导航条右侧元素
  */
 export const SELECTOR_NAVBAR_RIGHT = '.navbar-right';
