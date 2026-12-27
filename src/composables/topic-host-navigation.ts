@@ -1,17 +1,16 @@
-import { onBeforeMount, onMounted, onUnmounted } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
 import { ElMessage } from 'element-plus';
 
-import { request, waitTime } from '@/utils';
+import { request } from '@/utils';
 import { emitter } from '@/utils/event-bus';
 import { TOPIC_CREATE_PATH, topicLinkRegExp } from '@/constants';
 import {
   SELECTOR_HIGHLIGHTED_POST_NODE,
+  SELECTOR_POST_BUTTONS,
   SELECTOR_POST_NODE_FILTER,
   SELECTOR_TOPIC_LINK,
   SELECTOR_TOPIC_NODE_LINK,
 } from '@/constants/selector';
-
-import topicLoadingIcon from '@/assets/icons/topic-loading.svg?raw';
 
 import type { Ref } from 'vue';
 import type { TopicAddonMode } from '@/types';
@@ -27,19 +26,11 @@ interface UseTopicHostNavigationResult {
   openCreateTopicForCurrentNode: () => Promise<void>;
 }
 
-// @unocss-include
 const CREATE_TOPIC_LINK_REGEXP = /\/t\/create\/([^/?#]+)/;
 const NODE_PATH_REGEXP = /^\/node\/([^/]+)\/?$/;
 const DEFAULT_CREATE_TOPIC_NODE = 'qna';
 const CREATE_BUTTON_CLASS = 'gzkp-create-btn';
 const CREATE_BUTTON_LOADING_CLASS = `${CREATE_BUTTON_CLASS}-loading`;
-const CREATE_BUTTON_SPINNER_CLASS = `${CREATE_BUTTON_CLASS}-spinner`;
-
-const createButtonSpinner = () => {
-  const { documentElement: spinner } = new DOMParser().parseFromString(topicLoadingIcon, 'image/svg+xml');
-  spinner.classList.add(CREATE_BUTTON_SPINNER_CLASS);
-  return spinner;
-};
 
 const getCurrentNode = () => {
   const nodeFromPath = location.pathname.match(NODE_PATH_REGEXP)?.[1];
@@ -61,10 +52,6 @@ export const useTopicHostNavigation = ({
   onCreateTopic,
 }: UseTopicHostNavigationOptions): UseTopicHostNavigationResult => {
   let nodeFilter: HTMLInputElement | null;
-  let insertedTopicButton: HTMLAnchorElement | undefined;
-  let nodePublishButton: HTMLAnchorElement | null;
-  let nodePublishButtonOriginalHtml: string | undefined;
-  let nodePublishButtonHadCreateClass = false;
   let isOpeningCreateTopic = false;
 
   const handleTopicClick = (event: Event) => {
@@ -113,12 +100,14 @@ export const useTopicHostNavigation = ({
     }
 
     isOpeningCreateTopic = true;
-    const createButton = document.querySelector<HTMLAnchorElement>(`.${CREATE_BUTTON_CLASS}`);
-    createButton?.classList.add(CREATE_BUTTON_LOADING_CLASS);
+
+    const createButtons = document.querySelectorAll(SELECTOR_POST_BUTTONS);
+
+    for (const button of createButtons) {
+      button.classList.add(CREATE_BUTTON_CLASS, CREATE_BUTTON_LOADING_CLASS);
+    }
 
     try {
-      await waitTime(300);
-
       if (import.meta.env.PROD) {
         await request(href, { credentials: 'include' });
       }
@@ -135,7 +124,11 @@ export const useTopicHostNavigation = ({
       console.error(err);
     } finally {
       isOpeningCreateTopic = false;
-      createButton?.classList.remove(CREATE_BUTTON_LOADING_CLASS);
+
+      for (const button of createButtons) {
+        button.classList.remove(CREATE_BUTTON_CLASS, CREATE_BUTTON_LOADING_CLASS);
+      }
+
       (document.activeElement as HTMLElement)?.blur();
     }
   };
@@ -161,42 +154,6 @@ export const useTopicHostNavigation = ({
     return openCreateTopic(`${TOPIC_CREATE_PATH}${getCurrentNode()}`);
   };
 
-  const insertTopicButton = () => {
-    const publishButton = document.querySelector<HTMLButtonElement>('button.dropdown-toggle');
-    const parentElement = publishButton?.parentElement;
-
-    if (publishButton?.innerText.includes('发布新主题') && parentElement) {
-      const button = document.createElement('a');
-      const editIcon = document.createElement('div');
-
-      button.href = `${TOPIC_CREATE_PATH}${DEFAULT_CREATE_TOPIC_NODE}`;
-      button.className = `btn btn-primary ${CREATE_BUTTON_CLASS}`;
-      editIcon.className = 'i-mdi-lead-pencil';
-
-      parentElement.prepend(button);
-      button.prepend(createButtonSpinner(), editIcon);
-      insertedTopicButton = button;
-    }
-
-    const nodePublishButtonElement = document.querySelector<HTMLAnchorElement>(
-      '.node-topics > .ui-header a[href^="/t/create"]',
-    );
-
-    if (nodePublishButtonElement?.innerText.includes('创建新主题')) {
-      nodePublishButton = nodePublishButtonElement;
-      nodePublishButtonOriginalHtml = nodePublishButtonElement.innerHTML;
-      nodePublishButtonHadCreateClass = nodePublishButtonElement.classList.contains(CREATE_BUTTON_CLASS);
-
-      nodePublishButtonElement.classList.add(CREATE_BUTTON_CLASS);
-      nodePublishButtonElement.innerHTML = '<span>创建新主题</span>';
-      nodePublishButtonElement.prepend(createButtonSpinner());
-    }
-  };
-
-  onBeforeMount(() => {
-    insertTopicButton();
-  });
-
   onMounted(() => {
     // 首页切换标签时论坛会替换列表，委托点击以覆盖新插入的链接。
     document.body.addEventListener('click', handleTopicClick);
@@ -213,12 +170,6 @@ export const useTopicHostNavigation = ({
     nodeFilter?.removeEventListener('keydown', handleNodeFilterKeydown, true);
 
     emitter.off('clickTopic', handleTopicClick);
-    insertedTopicButton?.remove();
-
-    if (nodePublishButton && nodePublishButtonOriginalHtml !== undefined) {
-      nodePublishButton.innerHTML = nodePublishButtonOriginalHtml;
-      nodePublishButton.classList.toggle(CREATE_BUTTON_CLASS, nodePublishButtonHadCreateClass);
-    }
   });
 
   return {

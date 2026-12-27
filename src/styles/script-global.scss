@@ -329,35 +329,26 @@ img[src^="https://img.whzxc.cn/bd"]
 .gzkp-create-btn {
   position: relative;
 
-  &-spinner {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: none;
-    width: 1em;
-    height: 1em;
-    transform: translate(-50%, -50%);
-  }
-
   &-loading {
     pointer-events: none;
+    -webkit-text-fill-color: transparent;
 
-    &::before {
-      position: absolute;
-      inset: -1px;
-      z-index: 1;
-      pointer-events: none;
-      content: '';
-      border-radius: inherit;
-    }
-
-    span,
-    div.i-mdi-lead-pencil {
+    > svg,
+    > span {
       opacity: 0;
     }
 
-    .gzkp-create-btn-spinner {
-      display: block;
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      box-sizing: border-box;
+      width: 1em;
+      height: 1em;
+      content: '';
+      border: 0.1em solid transparent;
+      border-top-color: currentcolor;
+      border-radius: 50%;
       animation: gzkp-loading-rotate 0.5s linear infinite;
     }
   }
