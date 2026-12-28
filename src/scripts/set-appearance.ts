@@ -81,16 +81,27 @@ const setTheme = (appearance: Appearance) => {
   }
 };
 
-const pauseTransitions = (ctx: ContentScriptContext) => {
+const setupThemeTransitions = (ctx: ContentScriptContext) => {
   const root = document.documentElement;
-  root.classList.add(INITIALIZING_CLASS);
+  let frame = 0;
+  let timeout = 0;
+  let initializing = true;
 
   const resume = () => {
+    cancelAnimationFrame(frame);
     clearTimeout(timeout);
     root.classList.remove(INITIALIZING_CLASS);
   };
 
-  const timeout = ctx.setTimeout(resume, 2000);
+  const pause = () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timeout);
+    root.classList.add(INITIALIZING_CLASS);
+    timeout = window.setTimeout(resume, 2000);
+  };
+
+  pause();
+
   ctx.onInvalidated(resume);
 
   const waitForStyles = () => {
@@ -100,18 +111,19 @@ const pauseTransitions = (ctx: ContentScriptContext) => {
 
     // 保留禁用过渡的状态直到主题样式完成一次绘制。
     if (getComputedStyle(root).getPropertyValue('--gzkp-theme-initializing')) {
-      ctx.requestAnimationFrame(resume);
+      frame = requestAnimationFrame(resume);
       return;
     }
 
-    ctx.requestAnimationFrame(waitForStyles);
+    frame = requestAnimationFrame(waitForStyles);
   };
 
   const scheduleResume = () => {
-    ctx.requestAnimationFrame(waitForStyles);
+    initializing = false;
+    frame = requestAnimationFrame(waitForStyles);
   };
 
-  return () => {
+  const finishInitialization = () => {
     if (document.readyState === 'loading') {
       ctx.addEventListener(document, 'DOMContentLoaded', scheduleResume, { once: true });
       return;
@@ -119,10 +131,25 @@ const pauseTransitions = (ctx: ContentScriptContext) => {
 
     scheduleResume();
   };
+
+  const onThemeChange = () => {
+    if (initializing) {
+      return;
+    }
+
+    pause();
+    scheduleResume();
+  };
+
+  return {
+    finishInitialization,
+    onThemeChange,
+  };
 };
 
-const overrideForumStyle = (context: ContentScriptContext) => {
+const overrideForumStyle = (context: ContentScriptContext, onThemeChange: () => void) => {
   const root = document.documentElement;
+  let currentTheme = root.getAttribute(THEME_ATTR);
   let originalStyle: string | null | undefined;
   const originalMedia = new Map<HTMLLinkElement, string | null>();
 
@@ -181,7 +208,17 @@ const overrideForumStyle = (context: ContentScriptContext) => {
     }
   };
 
-  const observer = new MutationObserver(syncForumStyle);
+  const observer = new MutationObserver(() => {
+    const theme = root.getAttribute(THEME_ATTR);
+
+    // 多个组件可能重复写入同一主题，只在实际切换时暂停过渡。
+    if (theme !== currentTheme) {
+      currentTheme = theme;
+      onThemeChange();
+    }
+
+    syncForumStyle();
+  });
 
   observer.observe(root, {
     attributes: true,
@@ -276,11 +313,11 @@ const overrideForumTheme = (context: ContentScriptContext) => {
 };
 
 export const applyAppearance = async (ctx: ContentScriptContext): Promise<void> => {
-  const resumeAfterPaint = pauseTransitions(ctx);
+  const { finishInitialization, onThemeChange } = setupThemeTransitions(ctx);
   const cached = readAppearance();
 
   overrideForumTheme(ctx);
-  overrideForumStyle(ctx);
+  overrideForumStyle(ctx, onThemeChange);
 
   const hadDarkModeClass = document.documentElement.classList.contains(DARK_MODE_CLASS);
   const originalTheme = document.documentElement.getAttribute(THEME_ATTR);
@@ -325,7 +362,7 @@ export const applyAppearance = async (ctx: ContentScriptContext): Promise<void> 
     cacheAppearance(appearance);
   } finally {
     if (!ctx.isInvalid) {
-      resumeAfterPaint();
+      finishInitialization();
     }
   }
 };
