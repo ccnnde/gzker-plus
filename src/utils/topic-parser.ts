@@ -182,14 +182,17 @@ const parseBountyAcceptance = (
 
 const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
   const metaElement = item.querySelector(':scope > .main > .meta');
+  const authorMeta = metaElement?.querySelector(':scope > .gzk-reply-meta-left') ?? metaElement;
+  const actionMeta = metaElement?.querySelector(':scope > .gzk-reply-meta-right') ?? metaElement;
+
   const authorElement =
-    metaElement?.querySelector<HTMLAnchorElement>(':scope > a.reply-username') ||
+    authorMeta?.querySelector<HTMLAnchorElement>(':scope > a.reply-username') ||
     item.querySelector<HTMLAnchorElement>(`:scope > ${SELECTOR_USER_LINK}`);
-  const displayNameElement = metaElement?.querySelector<HTMLAnchorElement>(`:scope > ${SELECTOR_USER_DISPLAY_NAME}`);
+  const displayNameElement = authorMeta?.querySelector<HTMLAnchorElement>(`:scope > ${SELECTOR_USER_DISPLAY_NAME}`);
   const authorLink = authorElement?.getAttribute('href') || undefined;
   const voteElement = metaElement?.querySelector<HTMLAnchorElement>('.J_replyVote');
-  const originalPosterTagElement = metaElement?.querySelector(SELECTOR_REPLY_ORIGINAL_POSTER_TAG);
-  const timeElements = Array.from(metaElement?.querySelectorAll<HTMLElement>(':scope > span.time') || []);
+  const originalPosterTagElement = authorMeta?.querySelector(SELECTOR_REPLY_ORIGINAL_POSTER_TAG);
+  const timeElements = Array.from(authorMeta?.querySelectorAll<HTMLElement>(':scope > span.time') || []);
 
   const isOriginalPoster =
     Boolean(originalPosterTagElement) ||
@@ -204,10 +207,10 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
 
   const voteLink = voteElement?.getAttribute('href');
   const replyId = item.id.match(/^r(\d+)$/)?.[1] || voteLink?.match(/[?&]reply_id=(\d+)/)?.[1];
-  const replyNumberText = metaElement?.querySelector(':scope > span.floor:not(.reply-to)')?.textContent;
-  const adminTitle = parseAdminTitle(metaElement);
-  const isBountyAccepted = Boolean(metaElement?.querySelector(SELECTOR_REPLY_BOUNTY_ACCEPTED));
-  const pointsBadgeElement = metaElement?.querySelector(SELECTOR_REPLY_POINTS_BADGE);
+  const replyNumberText = actionMeta?.querySelector(':scope > span.floor:not(.reply-to)')?.textContent;
+  const adminTitle = parseAdminTitle(authorMeta);
+  const isBountyAccepted = Boolean(authorMeta?.querySelector(SELECTOR_REPLY_BOUNTY_ACCEPTED));
+  const pointsBadgeElement = authorMeta?.querySelector(SELECTOR_REPLY_POINTS_BADGE);
   const pointsCount = pointsBadgeElement?.textContent?.trim().match(/早点\s*\+(\d+)/)?.[1];
   const pointsTitle = pointsBadgeElement?.getAttribute('title')?.trim() || undefined;
 
@@ -220,12 +223,12 @@ const parseTopicReplyItem = (item: HTMLElement): UserReplyItem => {
     isOriginalPoster,
     isAdministrator: Boolean(adminTitle),
     adminTitle,
-    builderTitle: parseBuilderTitle(metaElement),
-    proBadge: parseMetadataLink(metaElement?.querySelector(SELECTOR_USER_PRO_BADGE)),
+    builderTitle: parseBuilderTitle(authorMeta),
+    proBadge: parseMetadataLink(authorMeta?.querySelector(SELECTOR_USER_PRO_BADGE)),
     isBountyAccepted,
-    bountyAcceptance: parseBountyAcceptance(metaElement, replyId),
+    bountyAcceptance: parseBountyAcceptance(actionMeta, replyId),
     replyId,
-    replyNo: replyNumberText?.match(/#(\d+)/)?.[1],
+    replyNo: item.dataset.floor?.match(/^\d+$/)?.[0] || replyNumberText?.match(/#(\d+)/)?.[1],
     replyTime: replyTimeElement?.textContent?.trim(),
     replyIp: replyIpElement?.textContent?.trim(),
     pointsCount,
