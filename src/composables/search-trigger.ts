@@ -1,5 +1,6 @@
 import { onMounted, onUnmounted } from 'vue';
 
+import { t } from '@/i18n';
 import { blurActiveElement } from '@/utils';
 import { SELECTOR_MOBILE_SEARCH_LINK, SELECTOR_SEARCH_FORM } from '@/constants/selector';
 
@@ -16,6 +17,8 @@ export const useSearchTrigger = ({ onOpen }: UseSearchTriggerOptions): UseSearch
   let desktopSearchInput: HTMLInputElement | null = null;
   let mobileSearchLink: HTMLAnchorElement | null = null;
   let shortcut: HTMLSpanElement | null = null;
+  let originalPlaceholder: string | null = null;
+  let fallbackPlaceholder: string | undefined;
   let originalReadOnly = false;
   let originalInputHasPopup: string | null = null;
   let originalInputExpanded: string | null = null;
@@ -73,6 +76,13 @@ export const useSearchTrigger = ({ onOpen }: UseSearchTriggerOptions): UseSearch
       shortcut.append(icon);
       desktopSearchForm.append(shortcut);
 
+      originalPlaceholder = desktopSearchInput.getAttribute('placeholder');
+
+      if (!originalPlaceholder?.trim()) {
+        fallbackPlaceholder = t('search.shortPlaceholder');
+        desktopSearchInput.placeholder = fallbackPlaceholder;
+      }
+
       originalReadOnly = desktopSearchInput.readOnly;
       originalInputHasPopup = desktopSearchInput.getAttribute('aria-haspopup');
       originalInputExpanded = desktopSearchInput.getAttribute('aria-expanded');
@@ -100,6 +110,11 @@ export const useSearchTrigger = ({ onOpen }: UseSearchTriggerOptions): UseSearch
       desktopSearchInput.removeEventListener('focus', handleSearchInputFocus);
       desktopSearchForm.removeEventListener('click', handleOpenTrigger);
       desktopSearchForm.removeEventListener('submit', handleOpenTrigger);
+
+      if (desktopSearchInput.placeholder === fallbackPlaceholder) {
+        restoreAttribute(desktopSearchInput, 'placeholder', originalPlaceholder);
+      }
+
       desktopSearchInput.readOnly = originalReadOnly;
       restoreAttribute(desktopSearchInput, 'aria-haspopup', originalInputHasPopup);
       restoreAttribute(desktopSearchInput, 'aria-expanded', originalInputExpanded);
